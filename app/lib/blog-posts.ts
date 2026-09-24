@@ -36,7 +36,7 @@ export const BLOG_POSTS: PostEntry[] = [
       keywords: ['Node.js 版本', 'Node.js LTS', 'npm registry', 'npm prefix', 'Corepack', 'Envis'],
     },
     en: {
-      title: 'A complete guide to Node.js versions, npm, and Corepack',
+      title: 'Node.js Versions, npm, and Corepack: A Practical Guide',
       description: 'From choosing LTS or Current to major releases, npm registries, the global prefix, and Corepack: a practical map of Node.js environment management.',
       lede: 'Understand the release cadence, key runtime capabilities, and where npm packages actually go.',
       keywords: ['Node.js versions', 'Node.js LTS', 'npm registry', 'npm prefix', 'Corepack', 'Envis'],

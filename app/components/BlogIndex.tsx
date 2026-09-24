@@ -33,6 +33,31 @@ export function BlogIndex({ locale }: { locale: Locale }) {
     { id: 'articles', heading: isZh ? '技术文章' : 'Articles', items: posts.filter((p) => p.kind === 'article') },
   ]
 
+  // 博客索引页结构化数据。各篇文章页已有 BlogPosting（buildPostStructuredData），
+  // 索引页此前是空的 —— 这里补 CollectionPage + ItemList，与 readerlanding 的
+  // /blog 索引页同一套做法。zh/en 两个索引页共用本组件，故按 locale 分支。
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: isZh ? 'Envis 开发者博客' : 'Envis Developer Blog',
+    description: isZh
+      ? 'Envis 开发者博客：开发环境、运行时、包管理器与工程实践。'
+      : 'The Envis developer blog: development environments, runtimes, package managers, and engineering practice.',
+    url: `https://envis.app/${locale}/blog/`,
+    inLanguage: isZh ? 'zh-CN' : 'en-US',
+    isPartOf: { '@type': 'WebSite', name: 'Envis', url: 'https://envis.app/' },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: posts.length,
+      itemListElement: posts.map((post, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: post.title,
+        url: `https://envis.app/${locale}/blog/${post.slug}/`,
+      })),
+    },
+  };
+
   return (
     <BlogChrome locale={locale}>
       <div className="mx-auto max-w-7xl px-5 pb-24 pt-20 sm:px-8 sm:pt-28">
@@ -53,6 +78,10 @@ export function BlogIndex({ locale }: { locale: Locale }) {
             ))}
           </section>
         ))}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+        />
       </div>
     </BlogChrome>
   )
