@@ -6,6 +6,30 @@
         {
           "type": "query",
           "key": "lang",
+          "value": "zh"
+        }
+      ],
+      "destination": "/zh/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "zh-Hant"
+        }
+      ],
+      "destination": "/zh-Hant/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
           "value": "en"
         }
       ],
@@ -13,42 +37,104 @@
       "permanent": true
     },
     {
-      "source": "/docs",
+      "source": "/",
       "has": [
         {
           "type": "query",
           "key": "lang",
-          "value": "en"
+          "value": "ja"
         }
       ],
-      "destination": "/en/blog/",
+      "destination": "/ja/",
       "permanent": true
     },
     {
-      "source": "/docs/",
+      "source": "/",
       "has": [
         {
           "type": "query",
           "key": "lang",
-          "value": "en"
+          "value": "ko"
         }
       ],
-      "destination": "/en/blog/",
+      "destination": "/ko/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "pt"
+        }
+      ],
+      "destination": "/pt/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "th"
+        }
+      ],
+      "destination": "/th/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "bo"
+        }
+      ],
+      "destination": "/bo/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ug"
+        }
+      ],
+      "destination": "/ug/",
       "permanent": true
     },
     {
       "source": "/",
       "destination": "/zh/",
-      "permanent": true
-    },
-    {
-      "source": "/docs",
-      "destination": "/zh/blog/",
-      "permanent": true
-    },
-    {
-      "source": "/docs/",
-      "destination": "/zh/blog/",
       "permanent": true
     },
     {
@@ -72,16 +158,6 @@
       "permanent": true
     },
     {
-      "source": "/zh/docs",
-      "destination": "/zh/blog/",
-      "permanent": true
-    },
-    {
-      "source": "/zh/docs/",
-      "destination": "/zh/blog/",
-      "permanent": true
-    },
-    {
       "source": "/en/docs/01_main",
       "destination": "/en/blog/envis-intro/",
       "permanent": true
@@ -99,16 +175,6 @@
     {
       "source": "/en/docs/02_cli/",
       "destination": "/en/blog/cli-commands/",
-      "permanent": true
-    },
-    {
-      "source": "/en/docs",
-      "destination": "/en/blog/",
-      "permanent": true
-    },
-    {
-      "source": "/en/docs/",
-      "destination": "/en/blog/",
       "permanent": true
     }
   ]

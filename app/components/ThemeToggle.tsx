@@ -2,9 +2,15 @@
 
 import { Moon, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import type { Locale } from '../lib/i18n'
 
 type Theme = 'light' | 'dark'
+
+export interface ThemeLabels {
+  light: string
+  dark: string
+  switchToLight: string
+  switchToDark: string
+}
 
 function getPreferredTheme(): Theme {
   if (typeof window === 'undefined') {
@@ -24,7 +30,7 @@ function applyTheme(theme: Theme) {
   document.documentElement.style.colorScheme = theme
 }
 
-export function ThemeToggle({ locale }: { locale: Locale }) {
+export function ThemeToggle({ labels }: { labels: ThemeLabels }) {
   const [theme, setTheme] = useState<Theme>(() => getPreferredTheme())
 
   useEffect(() => {
@@ -48,9 +54,7 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
   }, [])
 
   const isDark = theme === 'dark'
-  const label = locale === 'zh'
-    ? (isDark ? '切换为浅色模式' : '切换为深色模式')
-    : (isDark ? 'Switch to light mode' : 'Switch to dark mode')
+  const label = isDark ? labels.switchToLight : labels.switchToDark
 
   return (
     <button
@@ -61,7 +65,7 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
       className="flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white p-1.5 text-xs text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-gray-200 dark:hover:bg-white/10 dark:hover:text-white sm:px-3"
     >
       {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-      <span className="hidden sm:inline">{locale === 'zh' ? (isDark ? '浅色' : '深色') : (isDark ? 'Light' : 'Dark')}</span>
+      <span className="hidden sm:inline">{isDark ? labels.light : labels.dark}</span>
     </button>
   )
 }

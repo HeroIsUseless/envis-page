@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Envis',
@@ -18,15 +19,15 @@ export default function RootEntryPage() {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "const p=new URLSearchParams(window.location.search);window.location.replace(p.get('lang')==='en'?'/en/':'/zh/');",
+            "const l=['zh','zh-Hant','en','ja','ko','ru','fr','pt','th','bo','ug'];const p=new URLSearchParams(window.location.search);const q=p.get('lang');window.location.replace('/'+(l.includes(q)?q:'zh')+'/');",
         }}
       />
       <div>
         <h1 className="text-2xl font-semibold mb-4">Envis</h1>
         <p className="text-sm text-gray-600 mb-5">Redirecting to localized homepage...</p>
-        <a className="text-blue-600 hover:text-blue-700" href="/zh/">
+        <Link className="text-blue-600 hover:text-blue-700" href="/zh/">
           Go to Chinese homepage
-        </a>
+        </Link>
       </div>
     </main>
   )

@@ -11,6 +11,7 @@ export const en: Translations = {
   nav: {
     github: "GitHub",
     blog: "Blog",
+    docs: "Docs",
     download: "Download"
   },
   hero: {
@@ -171,5 +172,35 @@ export const en: Translations = {
     copyright: "© 2025 Envis",
     openSource: "Open Source",
     github: "GitHub"
+  },
+  ui: {
+    mainNav: "Main navigation",
+    footer: "Footer",
+    home: "Home",
+    blog: "Blog",
+    docs: "Docs",
+    backToHome: "Back to home",
+    backToEnvisHome: "Back to Envis home",
+    allArticles: "All articles",
+    tutorial: "Tutorial",
+    article: "Article",
+    tutorials: "Tutorials",
+    articles: "Articles",
+    blogEyebrow: "Envis Dev Notes",
+    blogHeroTitle: "Understand the tools and the systems behind them",
+    blogHeroDescription: "Tutorials and technical notes on development environments, runtimes, package managers, and working with Envis.",
+    blogTitle: "Envis Developer Blog",
+    blogDescription: "The Envis developer blog: development environments, runtimes, package managers, and engineering practice.",
+    articleCount: "{n} articles",
+    readTime: "{n} min read",
+    themeLight: "Light",
+    themeDark: "Dark",
+    switchToLight: "Switch to light mode",
+    switchToDark: "Switch to dark mode",
+    switchLanguage: "Change language",
+    language: "Language",
+    docsEyebrow: "Docs",
+    docsTitle: "Envis Docs",
+    docsDescription: "From installation to internals: learn how to use Envis, its command line, and how its modules are designed."
   }
 }

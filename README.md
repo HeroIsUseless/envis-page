@@ -11,6 +11,20 @@ Envis 是一个专为 macOS 设计的现代环境管理工具的官方网站。
 - 🎯 结构化数据支持
 - 🚀 高性能
 
+## 多语言
+
+站点支持 11 种语言，与 reader 客户端的语言清单保持一致：
+
+`简体中文 zh` · `繁體中文 zh-Hant` · `English en` · `日本語 ja` · `한국어 ko` · `Русский ru` · `Français fr` · `Português pt` · `ไทย th` · `བོད་ཡིག bo` · `ئۇيغۇرچە ug`
+
+- 路由：`/{locale}/`，例如 `/ja/docs/`。
+- 界面词条：`app/locales/*.ts`。
+- 文章元数据：`app/locales/posts/*.ts`。
+- Node.js 文章正文：`app/locales/nodejs/*.ts`。
+- 文档正文：`docs/<section>/<locale>.md`。
+
+`bo` / `ug` 目前沿用 reader 仓库的策略：语言入口已开放，但内容暂回落到英文，等待母语译者补齐。
+
 ## 技术栈
 
 - **框架**: Next.js 16 with App Router

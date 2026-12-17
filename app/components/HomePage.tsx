@@ -4,6 +4,7 @@ import { ProductStory } from './ProductStory'
 import { ThemeToggle } from './ThemeToggle'
 import {
   ArrowRight,
+  BookOpen,
   Check,
   Download,
   ExternalLink,
@@ -12,6 +13,7 @@ import {
   Star,
 } from 'lucide-react'
 import type { Locale } from '../lib/i18n'
+import { getLocaleConfig } from '../lib/i18n'
 import type { Translations } from '../locales/zh'
 
 interface HomePageProps {
@@ -20,7 +22,9 @@ interface HomePageProps {
 }
 
 export function HomePage({ locale, t }: HomePageProps) {
-  const blogHref = locale === 'zh' ? '/zh/blog/' : '/en/blog/'
+  const { pathPrefix } = getLocaleConfig(locale)
+  const blogHref = `${pathPrefix}/blog/`
+  const docsHref = `${pathPrefix}/docs/`
 
   return (
     <div
@@ -31,7 +35,7 @@ export function HomePage({ locale, t }: HomePageProps) {
         <div className="absolute left-1/2 top-[-12%] h-125 w-250 -translate-x-1/2 rounded-full bg-blue-100/70 blur-[120px] dark:bg-blue-500/5"></div>
       </div>
 
-      <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-gray-200/70 bg-white/80 px-4 py-2 backdrop-blur-xl sm:px-6 sm:py-3 dark:border-white/5 dark:bg-[#050505]/80" aria-label={locale === 'zh' ? '主导航' : 'Main navigation'}>
+      <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-gray-200/70 bg-white/80 px-4 py-2 backdrop-blur-xl sm:px-6 sm:py-3 dark:border-white/5 dark:bg-[#050505]/80" aria-label={t.ui.mainNav}>
         <div className="flex items-center gap-2">
           <Image src="/app-icon.png" alt="Envis Logo" width={28} height={28} className="h-7 w-7 rounded-lg" />
           <span className="font-semibold text-gray-900 dark:text-white">Envis</span>
@@ -51,8 +55,16 @@ export function HomePage({ locale, t }: HomePageProps) {
               {t.faq.eyebrow}
             </a>
           </div>
-          <LanguageSwitcher locale={locale} />
-          <ThemeToggle locale={locale} />
+          <LanguageSwitcher locale={locale} label={t.ui.switchLanguage} />
+          <ThemeToggle labels={{ light: t.ui.themeLight, dark: t.ui.themeDark, switchToLight: t.ui.switchToLight, switchToDark: t.ui.switchToDark }} />
+          <a
+            href={docsHref}
+            className="flex items-center gap-1.5 p-1.5 text-xs text-gray-600 transition-colors hover:text-gray-900 sm:px-3 dark:text-gray-400 dark:hover:text-white"
+            aria-label={t.nav.docs}
+          >
+            <BookOpen className="h-4 w-4" />
+            <span className="hidden sm:inline">{t.nav.docs}</span>
+          </a>
           <a
             href={blogHref}
             className="flex items-center gap-1.5 p-1.5 text-xs text-gray-600 transition-colors hover:text-gray-900 sm:px-3 dark:text-gray-400 dark:hover:text-white"
@@ -111,7 +123,7 @@ export function HomePage({ locale, t }: HomePageProps) {
                 href="/Envis_0.1.0_aarch64.dmg"
                 download
                 className="flex items-center gap-2.5 px-4 py-2 rounded-xl md:px-7 md:py-3.5 bg-blue-500 hover:bg-blue-600 text-white text-sm md:text-base font-medium transition-all hover:scale-105 shadow-lg shadow-blue-500/25"
-                aria-label={locale === 'zh' ? '下载 Envis v0.1.0' : 'Download Envis v0.1.0'}
+                aria-label={`${t.hero.downloadBtn} — Envis`}
               >
                 <Download className="w-5 h-5" />
                 <span>{t.hero.downloadBtn}</span>
@@ -137,12 +149,8 @@ export function HomePage({ locale, t }: HomePageProps) {
               </div>
               <div className="product-frame relative mx-auto max-w-200 shadow-[0_30px_70px_-35px_rgba(15,23,42,0.35)]">
                 <Image
-                  src={locale === 'zh' ? '/Shot.png' : '/docs/en/hero-en.png'}
-                  alt={
-                    locale === 'zh'
-                      ? 'Envis 环境管理界面截图'
-                      : 'Screenshot of Envis environment management interface'
-                  }
+                  src={locale === 'zh' || locale === 'zh-Hant' ? '/Shot.png' : '/docs/en/hero-en.png'}
+                  alt={t.seo.title}
                   width={1800}
                   height={1125}
                   priority
@@ -169,7 +177,7 @@ export function HomePage({ locale, t }: HomePageProps) {
 
           <ProductStory t={t} />
 
-          <footer className="border-t border-gray-200 dark:border-white/5 pt-8 pb-12 mt-4" aria-label={locale === 'zh' ? '页脚' : 'Footer'}>
+          <footer className="border-t border-gray-200 dark:border-white/5 pt-8 pb-12 mt-4" aria-label={t.ui.footer}>
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
               <div className="flex items-center gap-4">
                 <span>{t.footer.copyright}</span>
@@ -186,6 +194,13 @@ export function HomePage({ locale, t }: HomePageProps) {
                   className="hover:text-gray-900 dark:hover:text-white transition-colors"
                 >
                   {t.footer.github}
+                </a>
+                <span>•</span>
+                <a
+                  href={docsHref}
+                  className="hover:text-gray-900 dark:hover:text-white transition-colors"
+                >
+                  {t.nav.docs}
                 </a>
                 <span>•</span>
                 <a

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Envis Docs Entry',
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: '/zh/blog/',
+    canonical: '/zh/docs/',
   },
 }
 
@@ -18,15 +19,15 @@ export default function DocsEntryPage() {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "const p=new URLSearchParams(window.location.search);window.location.replace(p.get('lang')==='en'?'/en/blog/':'/zh/blog/');",
+            "const l=['zh','zh-Hant','en','ja','ko','ru','fr','pt','th','bo','ug'];const p=new URLSearchParams(window.location.search);const q=p.get('lang');window.location.replace('/'+(l.includes(q)?q:'zh')+'/docs/');",
         }}
       />
       <div>
         <h1 className="text-2xl font-semibold mb-4">Envis Blog</h1>
-        <p className="text-sm text-gray-600 mb-5">The docs have merged into the blog. Redirecting...</p>
-        <a className="text-blue-600 hover:text-blue-700" href="/zh/blog/">
-          Go to the blog
-        </a>
+        <p className="text-sm text-gray-600 mb-5">Redirecting to the docs...</p>
+        <Link className="text-blue-600 hover:text-blue-700" href="/zh/docs/">
+          Go to the docs
+        </Link>
       </div>
     </main>
   )

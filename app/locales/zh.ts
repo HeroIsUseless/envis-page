@@ -9,6 +9,7 @@ export const zh = {
   nav: {
     github: "GitHub",
     blog: "博客",
+    docs: "文档",
     download: "下载"
   },
   hero: {
@@ -169,6 +170,36 @@ export const zh = {
     copyright: "© 2025 Envis",
     openSource: "开源项目",
     github: "GitHub"
+  },
+  ui: {
+    mainNav: "主导航",
+    footer: "页脚",
+    home: "首页",
+    blog: "博客",
+    docs: "文档",
+    backToHome: "返回首页",
+    backToEnvisHome: "返回 Envis 首页",
+    allArticles: "全部文章",
+    tutorial: "教程",
+    article: "技术文章",
+    tutorials: "教程",
+    articles: "技术文章",
+    blogEyebrow: "Envis Dev Notes",
+    blogHeroTitle: "理解工具，也理解工具背后的系统",
+    blogHeroDescription: "关于开发环境、运行时、包管理器与 Envis 实践的教程与技术文章。",
+    blogTitle: "Envis 开发者博客",
+    blogDescription: "开发环境、运行时、包管理器与工程实践。",
+    articleCount: "{n} 篇",
+    readTime: "约 {n} 分钟",
+    themeLight: "浅色",
+    themeDark: "深色",
+    switchToLight: "切换为浅色模式",
+    switchToDark: "切换为深色模式",
+    switchLanguage: "切换语言",
+    language: "语言",
+    docsEyebrow: "文档",
+    docsTitle: "Envis 文档",
+    docsDescription: "从安装到原理：了解 Envis 的使用方法、命令行与模块设计。"
   }
 }
 
