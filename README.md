@@ -27,6 +27,10 @@ Envis 官方网站：跨平台开发环境管理器 Envis 的官网。
 
 站点默认语言是英文，根路径 `/` 与 `x-default` 都指向 `/en/`。英文站另有 `/about/`、`/versions/`、`/guides/` 三个资源区，当前为英文内容；后续要本地化时再在 `[locale]` 路由里扩展。
 
+## 埋点
+
+官网通过 `app/lib/daji-stat.ts` 向 daji 的 `POST /api/statistic` 上报匿名 PV 和下载点击（`app = 3`、`os = 0`）。PV 由挂在 `[locale]` 与 `(resources)` 根布局里的 `DajiAnalytics` 触发；下载按钮使用 `TrackedLink`。开发模式不上报，`NEXT_PUBLIC_DAJI_STAT_URL` 可覆盖上报地址。字段和事件码见 daji 仓库的 `docs/STATISTIC.md`。
+
 ## 技术栈
 
 - **框架**: Next.js 16 with App Router

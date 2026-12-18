@@ -4,6 +4,7 @@ import { BookOpen, Download, Github, Layers3, Info } from 'lucide-react'
 import { getTranslations } from '../lib/i18n'
 import { LATEST_RELEASES_URL } from '../lib/site'
 import { ThemeToggle } from './ThemeToggle'
+import { TrackedLink } from './TrackedLink'
 
 export function ResourceChrome({ children }: { children: React.ReactNode }) {
   const t = getTranslations('en')
@@ -26,10 +27,10 @@ export function ResourceChrome({ children }: { children: React.ReactNode }) {
             </div>
             <ThemeToggle labels={{ light: t.ui.themeLight, dark: t.ui.themeDark, switchToLight: t.ui.switchToLight, switchToDark: t.ui.switchToDark }} />
             <a href="https://github.com/xopenbeta/envis-app" target="_blank" rel="noopener noreferrer" className="p-2 text-gray-500 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white" title="GitHub" aria-label="GitHub"><Github className="h-4 w-4" /></a>
-            <a href={LATEST_RELEASES_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-600" aria-label="Download Envis">
+            <TrackedLink href={LATEST_RELEASES_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-600" aria-label="Download Envis" statTarget="resources-header">
               <Download className="h-4 w-4" />
               <span className="hidden sm:inline">Download</span>
-            </a>
+            </TrackedLink>
           </div>
         </div>
       </nav>

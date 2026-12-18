@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import type { Locale } from '../lib/i18n'
 import { getLocaleConfig } from '../lib/i18n'
+import { TrackedLink } from './TrackedLink'
 import { MACOS_DOWNLOAD_URL } from '../lib/site'
 import type { Translations } from '../locales/zh'
 
@@ -85,16 +86,17 @@ export function HomePage({ locale, t }: HomePageProps) {
             <Github className="w-4 h-4" />
             <span className="hidden sm:inline">{t.nav.github}</span>
           </a>
-          <a
+          <TrackedLink
             href={MACOS_DOWNLOAD_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 p-2 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium transition-colors sm:px-3 sm:py-1.5"
             aria-label={t.nav.download}
+            statTarget="nav"
           >
             <Download className="w-4 h-4" />
             <span className="hidden sm:inline">{t.nav.download}</span>
-          </a>
+          </TrackedLink>
         </div>
       </nav>
 
@@ -122,16 +124,17 @@ export function HomePage({ locale, t }: HomePageProps) {
               </p>
             </div>
             <div className="flex items-center justify-center gap-4 pt-4">
-              <a
+              <TrackedLink
                 href={MACOS_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 px-4 py-2 rounded-xl md:px-7 md:py-3.5 bg-blue-500 hover:bg-blue-600 text-white text-sm md:text-base font-medium transition-all hover:scale-105 shadow-lg shadow-blue-500/25"
                 aria-label={`${t.hero.downloadBtn} — Envis`}
+                statTarget="hero"
               >
                 <Download className="w-5 h-5" />
                 <span>{t.hero.downloadBtn}</span>
-              </a>
+              </TrackedLink>
               <a
                 href="https://github.com/xopenbeta/envis-app"
                 target="_blank"

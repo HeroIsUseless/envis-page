@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { BookOpen, Download, Info } from 'lucide-react'
 import { ResourceArticle } from '../../../components/ResourceArticle'
+import { TrackedLink } from '../../../components/TrackedLink'
 import { resourceMetadata } from '../../../lib/resource-metadata'
 import { VERSION_PAGES, getRelatedVersions, getVersionPage } from '../../../lib/version-pages'
 
@@ -111,14 +112,14 @@ export default async function VersionDetailPage({ params }: Props) {
                     <td>{download.platform}</td>
                     <td>{download.arch}</td>
                     <td><code>{download.filename}</code></td>
-                    <td><a href={download.url} target="_blank" rel="noopener noreferrer">Download</a></td>
+                    <td><TrackedLink href={download.url} target="_blank" rel="noopener noreferrer" statTarget={download.filename}>Download</TrackedLink></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           {page.checksumsUrl && <p>Checksums: <a href={page.checksumsUrl} target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a></p>}
-          {page.releaseUrl && <p>Archive release: <a href={page.releaseUrl} target="_blank" rel="noopener noreferrer">View all files</a></p>}
+          {page.releaseUrl && <p>Archive release: <TrackedLink href={page.releaseUrl} target="_blank" rel="noopener noreferrer" statTarget={`release:${page.slug}`}>View all files</TrackedLink></p>}
         </section>
 
         <section>

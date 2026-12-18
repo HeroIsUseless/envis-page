@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import '../globals.css'
 import { ResourceChrome } from '../components/ResourceChrome'
+import { DajiAnalytics } from '../components/DajiAnalytics'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -43,6 +44,7 @@ export default function ResourcesLayout({ children }: { children: React.ReactNod
       </head>
       <body className={`${inter.variable} font-inter antialiased`}>
         <ResourceChrome>{children}</ResourceChrome>
+        <DajiAnalytics />
       </body>
     </html>
   )

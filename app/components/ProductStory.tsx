@@ -28,6 +28,7 @@ import {
 } from 'lucide-react'
 import type { Translations } from '../locales/zh'
 import { MACOS_DOWNLOAD_URL } from '../lib/site'
+import { TrackedLink } from './TrackedLink'
 import OrbitImages from './OrbitImages'
 import GlareHover from './GlareHover'
 import GradientText from './GradientText'
@@ -267,14 +268,14 @@ export function ProductStory({ t }: ProductStoryProps) {
               </h2>
               <p className="mt-5 max-w-xl text-base leading-7 text-gray-600 dark:text-gray-400">{t.finalCta.description}</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href={MACOS_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 sm:w-auto">
+                <TrackedLink href={MACOS_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 sm:w-auto" statTarget="final-cta">
                   <Download className="h-4 w-4" />
                   {t.finalCta.download}
-                </a>
-                <a href="https://github.com/xopenbeta/envis-app/releases" target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-50 sm:w-auto dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10">
+                </TrackedLink>
+                <TrackedLink href="https://github.com/xopenbeta/envis-app/releases" target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-50 sm:w-auto dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10" statTarget="releases">
                   <Github className="h-4 w-4" />
                   {t.finalCta.release}
-                </a>
+                </TrackedLink>
               </div>
             </div>
             <div className="relative h-[min(19rem,34vw)] w-full overflow-hidden">

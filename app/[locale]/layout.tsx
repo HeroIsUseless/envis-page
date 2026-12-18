@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import '../globals.css'
+import { DajiAnalytics } from '../components/DajiAnalytics'
 import { fallbackLocales, getLocaleConfig, getTranslations, isLocale, supportedLocales, type Locale } from '../lib/i18n'
 
 const inter = Inter({
@@ -69,7 +70,10 @@ export default async function LocaleLayout({
         <meta name="theme-color" content="#030303" media="(prefers-color-scheme: dark)" />
         <link rel="manifest" href="/manifest.json" />
       </head>
-      <body className={`${inter.variable} font-inter antialiased`}>{children}</body>
+      <body className={`${inter.variable} font-inter antialiased`}>
+        {children}
+        <DajiAnalytics />
+      </body>
     </html>
   )
 }
