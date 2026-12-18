@@ -27,6 +27,7 @@ import {
   Users,
 } from 'lucide-react'
 import type { Translations } from '../locales/zh'
+import { MACOS_DOWNLOAD_URL } from '../lib/site'
 import OrbitImages from './OrbitImages'
 import GlareHover from './GlareHover'
 import GradientText from './GradientText'
@@ -266,7 +267,7 @@ export function ProductStory({ t }: ProductStoryProps) {
               </h2>
               <p className="mt-5 max-w-xl text-base leading-7 text-gray-600 dark:text-gray-400">{t.finalCta.description}</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href="/Envis_0.1.0_aarch64.dmg" download className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 sm:w-auto">
+                <a href={MACOS_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 sm:w-auto">
                   <Download className="h-4 w-4" />
                   {t.finalCta.download}
                 </a>

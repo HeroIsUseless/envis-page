@@ -96,21 +96,21 @@ export const en: Translations = {
         number: "01",
         title: "Create an isolated project environment",
         desc: "Name a dedicated workspace with its own services and versions. Keep the system clean and other projects untouched.",
-        image: "/docs/en/showcase-en-1.png",
+        image: "/docs/en/showcase-en-1.jpg",
         alt: "Creating a new isolated development environment in Envis"
       },
       {
         number: "02",
         title: "Choose the services and versions you need",
         desc: "Combine languages, databases, and servers around the project. Reuse installed versions or download another when needed.",
-        image: "/docs/en/showcase-en-2.png",
+        image: "/docs/en/showcase-en-2.jpg",
         alt: "Selecting a Node.js service version in Envis"
       },
       {
         number: "03",
         title: "Keep full control of the details",
         desc: "Configure registries, install prefixes, and runtime settings per service. Envis removes repetition without hiding the controls developers need.",
-        image: "/docs/en/showcase-en-3.png",
+        image: "/docs/en/showcase-en-3.jpg",
         alt: "Configuring Node.js environment settings in Envis"
       }
     ]
@@ -155,7 +155,7 @@ export const en: Translations = {
     title: "A few things to know before you start",
     items: [
       { question: "Is Envis free?", answer: "Yes. Envis is an open-source project released under the GPL-3.0 License and is free to download and use." },
-      { question: "Which operating systems are supported?", answer: "Envis is built for macOS, Windows, and Linux. This page currently offers the macOS Apple Silicon build; follow GitHub Releases for other platforms." },
+      { question: "Which operating systems are supported?", answer: "Envis is built for macOS, Windows, and Linux. This page currently offers the macOS universal build; follow GitHub Releases for other platforms." },
       { question: "Will it modify my global environment?", answer: "Envis is designed to isolate services and versions between projects, minimizing changes to your global system environment." },
       { question: "Which services can it manage?", answer: "It covers common languages, databases, servers, Hosts, and custom services, with more integrations planned." },
       { question: "How can a team use Envis?", answer: "Export a project environment and let teammates import it to establish a consistent setup faster." }

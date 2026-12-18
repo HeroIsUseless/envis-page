@@ -3,7 +3,7 @@ import type { Translations } from './zh'
 export const pt: Translations = {
   seo: {
     title: "Envis - Gerenciamento de ambientes mais inteligente",
-    description: "Um gerenciador de ambientes multiplataforma que torna a troca de ambientes de desenvolvimento tão natural quanto respirar. Instalação com um clique, isolamento e exportação de configurações.",
+    description: "Gerenciador de ambientes multiplataforma: instalação com um clique, isolamento entre projetos e exportação de configurações para 10+ serviços.",
     ogTitle: "Envis - Gerenciamento de ambientes mais inteligente",
     ogDescription: "Um gerenciador de ambientes multiplataforma: instalação com um clique, isolamento de ambientes e exportação de configurações para mais de 10 serviços.",
     keywords: ["gerenciamento de ambientes", "ferramentas de desenvolvimento", "macOS", "Windows", "Linux", "multiplataforma", "gerenciamento de versões", "Node.js", "Python", "Go", "Docker", "ambiente de desenvolvimento", "isolamento de ambientes", "gerenciamento de configurações"]
@@ -96,21 +96,21 @@ export const pt: Translations = {
         number: "01",
         title: "Crie um ambiente isolado para o projeto",
         desc: "Dê um nome a um espaço de trabalho dedicado, com seus próprios serviços e versões. Mantenha o sistema limpo e os outros projetos intactos.",
-        image: "/docs/en/showcase-en-1.png",
+        image: "/docs/en/showcase-en-1.jpg",
         alt: "Criando um novo ambiente de desenvolvimento isolado no Envis"
       },
       {
         number: "02",
         title: "Escolha os serviços e versões de que precisa",
         desc: "Combine linguagens, bancos de dados e servidores conforme o projeto. Reutilize versões instaladas ou baixe outra quando necessário.",
-        image: "/docs/en/showcase-en-2.png",
+        image: "/docs/en/showcase-en-2.jpg",
         alt: "Selecionando uma versão de serviço Node.js no Envis"
       },
       {
         number: "03",
         title: "Mantenha o controle total dos detalhes",
         desc: "Configure registries, prefixos de instalação e parâmetros de execução por serviço. O Envis elimina a repetição sem esconder os controles que os desenvolvedores precisam.",
-        image: "/docs/en/showcase-en-3.png",
+        image: "/docs/en/showcase-en-3.jpg",
         alt: "Configurando parâmetros de ambiente do Node.js no Envis"
       }
     ]
@@ -155,7 +155,7 @@ export const pt: Translations = {
     title: "Algumas coisas para saber antes de começar",
     items: [
       { question: "O Envis é gratuito?", answer: "Sim. O Envis é um projeto de código aberto lançado sob a Licença GPL-3.0 e pode ser baixado e usado gratuitamente." },
-      { question: "Quais sistemas operacionais são suportados?", answer: "O Envis foi criado para macOS, Windows e Linux. Esta página oferece atualmente a versão para macOS Apple Silicon; acompanhe o GitHub Releases para outras plataformas." },
+      { question: "Quais sistemas operacionais são suportados?", answer: "O Envis foi criado para macOS, Windows e Linux. Esta página oferece atualmente a versão universal para macOS; acompanhe o GitHub Releases para outras plataformas." },
       { question: "Ele vai modificar meu ambiente global?", answer: "O Envis foi projetado para isolar serviços e versões entre projetos, minimizando alterações no ambiente global do seu sistema." },
       { question: "Quais serviços ele pode gerenciar?", answer: "Abrange linguagens comuns, bancos de dados, servidores, Hosts e serviços personalizados, com mais integrações planejadas." },
       { question: "Como uma equipe pode usar o Envis?", answer: "Exporte o ambiente de um projeto e peça aos colegas de equipe que o importem para estabelecer uma configuração consistente mais rapidamente." }

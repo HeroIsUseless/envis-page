@@ -2,7 +2,7 @@
 
 Envis est un gestionnaire d'environnements de développement libre, open source et multiplateforme. Il réunit le téléchargement, l'installation, la configuration, le changement de version et le démarrage ou l'arrêt d'outils de développement au même endroit, pour que chaque projet dispose d'un environnement isolé et reproductible.
 
-![Interface d'Envis](./1.png)
+![Interface d'Envis](./1.jpg)
 
 ## Ce que résout Envis
 
@@ -26,17 +26,17 @@ Un **service** est un outil ou un runtime au sein d'un environnement, par exempl
 
 Ouvrez Envis et créez un environnement depuis la page d'accueil. Donnez-lui un nom qui décrit son objectif. Des projets différents devraient généralement utiliser des environnements différents, tandis que des projets liés peuvent en partager un.
 
-![Créer un environnement](./2.png)
+![Créer un environnement](./2.jpg)
 
 ### 2. Ajouter un service
 
 Ouvrez l'environnement et ajoutez un service. Choisissez le type de service et la version. Par exemple, ajoutez un service Node.js à ce projet :
 
-![Ajouter un service](./3.png)
+![Ajouter un service](./3.jpg)
 
 Si cette version n'a pas encore été téléchargée, Envis la télécharge, l'extrait et l'installe automatiquement, puis l'ajoute à l'environnement courant. Les nouveaux services sont activés par défaut, et vous pouvez basculer leur activation depuis le panneau du service.
 
-![Activer un service](./4.png)
+![Activer un service](./4.jpg)
 
 ### 3. Configurer le service
 

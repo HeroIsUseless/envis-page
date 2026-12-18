@@ -3,7 +3,7 @@ import type { PostLocalized, PostSlug } from '../../lib/post-types'
 export const posts: Record<PostSlug, PostLocalized> = {
   'nodejs-versions': {
     title: "Versions de Node.js, npm et Corepack : un guide",
-    description: "Du choix entre LTS et Current aux versions majeures, aux registres npm, au préfixe global et à Corepack : une carte pratique de la gestion des environnements Node.js.",
+    description: "Du choix entre LTS et Current aux registres npm, au préfixe global et à Corepack : un guide pratique pour gérer les environnements Node.js.",
     lede: "Comprenez le rythme des versions, les capacités clés du runtime et où vont réellement les paquets npm.",
     keywords: ["versions de Node.js", "Node.js LTS", "registre npm", "préfixe npm", "Corepack", "Envis"],
   },

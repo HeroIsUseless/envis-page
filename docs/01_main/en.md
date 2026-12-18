@@ -2,7 +2,7 @@
 
 Envis is a free, open-source, cross-platform development environment manager. It brings downloading, installing, configuring, switching versions, and starting or stopping developer tools into one place, so every project gets an isolated and reproducible environment.
 
-![Envis interface](./1.png)
+![Envis interface](./1.jpg)
 
 ## What Envis solves
 
@@ -26,17 +26,17 @@ A **service** is a tool or runtime inside an environment, such as Node.js, Java,
 
 Open Envis and create an environment from the home page. Give it a name that describes its purpose. Different projects should usually use different environments, while related projects can share one.
 
-![Create an environment](./2.png)
+![Create an environment](./2.jpg)
 
 ### 2. Add a service
 
 Open the environment and add a service. Choose the service type and version. For example, add a Node.js service to this project:
 
-![Add a service](./3.png)
+![Add a service](./3.jpg)
 
 If that version has not been downloaded yet, Envis downloads, extracts, and installs it automatically, then adds it to the current environment. New services are activated by default, and you can toggle activation from the service panel.
 
-![Activate a service](./4.png)
+![Activate a service](./4.jpg)
 
 ### 3. Configure the service
 

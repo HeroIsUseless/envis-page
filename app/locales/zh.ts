@@ -94,21 +94,21 @@ export const zh = {
         number: "01",
         title: "为项目创建独立环境",
         desc: "用一个名字建立专属工作区。每个项目拥有自己的服务组合与版本，不污染系统，也不影响其他项目。",
-        image: "/docs/01_main/2.png",
+        image: "/docs/01_main/2.jpg",
         alt: "在 Envis 中创建新的隔离开发环境"
       },
       {
         number: "02",
         title: "按需要选择服务与版本",
         desc: "从编程语言、数据库到服务器，按项目真实需求组合服务。已安装版本可以直接复用，缺少的版本随用随下。",
-        image: "/docs/01_main/3.png",
+        image: "/docs/01_main/3.jpg",
         alt: "在 Envis 中选择 Node.js 服务版本"
       },
       {
         number: "03",
         title: "细节配置仍然完全可控",
         desc: "Registry、安装前缀和运行参数都能单独设置。Envis 简化重复工作，但不会藏起开发者真正需要的控制权。",
-        image: "/docs/01_main/4.png",
+        image: "/docs/01_main/4.jpg",
         alt: "在 Envis 中配置 Node.js 环境参数"
       }
     ]
@@ -153,7 +153,7 @@ export const zh = {
     title: "开始之前，你可能还想知道",
     items: [
       { question: "Envis 是免费的吗？", answer: "是。Envis 是基于 GPL-3.0 协议发布的开源项目，你可以免费下载和使用。" },
-      { question: "支持哪些操作系统？", answer: "Envis 面向 macOS、Windows 和 Linux 构建。当前页面提供 macOS Apple Silicon 安装包，其他平台版本请关注 GitHub Releases。" },
+      { question: "支持哪些操作系统？", answer: "Envis 面向 macOS、Windows 和 Linux 构建。当前页面提供 macOS 通用安装包，其他平台版本请关注 GitHub Releases。" },
       { question: "它会修改我的全局环境吗？", answer: "Envis 的核心目标是让不同项目的服务和版本彼此隔离，尽量减少对系统全局环境的影响。" },
       { question: "可以管理哪些服务？", answer: "当前涵盖常见编程语言、数据库、服务器、Hosts 与自定义服务，并会持续扩展。" },
       { question: "团队如何使用 Envis？", answer: "将项目环境配置导出并交给团队成员导入，即可更快建立一致的开发环境。" }
@@ -188,7 +188,7 @@ export const zh = {
     blogHeroTitle: "理解工具，也理解工具背后的系统",
     blogHeroDescription: "关于开发环境、运行时、包管理器与 Envis 实践的教程与技术文章。",
     blogTitle: "Envis 开发者博客",
-    blogDescription: "开发环境、运行时、包管理器与工程实践。",
+    blogDescription: "Envis 开发者博客：分享开发环境、运行时、包管理器与工程实践，记录 Envis 的设计思路、使用教程与版本更新。",
     articleCount: "{n} 篇",
     readTime: "约 {n} 分钟",
     themeLight: "浅色",

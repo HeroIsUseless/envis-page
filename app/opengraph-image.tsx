@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og'
+import { LATEST_VERSION } from './lib/site'
 
 export const runtime = 'edge'
 export const dynamic = 'force-static'
@@ -97,7 +98,7 @@ export default async function OgImage() {
               color: '#10B981',
             }}
           >
-            v0.1.0 • 开源 • GPL-3.0
+            v{LATEST_VERSION} • 开源 • GPL-3.0
           </div>
         </div>
       </div>

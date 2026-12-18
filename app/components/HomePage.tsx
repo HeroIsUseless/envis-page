@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import type { Locale } from '../lib/i18n'
 import { getLocaleConfig } from '../lib/i18n'
+import { MACOS_DOWNLOAD_URL } from '../lib/site'
 import type { Translations } from '../locales/zh'
 
 interface HomePageProps {
@@ -84,8 +85,9 @@ export function HomePage({ locale, t }: HomePageProps) {
             <span className="hidden sm:inline">{t.nav.github}</span>
           </a>
           <a
-            href="/Envis_0.1.0_aarch64.dmg"
-            download
+            href={MACOS_DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-1.5 p-2 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium transition-colors sm:px-3 sm:py-1.5"
             aria-label={t.nav.download}
           >
@@ -120,8 +122,9 @@ export function HomePage({ locale, t }: HomePageProps) {
             </div>
             <div className="flex items-center justify-center gap-4 pt-4">
               <a
-                href="/Envis_0.1.0_aarch64.dmg"
-                download
+                href={MACOS_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2.5 px-4 py-2 rounded-xl md:px-7 md:py-3.5 bg-blue-500 hover:bg-blue-600 text-white text-sm md:text-base font-medium transition-all hover:scale-105 shadow-lg shadow-blue-500/25"
                 aria-label={`${t.hero.downloadBtn} — Envis`}
               >
@@ -149,10 +152,10 @@ export function HomePage({ locale, t }: HomePageProps) {
               </div>
               <div className="product-frame relative mx-auto max-w-200 shadow-[0_30px_70px_-35px_rgba(15,23,42,0.35)]">
                 <Image
-                  src={locale === 'zh' || locale === 'zh-Hant' ? '/Shot.png' : '/docs/en/hero-en.png'}
+                  src={locale === 'zh' || locale === 'zh-Hant' ? '/Shot.jpg' : '/docs/en/hero-en.jpg'}
                   alt={t.seo.title}
-                  width={1800}
-                  height={1125}
+                  width={1600}
+                  height={1200}
                   priority
                   sizes="(max-width: 800px) 100vw, 800px"
                   className="h-auto w-full"

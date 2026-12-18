@@ -7,8 +7,8 @@ import {
   getContentLocale,
   getLocaleConfig,
   getTranslations,
+  indexedLocales,
   localePath,
-  supportedLocales,
 } from './i18n'
 import type { PostKind, PostLocalized, PostSlug } from './post-types'
 import { posts as postsZh } from '../locales/posts/zh'
@@ -96,7 +96,7 @@ export function buildPostMetadata(slug: PostSlug, locale: Locale): Metadata {
     openGraph: {
       type: 'article',
       locale: cfg.ogLocale,
-      alternateLocale: supportedLocales.filter((l) => l !== locale).map((l) => getLocaleConfig(l).ogLocale),
+      alternateLocale: indexedLocales.filter((l) => l !== locale).map((l) => getLocaleConfig(l).ogLocale),
       url: `https://envis.app${url}`,
       siteName: 'Envis',
       title: post.title,

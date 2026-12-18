@@ -44,6 +44,11 @@ export function getContentLocale(locale: Locale): Locale {
   return fallbackLocales.includes(locale) ? 'en' : locale
 }
 
+/** Locales that should be indexed and included in hreflang/sitemap. */
+export const indexedLocales = supportedLocales.filter(
+  (locale) => !fallbackLocales.includes(locale),
+) as Locale[]
+
 const translations: Partial<Record<Locale, Translations>> = {
   zh,
   en,
@@ -95,7 +100,7 @@ export function localePath(locale: Locale, path = '/'): string {
 export function alternatingLanguages(path = '/'): Record<string, string> {
   const normalized = path.startsWith('/') ? path : `/${path}`
   const languages: Record<string, string> = {}
-  for (const locale of supportedLocales) {
+  for (const locale of indexedLocales) {
     languages[localeConfigs[locale].hreflang] = localePath(locale, normalized)
   }
   languages['x-default'] = localePath(defaultLocale, normalized)

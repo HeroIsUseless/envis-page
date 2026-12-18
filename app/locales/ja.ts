@@ -96,21 +96,21 @@ export const ja: Translations = {
         number: "01",
         title: "プロジェクト専用の環境を作成",
         desc: "サービスとバージョンを独自に持つワークスペースに名前を付けます。システムを汚さず、他のプロジェクトにも影響しません。",
-        image: "/docs/en/showcase-en-1.png",
+        image: "/docs/en/showcase-en-1.jpg",
         alt: "Envis で新しい分離された開発環境を作成している画面"
       },
       {
         number: "02",
         title: "必要なサービスとバージョンを選択",
         desc: "言語、データベース、サーバーをプロジェクトに合わせて組み合わせます。インストール済みのバージョンは再利用でき、必要なら別のバージョンをダウンロードできます。",
-        image: "/docs/en/showcase-en-2.png",
+        image: "/docs/en/showcase-en-2.jpg",
         alt: "Envis で Node.js サービスのバージョンを選択している画面"
       },
       {
         number: "03",
         title: "細部まで完全にコントロール",
         desc: "レジストリ、インストール prefix、実行時の設定をサービスごとに構成できます。Envis は反復作業を減らしつつ、開発者に必要な制御を隠しません。",
-        image: "/docs/en/showcase-en-3.png",
+        image: "/docs/en/showcase-en-3.jpg",
         alt: "Envis で Node.js の環境設定を構成している画面"
       }
     ]
@@ -155,7 +155,7 @@ export const ja: Translations = {
     title: "始める前に知っておきたいこと",
     items: [
       { question: "Envis は無料ですか？", answer: "はい。Envis は GPL-3.0 ライセンスで公開されているオープンソースプロジェクトで、無料でダウンロードして利用できます。" },
-      { question: "対応しているオペレーティングシステムは？", answer: "Envis は macOS、Windows、Linux 向けに構築されています。このページでは現在 macOS の Apple Silicon ビルドを提供しています。他のプラットフォームについては GitHub Releases をご確認ください。" },
+      { question: "対応しているオペレーティングシステムは？", answer: "Envis は macOS、Windows、Linux 向けに構築されています。このページでは現在 macOS のユニバーサルビルドを提供しています。他のプラットフォームについては GitHub Releases をご確認ください。" },
       { question: "グローバル環境は変更されますか？", answer: "Envis はプロジェクト間でサービスとバージョンを分離する設計で、システム全体のグローバル環境への変更を最小限に抑えます。" },
       { question: "どのようなサービスを管理できますか？", answer: "一般的な言語、データベース、サーバー、Hosts、カスタムサービスをカバーしており、今後さらに統合を拡充する予定です。" },
       { question: "チームで Envis を使うには？", answer: "プロジェクトの環境をエクスポートし、チームメンバーがインポートすれば、より早く一貫した環境を構築できます。" }

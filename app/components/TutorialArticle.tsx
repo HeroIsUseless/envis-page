@@ -61,8 +61,8 @@ export function TutorialArticle({ locale, slug, markdown, imageBase }: TutorialA
                   <Image
                     src={resolvedSrc}
                     alt={alt ?? ''}
-                    width={960}
-                    height={540}
+                    width={1600}
+                    height={1200}
                     style={{ maxWidth: '100%', height: 'auto', borderRadius: 8 }}
                     unoptimized
                   />

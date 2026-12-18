@@ -96,21 +96,21 @@ export const zhHant: Translations = {
         number: "01",
         title: "為專案建立獨立環境",
         desc: "用一個名稱建立專屬工作區。每個專案擁有自己的服務組合與版本，不污染系統，也不影響其他專案。",
-        image: "/docs/01_main/2.png",
+        image: "/docs/01_main/2.jpg",
         alt: "在 Envis 中建立新的隔離開發環境"
       },
       {
         number: "02",
         title: "依需求選擇服務與版本",
         desc: "從程式語言、資料庫到伺服器，依專案實際需求組合服務。已安裝的版本可以直接沿用，缺少的版本隨用隨下載。",
-        image: "/docs/01_main/3.png",
+        image: "/docs/01_main/3.jpg",
         alt: "在 Envis 中選擇 Node.js 服務版本"
       },
       {
         number: "03",
         title: "細節設定依然完全可控",
         desc: "Registry、安裝前綴與執行參數都能個別設定。Envis 簡化重複工作，但不會藏起開發者真正需要的控制權。",
-        image: "/docs/01_main/4.png",
+        image: "/docs/01_main/4.jpg",
         alt: "在 Envis 中設定 Node.js 環境參數"
       }
     ]
@@ -155,7 +155,7 @@ export const zhHant: Translations = {
     title: "開始之前，你可能還想知道",
     items: [
       { question: "Envis 是免費的嗎？", answer: "是。Envis 是依 GPL-3.0 授權條款發布的開源專案，你可以免費下載和使用。" },
-      { question: "支援哪些作業系統？", answer: "Envis 以 macOS、Windows 與 Linux 為目標建置。目前本頁面提供 macOS Apple Silicon 安裝檔，其他平台版本請關注 GitHub Releases。" },
+      { question: "支援哪些作業系統？", answer: "Envis 以 macOS、Windows 與 Linux 為目標建置。目前本頁面提供 macOS 通用安裝檔，其他平台版本請關注 GitHub Releases。" },
       { question: "它會修改我的全域環境嗎？", answer: "Envis 的核心目標是讓不同專案的服務與版本彼此隔離，盡量減少對系統全域環境的影響。" },
       { question: "可以管理哪些服務？", answer: "目前涵蓋常見程式語言、資料庫、伺服器、Hosts 與自訂服務，並會持續擴充。" },
       { question: "團隊如何使用 Envis？", answer: "將專案環境設定匯出並交給團隊成員匯入，即可更快建立一致的開發環境。" }
@@ -190,7 +190,7 @@ export const zhHant: Translations = {
     blogHeroTitle: "理解工具，也理解工具背後的系統",
     blogHeroDescription: "關於開發環境、執行環境、套件管理器與 Envis 實務的教學與技術文章。",
     blogTitle: "Envis 開發者部落格",
-    blogDescription: "開發環境、執行環境、套件管理器與工程實務。",
+    blogDescription: "Envis 開發者部落格：分享開發環境、執行環境、套件管理器與工程實務，記錄 Envis 的設計思路、使用教學與版本更新。",
     articleCount: "{n} 篇",
     readTime: "約 {n} 分鐘",
     themeLight: "淺色",

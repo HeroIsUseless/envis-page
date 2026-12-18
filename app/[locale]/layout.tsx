@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import '../globals.css'
-import { getLocaleConfig, getTranslations, isLocale, supportedLocales, type Locale } from '../lib/i18n'
+import { fallbackLocales, getLocaleConfig, getTranslations, isLocale, supportedLocales, type Locale } from '../lib/i18n'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -37,7 +37,7 @@ export async function generateMetadata({
     creator: 'Envis Team',
     publisher: 'Envis Team',
     robots: {
-      index: true,
+      index: !fallbackLocales.includes(locale),
       follow: true,
     },
   }

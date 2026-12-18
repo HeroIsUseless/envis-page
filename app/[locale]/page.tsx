@@ -6,9 +6,9 @@ import {
   alternatingLanguages,
   getLocaleConfig,
   getTranslations,
+  indexedLocales,
   isLocale,
   localePath,
-  supportedLocales,
 } from '../lib/i18n'
 
 type Props = { params: Promise<{ locale: string }> }
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: 'website',
       locale: cfg.ogLocale,
-      alternateLocale: supportedLocales.filter((l) => l !== locale).map((l) => getLocaleConfig(l).ogLocale),
+      alternateLocale: indexedLocales.filter((l) => l !== locale).map((l) => getLocaleConfig(l).ogLocale),
       url: `https://envis.app${localePath(locale, '/')}`,
       siteName: 'Envis',
       title: t.seo.ogTitle,

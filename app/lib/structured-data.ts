@@ -1,5 +1,6 @@
 import type { Locale } from './i18n'
 import { getLocaleConfig, getTranslations, localePath } from './i18n'
+import { LATEST_RELEASE_URL, LATEST_VERSION } from './site'
 
 interface StructuredDataConfig {
   locale: Locale
@@ -34,8 +35,8 @@ export function generateStructuredData({ locale }: StructuredDataConfig) {
           "availability": "https://schema.org/InStock"
         },
         "downloadUrl": "https://github.com/xopenbeta/envis-app/releases",
-        "softwareVersion": "0.1.0",
-        "releaseNotes": "https://github.com/xopenbeta/envis-app/releases/tag/v0.1.0",
+        "softwareVersion": LATEST_VERSION,
+        "releaseNotes": LATEST_RELEASE_URL,
         "screenshot": `${baseUrl}/opengraph-image`,
         "featureList": featureList,
         "keywords": t.seo.keywords.join(','),
