@@ -34,13 +34,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'Envis',
       title: t.ui.blogTitle,
       description: t.ui.blogDescription,
-      images: ['https://envis.app/opengraph-image'],
+      images: ['https://envis.app/opengraph-image/'],
     },
     twitter: {
       card: 'summary_large_image',
       title: t.ui.blogTitle,
       description: t.ui.blogDescription,
-      images: ['https://envis.app/opengraph-image'],
+      images: ['https://envis.app/opengraph-image/'],
     },
   }
 }

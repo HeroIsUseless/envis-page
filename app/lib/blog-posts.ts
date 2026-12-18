@@ -105,13 +105,13 @@ export function buildPostMetadata(slug: PostSlug, locale: Locale): Metadata {
       modifiedTime: iso,
       authors: ['Envis Team'],
       tags: post.keywords,
-      images: ['https://envis.app/opengraph-image'],
+      images: ['https://envis.app/opengraph-image/'],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      images: ['https://envis.app/opengraph-image'],
+      images: ['https://envis.app/opengraph-image/'],
     },
   }
 }
@@ -134,7 +134,7 @@ export function buildPostStructuredData(slug: PostSlug, locale: Locale) {
       name: 'Envis',
       logo: { '@type': 'ImageObject', url: 'https://envis.app/app-icon.png' },
     },
-    image: 'https://envis.app/opengraph-image',
+    image: 'https://envis.app/opengraph-image/',
   }
 }
 

@@ -37,7 +37,7 @@ export function generateStructuredData({ locale }: StructuredDataConfig) {
         "downloadUrl": "https://github.com/xopenbeta/envis-app/releases",
         "softwareVersion": LATEST_VERSION,
         "releaseNotes": LATEST_RELEASE_URL,
-        "screenshot": `${baseUrl}/opengraph-image`,
+        "screenshot": `${baseUrl}/opengraph-image/`,
         "featureList": featureList,
         "keywords": t.seo.keywords.join(','),
         "inLanguage": cfg.htmlLang,

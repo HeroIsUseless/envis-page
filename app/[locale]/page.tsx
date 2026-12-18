@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: t.seo.ogDescription,
       images: [
         {
-          url: 'https://envis.app/opengraph-image',
+          url: 'https://envis.app/opengraph-image/',
           width: 1200,
           height: 630,
           alt: t.seo.ogTitle,
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: t.seo.ogTitle,
       description: t.seo.ogDescription,
-      images: ['https://envis.app/opengraph-image'],
+      images: ['https://envis.app/opengraph-image/'],
     },
   }
 }
