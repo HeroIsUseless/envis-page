@@ -1,0 +1,435 @@
+{
+  "services": [
+    {
+      "slug": "nodejs",
+      "name": "Node.js",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Node.js environment manager",
+      "description": "Install Node.js versions and manage the npm registry, global package prefix, `PNPM_HOME`, and global packages for each environment.",
+      "h1": "Node.js versions, npm, and pnpm for each environment",
+      "lede": "Envis installs the Node.js build you choose, then activates it for the environment so `node`, `npm`, and global tools resolve from one place. The panel keeps npm settings and global packages tied to that environment.",
+      "overview": [
+        "Envis downloads Node.js builds into its services folder and activates the version selected for an environment. Activation adds the Node.js binary directory and, when it exists, the npm prefix `bin` directory to `PATH`, so `node`, `npm`, and `npx` resolve to that build in a new terminal.",
+        "The Node.js panel manages the npm registry, `NPM_CONFIG_PREFIX`, `PNPM_HOME`, and global npm packages. It also detects common version managers and warns about Node.js 14 on Apple Silicon, where the x64 build needs Rosetta 2."
+      ],
+      "manages": [
+        "Node.js versions: install a build, then choose which one an environment activates.",
+        "npm registry URL, with Quick Set presets for the official registry and npmmirror.",
+        "`NPM_CONFIG_PREFIX`, the install location for global npm packages, with a folder picker.",
+        "`PNPM_HOME`, the storage location for pnpm global packages, with a folder picker.",
+        "Global npm packages: list installed packages and install a new package by name.",
+        "Conflicting version managers such as `nvm`, `fnm`, `n`, `volt`, and `nvs`, shown in a warning banner."
+      ],
+      "configuration": [
+        "`NPM_CONFIG_REGISTRY` is exported while the service is active; the registry field accepts any URL.",
+        "Quick Set applies `https://registry.npmjs.org/` or `https://registry.npmmirror.com/`.",
+        "`NPM_CONFIG_PREFIX` is exported on activation and its `bin` directory joins `PATH` when that directory exists.",
+        "`PNPM_HOME` is created or exported, then added to `PATH` while the environment is active.",
+        "Global installs run `npm install -g <package>` in the active Node.js environment.",
+        "Registry, prefix, and `PNPM_HOME` values are stored in the service metadata for that environment."
+      ],
+      "steps": [
+        "Add Node.js to the environment and select the version to install.",
+        "Activate the environment so the Node.js binaries and configured prefix are on `PATH`.",
+        "Open the Node.js panel to set the registry, npm prefix, and `PNPM_HOME`.",
+        "Install global packages from the panel, or use `npm install -g` in the terminal.",
+        "Run `node --version` and `npm --version` to confirm the active build."
+      ],
+      "notes": [
+        "Node.js 14 has no macOS arm64 build. Envis installs the x64 package and shows a warning; on Apple Silicon, run an x64 terminal under Rosetta 2.",
+        "Envis warns when it finds `nvm`, `fnm`, `n`, `volt`, or `nvs`, since those version managers can take over `node` on `PATH`.",
+        "Changing `NPM_CONFIG_PREFIX` changes where later global installs go and removes the old prefix path from `PATH`."
+      ],
+      "faq": [
+        {
+          "question": "Can I use a different Node.js version in each environment?",
+          "answer": "Yes. Each environment has its own Node.js service entry. Activate the environment whose version you want; Envis then exposes that build and its npm settings to new terminals."
+        },
+        {
+          "question": "Can Envis run Node.js 14 on Apple Silicon?",
+          "answer": "Yes, through the x64 macOS build and Rosetta 2. Node.js 14 has no official arm64 build for macOS, so Envis falls back to x64 and shows a compatibility warning. Run an x64 terminal under Rosetta 2."
+        },
+        {
+          "question": "Does Envis use nvm or another version manager?",
+          "answer": "No. Envis downloads and installs its own Node.js builds and activates the selected version through `PATH`. It detects `nvm`, `fnm`, `n`, `volt`, and `nvs` and warns that they may conflict, but it does not import their versions."
+        }
+      ]
+    },
+    {
+      "slug": "python",
+      "name": "Python",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Python environment, pip, and venv manager",
+      "description": "Install Python versions, configure the pip index, manage virtual environments, and control python/pip aliases from the Python panel.",
+      "h1": "Python versions, pip configuration, virtual environments",
+      "lede": "Envis installs Python builds, can configure the pip index and `python`/`pip` aliases, and manages virtual environments from the panel. It also checks for `uv`, which can conflict with the service.",
+      "overview": [
+        "Envis downloads a Python build into its services folder and activates it by adding the Python binary directory to `PATH`. The panel configures pip through `PIP_INDEX_URL` and can create `python`/`pip` aliases for `python3`/`pip3`.",
+        "The virtual environment view creates environments in the environment's Python folder and lists, opens, or removes them. It also warns when the selected Python lacks `venv` support or when `uv` is installed."
+      ],
+      "manages": [
+        "Python versions: install a build and activate it for the current environment.",
+        "pip index URL, with presets for official PyPI, Tsinghua, and Aliyun, plus a reset action.",
+        "`python` and `pip` aliases that point to `python3` and `pip3`.",
+        "Virtual environments under the environment's Python service folder.",
+        "Virtual environment actions: list, create, open in a terminal, open the folder, and delete.",
+        "A `uv` conflict check and a warning when the selected Python cannot create `venv`."
+      ],
+      "configuration": [
+        "`PIP_INDEX_URL` is written to the terminal configuration and exported for pip; the field accepts a mirror URL.",
+        "Quick Set buttons fill the official PyPI index, Tsinghua, and Aliyun mirrors, or reset to the default.",
+        "The alias switch adds `python` and `pip` aliases for `python3` and `pip3` in the terminal configuration.",
+        "Virtual environments are created with `python -m venv <path>` under the service folder.",
+        "The venv list covers only environments in the service's managed folder, not venvs created elsewhere.",
+        "Activation exports `PYTHON_HOME` and adds the Python binary directory to `PATH`."
+      ],
+      "steps": [
+        "Add Python to the environment and choose the version to install.",
+        "Activate the environment so the selected Python build is on `PATH`.",
+        "Open the Python panel to set the pip index and enable the `python`/`pip` aliases.",
+        "Create a virtual environment, then open it in a terminal when you need it.",
+        "Run `python --version` or `pip --version` to check the active interpreter."
+      ],
+      "notes": [
+        "Envis detects `uv` and warns that it is incompatible with the current Python service; disable or uninstall `uv` if the warning appears.",
+        "The panel checks `python -m venv --help`; if the selected version does not support `venv`, the virtual environment section shows a warning instead.",
+        "Only virtual environments inside the service's managed folder are listed, so venvs created elsewhere do not appear.",
+        "After applying a pip mirror, confirm the active value with `echo $PIP_INDEX_URL` in the environment terminal."
+      ],
+      "faq": [
+        {
+          "question": "Does Envis support Python virtual environments?",
+          "answer": "Yes. The Python panel lists virtual environments in the service's managed folder, can create a new one there, opens a terminal with it activated, and can delete it. It checks that the selected Python supports `venv` first."
+        },
+        {
+          "question": "What happens if `uv` is installed?",
+          "answer": "Envis detects `uv` and shows a warning that the current Python service is incompatible with it, citing environment variables, package installation, or command behavior. Disable or uninstall `uv` if the warning appears."
+        },
+        {
+          "question": "Can I use `python` and `pip` instead of `python3` and `pip3`?",
+          "answer": "Yes. Enable the alias switch in the Python panel. It adds `python` and `pip` aliases for `python3` and `pip3` in the terminal configuration. Disabling it removes those aliases."
+        }
+      ]
+    },
+    {
+      "slug": "java",
+      "name": "Java",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Java, Maven, and Gradle environment manager",
+      "description": "Install JDK versions and manage `JAVA_HOME`, `JAVA_OPTS`, Maven, Gradle, mirrors, and local repositories per environment.",
+      "h1": "JDK versions with Maven and Gradle configuration",
+      "lede": "Envis installs JDK builds and activates the selected one for an environment. The panel also downloads and configures Maven and Gradle, including their homes, Maven mirror, and local repository.",
+      "overview": [
+        "Envis manages JDK builds and exposes the selected one through `JAVA_HOME` and `PATH`. Activation also applies `JAVA_OPTS` and the Maven and Gradle homes you configured, so build tools use the same JDK.",
+        "The panel reports the JDK version, vendor, runtime, and installation path. For Maven and Gradle it can download and initialize a tool, set the homes, and configure a Maven mirror and local repository."
+      ],
+      "manages": [
+        "JDK versions, with `JAVA_HOME` set by Envis and `JAVA_OPTS` editable in the panel.",
+        "Java runtime details: version, vendor, runtime string, and installation path while active.",
+        "Maven download and initialization, with `MAVEN_HOME` exported on activation.",
+        "Gradle download and initialization, with `GRADLE_HOME` and `GRADLE_USER_HOME` settings.",
+        "Maven remote repository and local repository settings written into the Maven configuration."
+      ],
+      "configuration": [
+        "`JAVA_HOME` is read-only in the panel; activation exports the JDK home and adds its `bin` directory to `PATH`.",
+        "`JAVA_OPTS` is applied with the Apply button and exported when the Java service is activated.",
+        "`MAVEN_HOME` and `M2_HOME` are exported on activation after Maven is initialized, and its `bin` directory joins `PATH`.",
+        "`MAVEN_REPO_URL` sets the mirror that Envis points to in Maven's `settings.xml`.",
+        "`MAVEN_LOCAL_REPO` sets the `<localRepository>` path that Envis writes into Maven's `settings.xml`.",
+        "`GRADLE_HOME` and `GRADLE_USER_HOME` are exported on activation, and `GRADLE_HOME/bin` is added to `PATH`."
+      ],
+      "steps": [
+        "Add Java to the environment and choose the JDK version.",
+        "Activate the environment so `JAVA_HOME` and the JDK `bin` directory are set.",
+        "Set `JAVA_OPTS` if you need JVM flags, then click Apply.",
+        "Download and initialize Maven and Gradle, then configure their homes and repositories.",
+        "Run `java -version`, `mvn -version`, or `gradle -version` to confirm the toolchain."
+      ],
+      "notes": [
+        "Maven and Gradle are separate from the JDK: download and initialize each one before its home is exported.",
+        "Envis picks a Maven and Gradle release based on the JDK major version; the panel indicates whether each tool is installed.",
+        "Gradle repository mirrors are not configured by the panel; the panel recommends setting them in each project's `settings.gradle` or `build.gradle`.",
+        "Deactivating Java removes `JAVA_HOME`, `JAVA_OPTS`, and the Maven and Gradle exports from the terminal configuration."
+      ],
+      "faq": [
+        {
+          "question": "Is Maven installed with the JDK?",
+          "answer": "Not by default. Maven and Gradle are separate downloads in the Java panel, and each must be downloaded and initialized before its home is exported. The Add Service flow also offers a Maven install option while adding Java."
+        },
+        {
+          "question": "Which Maven repository does Envis use by default?",
+          "answer": "The default is `https://repo.maven.apache.org/maven2`, the Maven Central path. Quick Set also offers Aliyun and Tsinghua mirrors, and you can edit the URL before applying it."
+        },
+        {
+          "question": "Does Envis configure Gradle repositories?",
+          "answer": "No. Gradle mirrors are not set by the panel. It provides `GRADLE_HOME` and an optional `GRADLE_USER_HOME`, and recommends configuring remote repositories in each project's `settings.gradle` or `build.gradle`."
+        }
+      ]
+    },
+    {
+      "slug": "php",
+      "name": "PHP",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "PHP toolchain and php.ini manager",
+      "description": "Install PHP builds and inspect `php.ini` values for memory, uploads, POST size, execution time, and timezone from the PHP panel.",
+      "h1": "PHP toolchain and php.ini overview",
+      "lede": "Envis installs PHP as a toolchain, not a server. Activation adds `bin`/`sbin` to `PATH` and exports `PHP_HOME` and `PHPRC`; the panel reads the active `php.ini` and shows its key limits.",
+      "overview": [
+        "PHP is a toolchain service in Envis. It has no start or stop control and no daemon: activation adds `bin` and `sbin` to `PATH` and exports `PHP_HOME`, plus `PHPRC` when a `php.ini` is found.",
+        "The PHP panel reads the configured `php.ini` and shows values for `memory_limit`, `upload_max_filesize`, `post_max_size`, `max_execution_time`, and `date.timezone`. You can choose a different file with the picker; the values are displayed for review."
+      ],
+      "manages": [
+        "PHP builds as a toolchain, installed by Envis and activated per environment.",
+        "`PHP_HOME` and `PHPRC` exports on activation, with `bin` and `sbin` on `PATH`.",
+        "The active `php.ini` path, with a file picker to point Envis at another file.",
+        "An overview of `memory_limit`, `upload_max_filesize`, `post_max_size`, `max_execution_time`, and `date.timezone`.",
+        "A read-only view of the `php.ini` source with syntax highlighting."
+      ],
+      "configuration": [
+        "`PHP_HOME` is exported to the PHP package root; `PHPRC` is exported when the default `php.ini` exists.",
+        "On Unix, activation adds `bin` and `sbin` to `PATH`; on Windows it adds the package root.",
+        "The default configuration is `etc/php.ini` on Unix and `php.ini` in the package root on Windows.",
+        "The selected file is stored as `PHP_INI` in the environment's service metadata.",
+        "The overview reads `memory_limit`, `upload_max_filesize`, `post_max_size`, `max_execution_time`, and `date.timezone`."
+      ],
+      "steps": [
+        "Add PHP to the environment and select the version to install.",
+        "Activate the environment to add `bin` and `sbin` to `PATH` and export `PHP_HOME` and `PHPRC`.",
+        "Open the PHP panel and confirm the active `php.ini` path.",
+        "Choose another `php.ini` with the picker if the project uses a custom file.",
+        "Review the limit values in the overview and the raw settings in the source tab."
+      ],
+      "notes": [
+        "PHP is a toolchain only: activation does not start a web server or any other long-running process.",
+        "`PHPRC` is exported only when the default `php.ini` exists in the package; the panel's picker changes which file it reads.",
+        "The panel shows `php.ini` values for review; it does not provide controls to change memory, upload, or timezone limits."
+      ],
+      "faq": [
+        {
+          "question": "Does activating PHP start a server?",
+          "answer": "No. PHP is a toolchain service. Activation adds `bin` and `sbin` to `PATH` and exports `PHP_HOME` and, when the default file exists, `PHPRC`. There is no start, stop, or restart control."
+        },
+        {
+          "question": "Can I edit `php.ini` settings like `memory_limit` in Envis?",
+          "answer": "No. Envis reads the configured `php.ini` and shows the common limit values and the raw file, but editing happens outside the panel. Change the file directly and reopen the panel to read the new values."
+        },
+        {
+          "question": "How does Envis find the `php.ini` file?",
+          "answer": "By default it uses `etc/php.ini` inside the PHP package on Unix and `php.ini` in the package root on Windows. You can point the panel at another file, and the selected path is stored as `PHP_INI`."
+        }
+      ]
+    },
+    {
+      "slug": "rust",
+      "name": "Rust",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Rust toolchain and Cargo environment manager",
+      "description": "Install Rust toolchains and manage `RUST_HOME` plus optional `CARGO_HOME` storage for each local Envis environment.",
+      "h1": "Rust toolchains with configurable Cargo storage",
+      "lede": "Envis installs Rust toolchains and activates the selected one for an environment. Activation exports `RUST_HOME`, adds the toolchain binaries to `PATH`, and applies an optional `CARGO_HOME`.",
+      "overview": [
+        "Envis installs Rust toolchains into its services folder and activates the selected version for an environment. Activation exports `RUST_HOME`, adds the toolchain `bin` directory to `PATH`, and makes `rustc` and `cargo` available in the terminal.",
+        "By default Envis keeps Cargo's registry, package downloads, and binaries in a `cargo` folder beside the toolchain. Set `CARGO_HOME` to move that data, then re-activate the service for the change to take effect."
+      ],
+      "manages": [
+        "Rust toolchain versions, installed into Envis's services folder and activated per environment.",
+        "`RUST_HOME`, set from the selected toolchain and exported on activation.",
+        "`CARGO_HOME`, with an optional custom location and a default Cargo folder.",
+        "The toolchain `bin` directory on `PATH`, providing `rustc` and `cargo`.",
+        "The Cargo `bin` directory on `PATH`, so installed Cargo tools remain discoverable."
+      ],
+      "configuration": [
+        "`RUST_HOME` is exported when the service activates, and the toolchain `bin` directory is added to `PATH`.",
+        "`CARGO_HOME` defaults to the toolchain's `cargo` folder, which Envis creates if it does not exist.",
+        "A custom `CARGO_HOME` is exported on activation and its `bin` directory is added to `PATH`.",
+        "`CARGO_HOME` changes take effect after the Rust service is reactivated.",
+        "The Apply button saves the Cargo path; `RUST_HOME` remains read-only in the panel."
+      ],
+      "steps": [
+        "Add Rust to the environment and select the toolchain version to install.",
+        "Activate the environment so `RUST_HOME` and the toolchain `bin` directory are available.",
+        "Optionally set `CARGO_HOME`, then click Apply and reactivate the service.",
+        "Run `rustc --version` and `cargo --version` in the environment terminal."
+      ],
+      "notes": [
+        "Activation requires Rust 1.85.0 or newer; older toolchains are rejected with an edition 2024 compatibility message.",
+        "`CARGO_HOME` stores Cargo's registry index, downloaded packages, and binaries, so moving it changes where new Cargo data goes.",
+        "`RUST_HOME` is read-only in the panel; its value comes from the installed toolchain version.",
+        "The panel shows `RUST_HOME` and `CARGO_HOME`; run `rustc --version` and `cargo --version` in the environment terminal for toolchain versions."
+      ],
+      "faq": [
+        {
+          "question": "Can I set a custom Cargo home directory?",
+          "answer": "Yes. Enter a path in the `CARGO_HOME` field and click Apply. The path is exported with `CARGO_HOME` and its `bin` directory is added to `PATH`; reactivate the Rust service for the change to take effect."
+        },
+        {
+          "question": "Why does activation fail for an older Rust toolchain?",
+          "answer": "Envis requires Rust 1.85.0 or newer for activation because of edition 2024 dependency support. A lower version returns a message asking you to upgrade before the service can be activated."
+        },
+        {
+          "question": "What is the difference between RUST_HOME and CARGO_HOME?",
+          "answer": "`RUST_HOME` is the installed toolchain home exported on activation. `CARGO_HOME` controls where Cargo stores its registry index, downloaded packages, and binaries. Both are exported to the terminal environment."
+        }
+      ]
+    },
+    {
+      "slug": "nasm",
+      "name": "NASM",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "NASM assembler toolchain",
+      "description": "Install NASM assembler versions and activate them per environment. As a toolchain, activation only adds the NASM binary path to `PATH`.",
+      "h1": "NASM assembler versions in an Envis environment",
+      "lede": "Envis installs NASM versions and activates the selected assembler for an environment. NASM is a toolchain service: there is no daemon to start, and activation adds its binary path to `PATH`.",
+      "overview": [
+        "NASM is an assembler toolchain in Envis. You choose and install a NASM version when adding the service, then activate it; activation adds the NASM binary path to the environment's `PATH`.",
+        "There is no long-running process, port, or configuration file to manage. The NASM panel confirms the installed toolchain and displays the current version; use `nasm` from an activated environment terminal."
+      ],
+      "manages": [
+        "NASM assembler versions: choose a build during Add Service and install it.",
+        "Activation of the selected NASM version, which adds its binary path to `PATH`.",
+        "A panel status card that shows the current NASM version and explains the toolchain behavior.",
+        "No start, stop, or restart state, because NASM has no long-running process."
+      ],
+      "configuration": [
+        "Activation adds the NASM binary directory to `PATH`; no other environment variable is managed.",
+        "NASM has no Envis-managed configuration file or settings; command-line options are supplied by the user.",
+        "The panel displays the NASM version recorded for the current environment."
+      ],
+      "steps": [
+        "Add NASM to the environment and choose the version to install.",
+        "Activate the environment so the NASM binary path is added to `PATH`.",
+        "Open the NASM panel to confirm the installed version.",
+        "Run `nasm -v` in the environment terminal to check the active assembler."
+      ],
+      "notes": [
+        "NASM is a toolchain service: Envis does not start a background process and offers no start or stop controls.",
+        "The panel exposes no settings beyond the installed version; use NASM command-line options when assembling.",
+        "The NASM version is chosen when the service is added; the panel reports that version rather than switching it."
+      ],
+      "faq": [
+        {
+          "question": "Does activating NASM start a process?",
+          "answer": "No. NASM is an assembler toolchain. Activation adds the NASM binary path to `PATH`; there is no daemon, listener, or start and stop control."
+        },
+        {
+          "question": "How do I check the active NASM version?",
+          "answer": "Open the NASM panel; it shows the version stored in the current environment's service entry. You can also run `nasm -v` in an environment terminal after activating the service."
+        },
+        {
+          "question": "Does Envis set any NASM environment variables?",
+          "answer": "No. NASM has no Envis-managed environment variables. Activation only adds the NASM binary directory to `PATH`, unlike services that export a home or configuration variable."
+        }
+      ]
+    },
+    {
+      "slug": "go",
+      "name": "Go",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Go toolchain environment manager",
+      "description": "Install Go versions, add the Go binary directory to `PATH`, and export `GOROOT` on activation for the selected environment.",
+      "h1": "Go versions and GOROOT in each environment",
+      "lede": "Envis installs Go toolchains and activates the selected one per environment. Activation adds `go` and `gofmt` to `PATH` and exports `GOROOT`, so multiple Go versions stay predictable.",
+      "overview": [
+        "Envis installs Go versions into its services folder and activates the selected one for an environment. Activation adds the Go `bin` directory to `PATH` and exports `GOROOT`; Go also locates its root from the executable location.",
+        "The Go panel shows the selected version, the install directory, the `go` and `gofmt` executables, and a shortcut to open the install folder. There is no long-running process or per-service configuration file."
+      ],
+      "manages": [
+        "Go versions installed into Envis's services folder and selected per environment.",
+        "The `go` and `gofmt` binaries under the toolchain's `bin` directory.",
+        "`GOROOT`, exported on activation so each version is unambiguous.",
+        "The Go binary directory on `PATH` while the environment is active.",
+        "An install-folder shortcut and a summary of version, binary, and `gofmt` paths."
+      ],
+      "configuration": [
+        "`GOROOT` is exported on activation and the Go `bin` directory is added to `PATH`.",
+        "Go locates its root from the executable location, but Envis still exports `GOROOT` for version switching.",
+        "The Go panel has no configuration fields; it reports the version and paths and relies on activation exports.",
+        "No `GOPATH`, `GOBIN`, or module proxy setting is exposed in the Go panel."
+      ],
+      "steps": [
+        "Add Go to the environment and choose the version to install.",
+        "Activate the environment so the Go `bin` directory is on `PATH` and `GOROOT` is set.",
+        "Open the Go panel to check the install directory and the `go` and `gofmt` paths.",
+        "Run `go version` and `gofmt -h` in the environment terminal."
+      ],
+      "notes": [
+        "Go is a toolchain service: activation adds binaries to `PATH` but does not start a server or background process.",
+        "`GOROOT` is exported even though `go` can find it from its own location, which keeps version switching explicit.",
+        "The Go panel is read-only; it shows the selected version and paths and provides an Open folder action."
+      ],
+      "faq": [
+        {
+          "question": "Does Envis need GOROOT set if Go can find it?",
+          "answer": "Go can derive its root from the executable path, but Envis exports `GOROOT` on activation anyway so switching between installed Go versions is explicit and predictable."
+        },
+        {
+          "question": "Can I manage GOPATH or Go modules from the panel?",
+          "answer": "No. The Go panel reports the toolchain version and paths and does not expose `GOPATH`, `GOBIN`, or module proxy settings. Set those in your shell or project configuration."
+        },
+        {
+          "question": "What does activation add to PATH?",
+          "answer": "Activation adds the Go toolchain's `bin` directory, which contains `go` and `gofmt`, and exports `GOROOT`. There is no start or stop step because Go is a toolchain service."
+        }
+      ]
+    },
+    {
+      "slug": "csharp",
+      "name": "C# / .NET",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "C# / .NET SDK environment manager",
+      "description": "Install .NET SDK versions, manage the install and SDK directories, and export `DOTNET_ROOT` on activation for each environment.",
+      "h1": "C# and .NET SDK versions with DOTNET_ROOT",
+      "lede": "Envis installs .NET SDKs and activates the selected one per environment. Activation adds the SDK package root to `PATH` and exports `DOTNET_ROOT`, so the `dotnet` CLI and tools use the same runtime.",
+      "overview": [
+        "Envis installs .NET SDK versions into its services folder and activates the selected one for an environment. Activation adds the package root, where `dotnet` lives, to `PATH` and exports `DOTNET_ROOT`.",
+        "The C# / .NET panel shows the SDK version, install directory, the `dotnet` executable, and the `sdk` subdirectory. It provides an Open install folder action, and there is no long-running process to start."
+      ],
+      "manages": [
+        ".NET SDK versions installed under Envis's services folder and selected per environment.",
+        "The `dotnet` executable and the `sdk` directory inside the installed package.",
+        "`DOTNET_ROOT`, exported on activation so app hosts and tools resolve the same runtime.",
+        "The package root on `PATH` while the environment is active, exposing the `dotnet` CLI.",
+        "A version and path summary for the selected SDK, plus an Open install folder action."
+      ],
+      "configuration": [
+        "`DOTNET_ROOT` is exported on activation and points at the package root that also contains `dotnet`.",
+        "The package root is added to `PATH`, so `dotnet`, `dotnet build`, and SDK tools resolve to this version.",
+        "The C# / .NET panel has no editable fields; it reports the selected version, install directory, binary, and SDK directory.",
+        "The panel reports the SDK directory as the package's `sdk` subdirectory."
+      ],
+      "steps": [
+        "Add C# / .NET to the environment and choose the SDK version to install.",
+        "Activate the environment so the package root is on `PATH` and `DOTNET_ROOT` is set.",
+        "Open the C# / .NET panel to confirm the install directory and `sdk` path.",
+        "Run `dotnet --version` and `dotnet --list-sdks` in the environment terminal."
+      ],
+      "notes": [
+        ".NET is a toolchain service: activation does not start a server or background process.",
+        "`DOTNET_ROOT` points at the package root; SDKs are under the `sdk` directory reported by the panel.",
+        "The panel is read-only; it reports the selected version and paths and provides an Open install folder action."
+      ],
+      "faq": [
+        {
+          "question": "What is DOTNET_ROOT used for?",
+          "answer": "`DOTNET_ROOT` tells app hosts and .NET tools where the runtime lives. Envis points it at the SDK package root and exports it on activation so the same runtime is found by `dotnet` and tools launched from the environment."
+        },
+        {
+          "question": "Where does Envis install the .NET SDK?",
+          "answer": "Each SDK version is downloaded into Envis's services folder under its own version directory. The panel shows that install directory, the `dotnet` executable, and the `sdk` subdirectory."
+        },
+        {
+          "question": "Does the C# / .NET panel start a process?",
+          "answer": "No. The service is a toolchain: activation adds the package root to `PATH` and exports `DOTNET_ROOT`. You then use `dotnet` from an environment terminal; there is no start or stop control."
+        }
+      ]
+    }
+  ]
+}

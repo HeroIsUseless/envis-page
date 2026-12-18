@@ -34,6 +34,11 @@ export function BlogChrome({
             <Link href={`${pathPrefix}/${isDocs ? 'blog' : 'docs'}/`} className="hidden items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-900 sm:flex dark:text-gray-400 dark:hover:text-white">
               {isDocs ? t.nav.blog : t.nav.docs}
             </Link>
+            {locale === 'en' && (
+              <Link href="/services/" className="hidden items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-900 sm:flex dark:text-gray-400 dark:hover:text-white">
+                Services
+              </Link>
+            )}
             <LanguageSwitcher locale={locale} label={t.ui.switchLanguage} />
             <ThemeToggle
               labels={{

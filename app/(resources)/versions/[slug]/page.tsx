@@ -9,6 +9,16 @@ import { VERSION_PAGES, getRelatedVersions, getVersionPage } from '../../../lib/
 
 export const dynamicParams = false
 
+const SERVICE_PAGE_SLUGS: Record<string, string> = {
+  Python: 'python',
+  Java: 'java',
+  MySQL: 'mysql',
+  Redis: 'redis',
+  MariaDB: 'mariadb',
+  PostgreSQL: 'postgresql',
+  'Node.js': 'nodejs',
+}
+
 type Props = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
@@ -171,6 +181,7 @@ export default async function VersionDetailPage({ params }: Props) {
         <section>
           <h2>More from Envis</h2>
           <ul>
+            {SERVICE_PAGE_SLUGS[page.service] && <li><Link href={`/services/${SERVICE_PAGE_SLUGS[page.service]}/`}>{page.service} service page</Link></li>}
             <li><Link href="/en/docs/"><BookOpen className="mr-1 inline h-4 w-4" />Envis documentation</Link></li>
             <li><Link href="/en/blog/nodejs-versions/">Node.js versions, npm, and Corepack guide</Link></li>
             <li><Link href="/guides/">All Envis guides</Link></li>

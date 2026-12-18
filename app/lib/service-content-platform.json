@@ -1,0 +1,612 @@
+{
+  "services": [
+    {
+      "slug": "mysql",
+      "name": "MySQL",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "MySQL environment manager",
+      "description": "Initialize and run MySQL per environment, then manage databases, users, and per-database grants from one panel.",
+      "h1": "Manage MySQL inside an Envis environment",
+      "lede": "Create an isolated MySQL instance for an environment, initialize it with a root password, and control the server without leaving Envis. The panel adds database, user, and privilege tools once the service is running.",
+      "overview": [
+        "MySQL in Envis is a runnable service scoped to an environment. The panel initializes a fresh instance, starts and stops the server, and reads the active configuration so you can check the port, data directory, and bind address.",
+        "Once the server is running, the same panel lists databases and tables, creates databases and users, and edits per-database grants. It also exposes the MySQL client and a reset action that rebuilds the instance from scratch."
+      ],
+      "manages": [
+        "Initialize MySQL with a root password, port, and bind address, defaulting to local-only access.",
+        "Start, stop, and restart the server, with status polling in the service panel.",
+        "Show the configuration file path and an overview of the data directory, log file, host, and port.",
+        "List databases, expand them to inspect tables, and create new databases while the service is running.",
+        "Create database users, edit their grants, and delete users from the user management section.",
+        "Open the MySQL client or reset initialization from the other operations section."
+      ],
+      "configuration": [
+        "The service uses a `my.cnf` file; select a different configuration file path when the environment needs another setup.",
+        "The configuration overview shows the data directory, log file, bind host, and active port from that file.",
+        "The root password recorded at initialization is stored with the environment and can be revealed in the panel.",
+        "User grants are edited per database, with `SELECT` for read access or `ALL PRIVILEGES` for read and write access.",
+        "Initialization and reset both accept a new root password, port, and bind address; use `0.0.0.0` only when remote access is intended."
+      ],
+      "steps": [
+        "Add MySQL to an environment and activate the service.",
+        "Run initialization and choose the root password, port, and bind address.",
+        "Start the server, then use the database and user sections to create objects and grants.",
+        "Open the MySQL client for SQL work that the panel does not cover.",
+        "Stop the server before resetting if you want to rebuild the instance."
+      ],
+      "notes": [
+        "Reset deletes existing data, configuration files, and users before reinitializing, so it cannot recover previous contents.",
+        "The service must be stopped before the panel accepts a reset; running instances are rejected.",
+        "Databases and users are managed only while the server is running and initialized.",
+        "Default bind behavior is local-only; setting the bind address to `0.0.0.0` exposes MySQL to remote connections."
+      ],
+      "faq": [
+        {
+          "question": "What does resetting MySQL do?",
+          "answer": "Reset removes all existing data, configuration files, and user information, then reinitializes the instance with the new root password you provide. Stop the server first; Envis rejects a reset while MySQL is running."
+        },
+        {
+          "question": "How do I connect from another machine?",
+          "answer": "During initialization, set the bind address to `0.0.0.0` instead of the local-only default, then connect using the configured port and root or user credentials. Envis binds to the local host by default, so remote connections fail until you change that option."
+        },
+        {
+          "question": "Can I run arbitrary SQL from the panel?",
+          "answer": "The panel creates databases and users and lists tables, but it does not provide a general query editor. Use the MySQL client action to open a client session, then run statements there against the environment's instance."
+        }
+      ]
+    },
+    {
+      "slug": "mariadb",
+      "name": "MariaDB",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "MariaDB environment manager",
+      "description": "Initialize and run MariaDB per environment, with panel tools for its databases, users, grants, and configuration.",
+      "h1": "Manage MariaDB inside an Envis environment",
+      "lede": "Run a MariaDB server inside an environment, initialize it with its own root password, and manage databases and users from the panel. Configuration details and a reset flow stay with the environment.",
+      "overview": [
+        "MariaDB is a runnable service that Envis installs per environment. The panel initializes the data directory and root account, controls start, stop, and restart, and reports the saved configuration and connection details.",
+        "The database section lists databases and tables and can create databases; the user section creates accounts and assigns per-database privileges. A client action and a reset action cover queries and rebuilds."
+      ],
+      "manages": [
+        "Initialize MariaDB with a root password, port, and bind address, with local-only access as the default.",
+        "Start, stop, and restart the server and follow its running state in the panel.",
+        "Display the configuration file path plus the data directory, log file, host, and port.",
+        "Browse databases and tables and create new databases while MariaDB is running.",
+        "Create users, change their per-database grants, and remove users from the user list.",
+        "Open the MariaDB client and reset the instance when you need a clean data directory."
+      ],
+      "configuration": [
+        "The environment stores a `my.cnf` configuration file; choose another file path from the configuration section.",
+        "The overview reports the data directory, log file, bind host, and port parsed from the selected file.",
+        "The root password entered at initialization is stored in service metadata for later reference.",
+        "Privileges are assigned per database as `SELECT` or `ALL PRIVILEGES`, matching read and read/write access.",
+        "Initialization and reset accept a port and bind address, so a different instance can avoid port conflicts."
+      ],
+      "steps": [
+        "Add MariaDB to an environment and activate the service.",
+        "Initialize MariaDB with a root password and optional port and bind address.",
+        "Start the server, then create databases and users and adjust their grants.",
+        "Open the MariaDB client for interactive queries beyond the panel's management actions.",
+        "Stop the server before resetting it for a clean rebuild."
+      ],
+      "notes": [
+        "MariaDB installation, data, and configuration stay inside the environment, separate from other databases.",
+        "Reset clears data, configuration, and users before reinitialization and cannot be undone.",
+        "The server must be stopped before the reset action is accepted.",
+        "Like MySQL, local-only access is the default; remote access requires a non-loopback bind address."
+      ],
+      "faq": [
+        {
+          "question": "How is MariaDB different from MySQL in Envis?",
+          "answer": "Both are runnable database services with initialization, server controls, and per-database user grants. In Envis each runs from its own environment-scoped installation and configuration, so the two can be used side by side without sharing data directories."
+        },
+        {
+          "question": "What does resetting MariaDB do?",
+          "answer": "Reset removes existing data, configuration files, and users, then reinitializes the environment's MariaDB instance with the new root password and connection settings you supply. Stop the server before confirming the reset."
+        },
+        {
+          "question": "Can I change a user's access later?",
+          "answer": "Yes. User management supports editing existing accounts, and grants are replaced per database with either `SELECT` or `ALL PRIVILEGES`; the edit dialog writes the full new grant set for that user."
+        }
+      ]
+    },
+    {
+      "slug": "postgresql",
+      "name": "PostgreSQL",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "PostgreSQL environment manager",
+      "description": "Initialize and run PostgreSQL per environment, then manage databases, roles, per-database privileges, and configuration.",
+      "h1": "Manage PostgreSQL inside an Envis environment",
+      "lede": "Give an environment its own PostgreSQL cluster, superuser password, and set of roles. The panel initializes and controls the server, then lets you create databases, grant role privileges, and inspect configuration.",
+      "overview": [
+        "PostgreSQL is a runnable service. The panel creates the configuration files, data directory, and database cluster during initialization, then starts, stops, and restarts the server while tracking its status.",
+        "Database management lists databases and tables and creates databases; role management creates login roles and assigns read or read/write privileges per database. A `psql` client and reset operation complete the workflow."
+      ],
+      "manages": [
+        "Initialize PostgreSQL with a superuser password, port, and bind address, defaulting to local access.",
+        "Start, stop, and restart the cluster and read its state from the service control card.",
+        "Show the configuration file, data directory, log file, host, and port for the cluster.",
+        "List databases and tables, and create new databases while the server is running.",
+        "Create roles, edit per-database privileges, and delete roles from role management.",
+        "Open the `psql` client for SQL work or reset the cluster to rebuild it."
+      ],
+      "configuration": [
+        "The cluster reads `postgresql.conf` inside its data directory; the panel lets you select the configuration file it displays.",
+        "The configuration overview summarizes the data directory, log file, bind host, and port read from that file.",
+        "Role privileges are set per database as read (`SELECT`) or read/write (`ALL PRIVILEGES`).",
+        "The superuser password entered at initialization is retained in service metadata and shown in role management.",
+        "Initialization and reset take a superuser password, port, and bind address for the new cluster."
+      ],
+      "steps": [
+        "Add PostgreSQL to an environment and activate the service.",
+        "Initialize the cluster and set the superuser password, port, and bind address.",
+        "Start the server and create databases from database management.",
+        "Create login roles and assign read or read/write privileges on the databases they need.",
+        "Use the `psql` client for queries outside the panel's list and create actions."
+      ],
+      "notes": [
+        "Reset deletes all existing data, configuration files, and roles before reinitializing the cluster.",
+        "PostgreSQL must be stopped before the panel accepts a reset; running clusters are rejected.",
+        "Role privileges are replaced per database when the edit dialog is saved, not merged.",
+        "Local-only binding is the default; use `0.0.0.0` only when the cluster should accept remote connections."
+      ],
+      "faq": [
+        {
+          "question": "What is initialized on first use?",
+          "answer": "Envis creates the PostgreSQL configuration files, data directory, and database cluster, using the superuser password you supply. Initialization also records the port and bind address that the cluster should use when it starts."
+        },
+        {
+          "question": "How do role privileges work?",
+          "answer": "Each role receives a separate privilege entry per database. The panel offers read access with `SELECT` or read/write access with `ALL PRIVILEGES`, and saving the edit dialog replaces the role's existing grant set."
+        },
+        {
+          "question": "How do I run SQL queries?",
+          "answer": "The database section lists databases and tables and can create databases, but there is no general SQL editor. Use the `psql` client action to open a session against the environment's cluster and run queries there."
+        }
+      ]
+    },
+    {
+      "slug": "mongodb",
+      "name": "MongoDB",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "MongoDB environment manager",
+      "description": "Initialize and run a local MongoDB with keyfile security, databases, collections, users, and an optional replica set.",
+      "h1": "Manage MongoDB inside an Envis environment",
+      "lede": "Run an environment-scoped MongoDB server with its own config, data directory, keyfile, and admin account. The panel controls the process and adds database, collection, user, and tool actions.",
+      "overview": [
+        "MongoDB is a runnable service. First-time initialization creates the configuration file, data directory, keyfile, and admin account; the panel then starts, stops, and restarts `mongod` and reports its state.",
+        "The data section lists databases and collections and can create databases. User management creates accounts with per-database roles, while tools open MongoDB Compass or Mongo Shell and a reset action rebuilds the instance."
+      ],
+      "manages": [
+        "Initialize MongoDB with an admin username and password, data paths, keyfile, and optional replica set.",
+        "Start, stop, and restart `mongod` and watch the running state in the service panel.",
+        "Display the configuration file path, data directory, log file, bind address, and port.",
+        "List databases and collections and create new databases while the server is running.",
+        "Create users, set read or read/write roles per database, edit permissions, and delete users.",
+        "Open MongoDB Compass or Mongo Shell, and reset initialization when a clean instance is needed."
+      ],
+      "configuration": [
+        "The service reads `mongod.conf`; pick the configuration file path and view its overview or YAML source.",
+        "Initialization creates the data directory, keyfile, and admin account, with port and bind address under advanced options.",
+        "An optional replica-set flag can be enabled during initialization; it is described as usually unnecessary for local development.",
+        "User roles are assigned per database as Read or ReadWrite, and the edit dialog replaces the stored role set.",
+        "The admin username and password are stored with the environment so the panel can label and manage the admin account."
+      ],
+      "steps": [
+        "Add MongoDB to an environment and activate the service.",
+        "Run initialization and choose the admin credentials, port, bind IP, and replica-set option.",
+        "Start `mongod`, then create databases and users as needed.",
+        "Use MongoDB Compass or Mongo Shell to inspect and query data outside the panel.",
+        "Stop the server before resetting it for a clean reinitialization."
+      ],
+      "notes": [
+        "Reset removes data, configuration files, and users before reinitializing and cannot be undone.",
+        "MongoDB must be stopped before a reset; the panel rejects the action while `mongod` runs.",
+        "MongoDB Compass is not bundled with the service; the panel opens the installed Compass application with the configured connection.",
+        "Enabling a replica set is optional; the initialization panel notes that a failure does not make the service unusable."
+      ],
+      "faq": [
+        {
+          "question": "What is created during MongoDB initialization?",
+          "answer": "Initialization creates the configuration file, data directory, security keyfile, and admin account with the credentials you enter. It can also initialize a replica set if you enable that advanced option."
+        },
+        {
+          "question": "Where are MongoDB data, logs, and config?",
+          "answer": "The panel's configuration overview shows the data directory, log file, bind address, and port, and the configuration file path is editable above it. Use the source tab to read the selected `mongod.conf` without leaving the environment."
+        },
+        {
+          "question": "Do I need a replica set for local development?",
+          "answer": "No. The panel presents the replica set as an optional advanced setting for redundancy and high availability, and it notes that local development usually does not need one. Initialization can still succeed if replica-set setup fails."
+        }
+      ]
+    },
+    {
+      "slug": "redis",
+      "name": "Redis",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Redis environment manager",
+      "description": "Initialize and run Redis per environment, with optional password protection and RDB or AOF persistence toggles.",
+      "h1": "Manage Redis inside an Envis environment",
+      "lede": "Start an environment-scoped Redis server with its own port, bind address, and optional password. The panel controls the process, reads the configuration file, and opens a Redis client for interactive work.",
+      "overview": [
+        "Redis is a runnable service. The panel initializes its configuration file, then starts, stops, and restarts the server. Initialization accepts a port, bind address, optional password, and RDB or AOF persistence settings.",
+        "The configuration section reads the active file and summarizes the data directory, log file, bind address, and port. A Redis CLI action opens a client, and a reset action deletes and rebuilds the Redis configuration and data."
+      ],
+      "manages": [
+        "Initialize Redis with a port, bind address, optional password, and RDB or AOF persistence choices.",
+        "Start, stop, and restart the server once initialization has completed.",
+        "Display the configuration file and the data directory, log file, bind address, and port.",
+        "Open a Redis client session against the running instance from the management tools section.",
+        "Reset initialization to remove data and configuration files, then start fresh."
+      ],
+      "configuration": [
+        "The service reads its Redis configuration file; choose the file path and browse the overview or source tab.",
+        "RDB and AOF persistence are selected during initialization and stored in the configuration.",
+        "The panel reports the data directory, log file, bind address, and port parsed from the configuration.",
+        "Initialization and reset both accept port, bind address, password, and persistence toggles for the rebuilt instance."
+      ],
+      "steps": [
+        "Add Redis to an environment and activate the service.",
+        "Initialize Redis with a port, bind address, optional password, and persistence options.",
+        "Start the server, then open a Redis client for commands.",
+        "Stop the server before resetting it to clear data and configuration."
+      ],
+      "notes": [
+        "Redis access is local-only by default; use `0.0.0.0` as the bind address only when remote access is required.",
+        "Reset requires the service to be stopped and deletes existing data and configuration files.",
+        "The current panel opens a Redis client rather than rendering a key browser inside Envis.",
+        "Initialization must complete before the start, stop, and restart controls and client action can be used."
+      ],
+      "faq": [
+        {
+          "question": "Does Envis include a Redis key browser?",
+          "answer": "The current Redis panel does not render keys or browse values in-app. It offers a Redis client action that opens `redis-cli` against the environment's server, so use that for key inspection and commands."
+        },
+        {
+          "question": "How is persistence configured?",
+          "answer": "RDB and AOF are opt-in checkboxes during initialization and reset. The chosen settings are written to the Redis configuration, so the server loads them the next time it starts."
+        },
+        {
+          "question": "Can I change Redis's port later?",
+          "answer": "The panel displays the port from the active configuration, but initialization is the place where a new port is chosen. Reset the Redis instance when you need to reinitialize it with a different port, bind address, password, or persistence setting."
+        }
+      ]
+    },
+    {
+      "slug": "nginx",
+      "name": "Nginx",
+      "category": "Servers",
+      "kind": "Runnable",
+      "metaTitle": "Nginx environment manager",
+      "description": "Start, stop, and validate Nginx, then inspect its server blocks, listen directives, and configuration from one environment panel.",
+      "h1": "Manage Nginx inside an Envis environment",
+      "lede": "Run an environment-scoped Nginx instance and keep its configuration in view. The panel controls the server, validates the selected `nginx.conf`, and parses server blocks, listen directives, and server names.",
+      "overview": [
+        "Nginx is a runnable service managed from the environment panel. The service control card starts, stops, and restarts the server and shows whether it is running; the configuration card reads the selected `nginx.conf` when the service is active.",
+        "Validation runs the Nginx test command against that file. The overview tab extracts worker processes, log paths, server count, and each server's listen ports, server names, and root while the source tab shows the full file with syntax highlighting."
+      ],
+      "manages": [
+        "Start, stop, and restart Nginx and read the current running state from the panel.",
+        "Select the `nginx.conf` file that the environment should read and manage.",
+        "Validate the selected configuration and report success or the failure details.",
+        "Parse server blocks into listen ports, server names, and root directories.",
+        "Show worker processes, error log, access log, and the number of server blocks.",
+        "Display the complete configuration source with directive and comment highlighting."
+      ],
+      "configuration": [
+        "Nginx installations default to `nginx.conf`, and the file picker can point the panel at another configuration file.",
+        "The overview parses the selected file only; `include` directives appear in the source but their files are not expanded.",
+        "Validation runs `nginx -t` and reports the standard error output when the configuration is invalid.",
+        "The panel shows the error and access log paths when those directives are present in the file it parses.",
+        "The file picker updates the stored path immediately; there is no separate save step for the configuration path."
+      ],
+      "steps": [
+        "Add Nginx to an environment and activate the service.",
+        "Choose the `nginx.conf` the environment should use, or keep its generated path.",
+        "Validate the file and correct any errors reported by `nginx -t`.",
+        "Start the server and review server blocks in the configuration overview.",
+        "Use the source tab when you need to read the full configuration before editing it outside Envis."
+      ],
+      "notes": [
+        "The panel parses only the selected file; `include` targets are listed in the source but not merged into the overview.",
+        "Service controls are available only while Nginx is active in the environment, and the configuration card requires the same active state.",
+        "Validation is separate from start and restart, so a bad configuration can be checked before the server is cycled.",
+        "No in-panel configuration editor is shown; the panel displays the config path, parsed overview, and source."
+      ],
+      "faq": [
+        {
+          "question": "Does the panel edit `nginx.conf`?",
+          "answer": "No. The Nginx panel selects the file path, validates the configuration, and shows a parsed overview plus the full source. Make edits in an editor outside Envis, then use the validate action or restart the server."
+        },
+        {
+          "question": "Why are included configuration files missing from the overview?",
+          "answer": "The overview parser reads the selected file only. `include` directives are displayed in the source tab, but the panel does not open or merge the included files, so values defined only in those files are not shown."
+        },
+        {
+          "question": "What does Validate actually run?",
+          "answer": "Validation invokes the environment's Nginx binary with `-t` against the selected `nginx.conf`. The panel reports success or the error output, but it does not start or reload the server by itself."
+        }
+      ]
+    },
+    {
+      "slug": "apache",
+      "name": "Apache",
+      "category": "Servers",
+      "kind": "Runnable",
+      "metaTitle": "Apache environment manager",
+      "description": "Start, stop, and validate Apache, then inspect its virtual hosts, ports, and configuration. The process is `httpd`.",
+      "h1": "Manage Apache inside an Envis environment",
+      "lede": "Run an environment-scoped Apache server and inspect its `httpd.conf` from the panel. Controls cover start, stop, and restart, while the overview lists ports, the main server, and virtual hosts.",
+      "overview": [
+        "Apache is a runnable service whose server process is `httpd`. The panel starts, stops, and restarts the environment's instance, then reads the selected `httpd.conf` and shows parsed configuration details when the service is active.",
+        "The overview lists error and access log paths, listen ports, and the main server or virtual hosts with their domains and document roots. Validation runs `httpd -t`, and a second tab shows the full source."
+      ],
+      "manages": [
+        "Start, stop, and restart Apache and track the running state of the `httpd` process.",
+        "Select the `httpd.conf` file used by the environment's Apache instance.",
+        "Validate the selected configuration and show the error output when validation fails.",
+        "Parse virtual hosts and show their addresses, server names, aliases, and document roots.",
+        "List main-server settings, listen ports, and the error and access log paths.",
+        "Display the full configuration source with directive and comment highlighting."
+      ],
+      "configuration": [
+        "Choose the `httpd.conf` path from the file picker; Apache installations default to a `conf/httpd.conf` inside the environment.",
+        "The overview parses Listen, ServerName, ServerAlias, DocumentRoot, log directives, and `<VirtualHost>` blocks.",
+        "Include files are not expanded by the parser, so settings declared only in included files do not appear in the overview.",
+        "Validation runs `httpd -t` against the selected file and reports the failure output without restarting the server.",
+        "The configuration source tab reads the selected file directly and shows comments in a separate color."
+      ],
+      "steps": [
+        "Add Apache to an environment and activate the service.",
+        "Point the panel at the `httpd.conf` the environment should use.",
+        "Validate the configuration and fix any errors reported by `httpd -t`.",
+        "Start the server and review the main server, listen ports, and virtual hosts.",
+        "Read the source tab before editing the configuration outside Envis."
+      ],
+      "notes": [
+        "The service process is `httpd`, not `apache`, which is useful when checking process lists or ports.",
+        "The panel displays configuration instead of editing it; change files externally and use Validate before restarting.",
+        "The parser reads the selected file only and does not merge `Include` targets.",
+        "Service controls and configuration parsing require the Apache service to be active in the environment."
+      ],
+      "faq": [
+        {
+          "question": "Is Apache's process named `apache`?",
+          "answer": "No. Envis launches and monitors the environment's Apache instance as `httpd`. That is the process name to look for when checking a process list or tracing which service owns a port."
+        },
+        {
+          "question": "Does the panel rewrite `httpd.conf`?",
+          "answer": "It stores the selected configuration path and reads the file to build the overview and source views, but it does not provide an editor. Edit the file in your own editor, then use validation and restart."
+        },
+        {
+          "question": "How are virtual hosts represented?",
+          "answer": "Each `<VirtualHost>` block is parsed into its address, optional server name, aliases, and document root. The overview lists the main server separately and shows its listen ports from the global configuration."
+        }
+      ]
+    },
+    {
+      "slug": "dnsmasq",
+      "name": "Dnsmasq",
+      "category": "Servers",
+      "kind": "Runnable",
+      "metaTitle": "Dnsmasq environment manager",
+      "description": "Run Dnsmasq per environment, point the panel at its config file, and follow macOS resolver guidance for local domains.",
+      "h1": "Manage Dnsmasq inside an Envis environment",
+      "lede": "Run a per-environment Dnsmasq instance with its own configuration file path. The panel controls the service, opens the folder containing the selected config, and warns about macOS resolver setup for custom domains.",
+      "overview": [
+        "Dnsmasq is a runnable service that Envis downloads and installs per environment. The panel provides start, stop, and restart controls and shows the process state reported by the environment.",
+        "Configuration handling centers on the file path: set the environment's `dnsmasq.conf` path, open its containing folder, and adjust it when a different file should be used. On macOS the panel displays resolver guidance for `/etc/resolver`."
+      ],
+      "manages": [
+        "Start, stop, and restart Dnsmasq and display its running state.",
+        "Set the absolute path to the `dnsmasq.conf` file used by the service.",
+        "Open the folder that contains the selected configuration file.",
+        "Show macOS resolver guidance for placing domain resolver files in `/etc/resolver`.",
+        "Report the outcome of start, stop, and restart commands in the panel."
+      ],
+      "configuration": [
+        "The panel's configuration card consists of the `dnsmasq.conf` path field, an open-folder button, and an update action.",
+        "The path must be absolute; update it to match the file that Dnsmasq should load for this environment.",
+        "On macOS, domain-specific resolver files belong in `/etc/resolver`; the panel shows this reminder while editing the config path.",
+        "The start, stop, and restart controls send commands to the installed Dnsmasq service; the panel then shows running, stopped, or unknown."
+      ],
+      "steps": [
+        "Add Dnsmasq to an environment and activate the service.",
+        "Set the absolute path to the `dnsmasq.conf` file and apply the path update.",
+        "On macOS, create the needed resolver entry in `/etc/resolver` before relying on custom domains.",
+        "Start Dnsmasq and confirm the panel reports it as running."
+      ],
+      "notes": [
+        "The panel manages the configuration path and folder, not the file contents; keep editing `dnsmasq.conf` in your own editor.",
+        "macOS resolver setup is a system configuration outside Envis, so custom domains may fail until `/etc/resolver` is prepared.",
+        "The panel polls service status and reports running, stopped, or unknown.",
+        "Only start/stop/restart and config path management are exposed; there is no rule editor for DNS records in this panel."
+      ],
+      "faq": [
+        {
+          "question": "Can I edit `dnsmasq.conf` in the panel?",
+          "answer": "The current panel controls the configuration file path and opens its containing folder, but it does not render an editor for the file. Edit `dnsmasq.conf` with your own editor, then restart the service when the change should take effect."
+        },
+        {
+          "question": "Why does a custom domain not resolve on macOS?",
+          "answer": "On macOS, Dnsmasq needs a corresponding resolver configuration in `/etc/resolver` for the domain. The panel displays this reminder; prepare that resolver file outside Envis before expecting the custom domain to resolve."
+        },
+        {
+          "question": "How do I start and stop Dnsmasq?",
+          "answer": "Use the start, stop, and restart buttons in the service control card. The panel sends the command to the installed Dnsmasq service and polls the process state, so the label can briefly be unknown while it changes."
+        }
+      ]
+    },
+    {
+      "slug": "custom",
+      "name": "Custom service",
+      "category": "Custom & tools",
+      "kind": "Toolchain",
+      "metaTitle": "Custom service environment setup",
+      "description": "Define shell paths, environment variables, aliases, and a project directory so a custom service matches how you work.",
+      "h1": "Define a custom service for your shell workflow",
+      "lede": "A custom service carries the shell configuration that does not belong to a single runtime: PATH entries, environment variables, aliases, and a project directory. The panel keeps those settings in the environment and opens the directory in your tools.",
+      "overview": [
+        "Custom services are toolchain entries rather than runnable servers. They let an environment contribute PATH entries, environment variables, shell aliases, and a project directory, and they can be created without downloading a version.",
+        "The panel edits each part with automatic saving, can execute an alias from the service panel, and offers quick actions to open the project directory in VSCode, Finder, or a terminal. Auto-cd can send new terminals to that directory."
+      ],
+      "manages": [
+        "Add directories to the environment's `PATH` and save them to the shell configuration.",
+        "Define environment variables as key-value pairs for the environment's shell.",
+        "Create shell aliases and execute them directly from the service panel.",
+        "Set a project directory and open it in VSCode, Finder, or a terminal.",
+        "Toggle auto-cd so a terminal opens in the configured project directory.",
+        "Create a custom service without choosing a version or downloading a package."
+      ],
+      "configuration": [
+        "PATH, environment variables, aliases, and the project directory are saved to service metadata and the shell setup.",
+        "Aliases are stored as name and command pairs; the dashboard lists each command next to its play action.",
+        "The environment variables and PATH values are written to the shell configuration by Envis rather than kept only in the UI.",
+        "Auto-cd and the project directory are stored in the service metadata and used by the quick-open actions.",
+        "All four sections save as you edit, so there is no separate save button for each field."
+      ],
+      "steps": [
+        "Add a custom service to an environment; no version download is required.",
+        "Activate the service so the panel's fields and quick actions become editable.",
+        "Configure PATH entries, environment variables, and aliases for the shell.",
+        "Set the project directory and enable auto-cd if new terminals should start there.",
+        "Use the VSCode, Finder, and terminal buttons, or run an alias from the dashboard."
+      ],
+      "notes": [
+        "Custom services are toolchain entries; Envis does not start or stop them like MySQL or Nginx.",
+        "The project directory field doubles as the auto-cd target; the switch decides whether new terminals change into it.",
+        "The dashboard shows a project card when a project directory is configured and one card per alias for quick actions.",
+        "The panel disables its editing controls until the custom service is active in the environment."
+      ],
+      "faq": [
+        {
+          "question": "Does a custom service run a program?",
+          "answer": "No. Custom services are toolchain entries for shell configuration: PATH entries, environment variables, aliases, and a project directory. Envis does not start or stop them, and their quick actions open external tools."
+        },
+        {
+          "question": "How do I use an alias from Envis?",
+          "answer": "Aliases are listed with their commands in the dashboard. Use the play button to execute one; Envis reports the command and shows a short stdout or stderr excerpt in a notification."
+        },
+        {
+          "question": "Where does the project directory open?",
+          "answer": "The project directory can be opened in VSCode, in Finder, or in a terminal from the panel. If auto-cd is enabled, terminals also start by changing into that directory."
+        }
+      ]
+    },
+    {
+      "slug": "hosts",
+      "name": "Hosts management",
+      "category": "Custom & tools",
+      "kind": "Toolchain",
+      "metaTitle": "Hosts file management",
+      "description": "Edit host mappings through one visual panel that applies changes to the system hosts file with administrator approval.",
+      "h1": "Edit local host mappings visually",
+      "lede": "Manage the system hosts file through a visual list instead of editing it by hand. Add, edit, enable, and remove mappings, while Envis requests administrator privileges before writing to the system file.",
+      "overview": [
+        "Hosts management is a toolchain service. Its panel reads host mappings into a list where each entry has an IP address, hostname, optional comment, and enabled switch; changes are applied to the system hosts file.",
+        "Adding, editing, deleting, and toggling entries requires administrator approval, so the panel prompts for the system password. The password is kept for the session, and a separate action opens the folder containing the hosts file."
+      ],
+      "manages": [
+        "Display host mappings with IP address, hostname, comment, and an enabled switch.",
+        "Add mappings for a domain and IP pair, optionally with a descriptive comment.",
+        "Edit existing mappings or turn them on and off without removing them.",
+        "Delete mappings from the list and open the folder that contains the system hosts file.",
+        "Prompt for administrator privileges when a change needs to update the system file."
+      ],
+      "configuration": [
+        "Each mapping pairs an IP address with a hostname; the panel validates that both are present and that the IP is valid.",
+        "A mapping can carry a comment, and the enabled switch controls whether it is active.",
+        "Changes are written to the system hosts file; administrator approval is required for add, update, delete, and toggle actions.",
+        "The password prompt accepts the system password and stores it in the current session to avoid repeated prompts."
+      ],
+      "steps": [
+        "Add Hosts management to an environment and activate the service.",
+        "Click Add Host, then enter an IP address, hostname, and optional comment.",
+        "Confirm the administrator prompt to write the new mapping to the system hosts file.",
+        "Use the enabled switch to test a mapping without deleting it.",
+        "Open the hosts folder when you want to inspect the file alongside the list."
+      ],
+      "notes": [
+        "The panel changes the system hosts file, which affects name resolution for the whole machine.",
+        "Administrator approval is required for changes; the password is cached for the current session.",
+        "The list retains disabled mappings, so a switch can be turned back on without re-entering the entry.",
+        "Hosts management is a toolchain service, so it has no start or stop controls of its own."
+      ],
+      "faq": [
+        {
+          "question": "Why does adding a host ask for my password?",
+          "answer": "Modifying the system hosts file requires administrator privileges. The panel prompts for the system password, uses it for the write, and keeps it in the current session so later changes do not prompt again."
+        },
+        {
+          "question": "What happens when I disable a host?",
+          "answer": "The mapping remains in the list but is turned off, so it no longer applies to name resolution. You can enable it again later without re-entering the IP address, hostname, or comment."
+        },
+        {
+          "question": "Is the hosts file shared across environments?",
+          "answer": "The mappings edited here belong to the environment's hosts service and are applied to the machine's system hosts file when that service is active. Since the hosts file is shared by the whole system, entries can affect other projects on the same machine."
+        }
+      ]
+    },
+    {
+      "slug": "ssl",
+      "name": "SSL certificates",
+      "category": "Custom & tools",
+      "kind": "Toolchain",
+      "metaTitle": "Local SSL certificate authority",
+      "description": "Create a local certificate authority and issue trusted development certificates from an SSL service in your environment.",
+      "h1": "Run a local certificate authority",
+      "lede": "Bootstrap a private certificate authority for local development, issue certificates for domains and SANs, and review the certificate list. The SSL service must be active in its environment before its CA panel is usable.",
+      "overview": [
+        "SSL is a toolchain service that adds a local certificate authority to an environment. After the service is activated, the panel initializes the CA, shows its common name, issuer, validity, and serial number, and reports whether the CA is installed in the system trust store.",
+        "The certificate section issues certificates for a domain with optional SANs and a validity period, then lists them with formats for common servers. You can open the CA certificate location, delete certificates, or read installation guidance for macOS, Windows, and Linux."
+      ],
+      "manages": [
+        "Initialize a local certificate authority with organization and validity details.",
+        "View CA common name, issuer, validity window, and serial number.",
+        "Issue certificates for a domain with optional SANs and a chosen validity period.",
+        "List issued certificates with SANs, serial numbers, and generated file formats.",
+        "Open the CA certificate location and delete individual certificates.",
+        "Show guidance for trusting the CA on macOS, Windows, Ubuntu/Debian, and CentOS/RHEL/Fedora."
+      ],
+      "configuration": [
+        "The CA is initialized with a common name, organization, optional organizational unit, country, state, locality, and validity in days.",
+        "Certificate issuance accepts a domain, SAN entries, and validity in days; the dialog recommends 365 days and caps at 825.",
+        "The panel reports whether the CA certificate is installed to the system and provides per-platform trust instructions when it is not.",
+        "Issued certificates are exposed as `PEM` for Nginx/Apache, `CRT` and `KEY` for Apache, and `PFX` for IIS.",
+        "The CA must be initialized before the certificate list and issue action appear."
+      ],
+      "steps": [
+        "Add SSL certificates to an environment and activate the SSL service.",
+        "Initialize the CA and supply its common name, organization, and validity.",
+        "Review the CA details and follow the trust guide to install the CA certificate on your system.",
+        "Issue a certificate with the target domain, optional SANs, and validity period.",
+        "Use the listed certificate files in your server configuration, or delete certificates that are no longer needed."
+      ],
+      "notes": [
+        "The CA panel is unavailable until the SSL service is active in the environment.",
+        "Trusting the CA is a separate system step; browsers warn until the CA certificate is installed.",
+        "Delete removes a certificate and its related files for the domain and cannot be undone.",
+        "The Open CA Certificate action reveals the CA certificate's folder so the file can be installed on other machines."
+      ],
+      "faq": [
+        {
+          "question": "Do I need to install the CA certificate?",
+          "answer": "Yes, for browsers to trust issued certificates without warnings. The panel reports whether the CA is installed and provides platform-specific steps; follow them once, then certificates issued by that CA inherit trust."
+        },
+        {
+          "question": "What does the SSL panel need before issuing certificates?",
+          "answer": "The SSL service must be active in its environment, and the CA must be initialized. Until the CA exists, the panel shows the initialization prompt instead of the certificate management section."
+        },
+        {
+          "question": "Which certificate formats are available?",
+          "answer": "Issued certificates are listed with PEM files for Nginx/Apache, CRT and KEY files for Apache, and a PFX file for IIS. Expand a certificate to copy its paths or open the folder containing the files."
+        }
+      ]
+    }
+  ]
+}

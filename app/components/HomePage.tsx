@@ -6,6 +6,7 @@ import { ThemeToggle } from './ThemeToggle'
 import {
   ArrowRight,
   BookOpen,
+  Boxes,
   Check,
   Download,
   ExternalLink,
@@ -76,6 +77,16 @@ export function HomePage({ locale, t }: HomePageProps) {
             <Newspaper className="h-4 w-4" />
             <span className="hidden sm:inline">{t.nav.blog}</span>
           </a>
+          {locale === 'en' && (
+            <Link
+              href="/services/"
+              className="hidden items-center gap-1.5 p-1.5 text-xs text-gray-600 transition-colors hover:text-gray-900 sm:px-3 xl:flex dark:text-gray-400 dark:hover:text-white"
+              aria-label="Services"
+            >
+              <Boxes className="h-4 w-4" />
+              <span className="hidden sm:inline">Services</span>
+            </Link>
+          )}
           <a
             href="https://github.com/xopenbeta/envis-app"
             target="_blank"
@@ -218,6 +229,8 @@ export function HomePage({ locale, t }: HomePageProps) {
                 </a>
                 {locale === 'en' && (
                   <>
+                    <span>•</span>
+                    <Link href="/services/" className="hover:text-gray-900 dark:hover:text-white transition-colors">Services</Link>
                     <span>•</span>
                     <Link href="/guides/" className="hover:text-gray-900 dark:hover:text-white transition-colors">Guides</Link>
                     <span>•</span>
