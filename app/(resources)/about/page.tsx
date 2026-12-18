@@ -93,7 +93,7 @@ export default function AboutPage() {
             Envis supports development runtimes and local services such as Node.js, Python, Java, Rust, Go, PHP, C# / .NET, NASM, MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Nginx, Apache, Dnsmasq, custom services, Hosts entries, and local SSL certificates.
           </p>
           <p>
-            Each service has a page covering its panel, configuration, and isolation model. Browse the <Link href="/services/">full list of supported services</Link>.
+            Each service has a page covering its panel, configuration, and isolation model. Browse the <Link href="/en/services/">full list of supported services</Link>.
           </p>
           <p>
             The desktop app runs on macOS, Windows, and Linux. An Android terminal client is also available for connecting to your own host.

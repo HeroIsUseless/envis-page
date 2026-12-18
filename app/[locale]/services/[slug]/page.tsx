@@ -3,18 +3,28 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Code2, Database, Info, Server, Wrench } from 'lucide-react'
 import { ResourceArticle } from '../../../components/ResourceArticle'
-import { resourceMetadata } from '../../../lib/resource-metadata'
+import { ServiceChrome } from '../../../components/ServiceChrome'
 import {
-  SERVICES,
+  alternatingLanguages,
+  fallbackLocales,
+  getLocaleConfig,
+  getTranslations,
+  indexedLocales,
+  isLocale,
+  localePath,
+} from '../../../lib/i18n'
+import { getServiceUi } from '../../../lib/service-ui'
+import {
   getRelatedServices,
   getService,
+  getServices,
   type ServiceCategory,
+  type ServiceFaq,
 } from '../../../lib/services'
-import type { ServiceFaq } from '../../../lib/services'
 
 export const dynamicParams = false
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = { params: Promise<{ locale: string; slug: string }> }
 
 const categoryIcons: Record<ServiceCategory, typeof Code2> = {
   Languages: Code2,
@@ -24,20 +34,49 @@ const categoryIcons: Record<ServiceCategory, typeof Code2> = {
 }
 
 const UPDATED = '2026-12-18'
+const UPDATED_ISO = `${UPDATED}T00:00:00.000Z`
 
 export function generateStaticParams() {
-  return SERVICES.map((service) => ({ slug: service.slug }))
+  return getServices('en').map((service) => ({ slug: service.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
-  const service = getService(slug)
+  const { locale, slug } = await params
+  if (!isLocale(locale)) return {}
+  const service = getService(locale, slug)
   if (!service) return {}
-  return resourceMetadata({
-    title: `${service.metaTitle} | Envis`,
+
+  const cfg = getLocaleConfig(locale)
+  const canonical = localePath(locale, `/services/${service.slug}/`)
+  const url = `https://envis.app${canonical}`
+
+  return {
+    title: service.metaTitle,
     description: service.description,
-    path: `/services/${service.slug}/`,
-  })
+    alternates: {
+      canonical,
+      languages: alternatingLanguages(`/services/${service.slug}/`),
+    },
+    openGraph: {
+      type: 'article',
+      locale: cfg.ogLocale,
+      alternateLocale: indexedLocales.filter((l) => l !== locale).map((l) => getLocaleConfig(l).ogLocale),
+      url,
+      siteName: 'Envis',
+      title: service.metaTitle,
+      description: service.description,
+      publishedTime: UPDATED_ISO,
+      modifiedTime: UPDATED_ISO,
+      images: ['https://envis.app/opengraph-image/'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: service.metaTitle,
+      description: service.description,
+      images: ['https://envis.app/opengraph-image/'],
+    },
+    robots: { index: !fallbackLocales.includes(locale), follow: true },
+  }
 }
 
 function RichText({ text }: { text: string }) {
@@ -69,14 +108,21 @@ function FaqItem({ item }: { item: ServiceFaq }) {
   )
 }
 
-export default async function ServiceDetailPage({ params }: Props) {
-  const { slug } = await params
-  const service = getService(slug)
+export default async function LocaleServiceDetailPage({ params }: Props) {
+  const { locale, slug } = await params
+  if (!isLocale(locale)) notFound()
+  const service = getService(locale, slug)
   if (!service) notFound()
 
-  const related = getRelatedServices(service)
+  const t = getTranslations(locale)
+  const ui = getServiceUi(locale)
+  const cfg = getLocaleConfig(locale)
+  const { pathPrefix } = cfg
   const Icon = categoryIcons[service.category]
-  const url = `https://envis.app/services/${service.slug}/`
+  const related = getRelatedServices(locale, service)
+  const canonical = localePath(locale, `/services/${service.slug}/`)
+  const url = `https://envis.app${canonical}`
+
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -88,7 +134,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         description: service.description,
         datePublished: UPDATED,
         dateModified: UPDATED,
-        inLanguage: 'en',
+        inLanguage: cfg.htmlLang,
         mainEntityOfPage: url,
         isPartOf: { '@type': 'WebSite', name: 'Envis', url: 'https://envis.app/' },
         author: { '@type': 'Organization', name: 'Envis Team', url: 'https://envis.app' },
@@ -104,8 +150,8 @@ export default async function ServiceDetailPage({ params }: Props) {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://envis.app/en/' },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://envis.app/services/' },
+          { '@type': 'ListItem', position: 1, name: t.ui.home, item: `https://envis.app${pathPrefix}/` },
+          { '@type': 'ListItem', position: 2, name: ui.hubMetaTitle, item: `https://envis.app${pathPrefix}/services/` },
           { '@type': 'ListItem', position: 3, name: service.name, item: url },
         ],
       },
@@ -122,20 +168,20 @@ export default async function ServiceDetailPage({ params }: Props) {
   }
 
   return (
-    <>
+    <ServiceChrome locale={locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <ResourceArticle
-        eyebrow={<><Icon className="h-4 w-4" />{service.category} · {service.kind}</>}
+        eyebrow={<><Icon className="h-4 w-4" />{ui.hubCategories[service.category]} · {ui.serviceKindLabels[service.kind]}</>}
         title={service.h1}
         lede={service.lede}
-        backHref="/services/"
-        backLabel="All services"
+        backHref={`${pathPrefix}/services/`}
+        backLabel={ui.allServices}
       >
         <dl className="grid gap-3 rounded-lg border border-gray-200 bg-gray-50 p-5 text-sm sm:grid-cols-4 dark:border-white/10 dark:bg-white/5">
-          <div><dt className="font-semibold text-gray-950 dark:text-white">Service</dt><dd className="mt-1 text-gray-600 dark:text-gray-400">{service.name}</dd></div>
-          <div><dt className="font-semibold text-gray-950 dark:text-white">Category</dt><dd className="mt-1 text-gray-600 dark:text-gray-400">{service.category}</dd></div>
-          <div><dt className="font-semibold text-gray-950 dark:text-white">Type</dt><dd className="mt-1 text-gray-600 dark:text-gray-400">{service.kind}</dd></div>
-          <div><dt className="font-semibold text-gray-950 dark:text-white">Updated</dt><dd className="mt-1 text-gray-600 dark:text-gray-400">{UPDATED}</dd></div>
+          <div><dt className="font-semibold text-gray-950 dark:text-white">{ui.service}</dt><dd className="mt-1 text-gray-600 dark:text-gray-400">{service.name}</dd></div>
+          <div><dt className="font-semibold text-gray-950 dark:text-white">{ui.category}</dt><dd className="mt-1 text-gray-600 dark:text-gray-400">{ui.hubCategories[service.category]}</dd></div>
+          <div><dt className="font-semibold text-gray-950 dark:text-white">{ui.type}</dt><dd className="mt-1 text-gray-600 dark:text-gray-400">{ui.serviceKindLabels[service.kind]}</dd></div>
+          <div><dt className="font-semibold text-gray-950 dark:text-white">{ui.updated}</dt><dd className="mt-1 text-gray-600 dark:text-gray-400">{UPDATED}</dd></div>
         </dl>
 
         {service.overview.map((paragraph) => (
@@ -143,42 +189,42 @@ export default async function ServiceDetailPage({ params }: Props) {
         ))}
 
         <section>
-          <h2>What Envis manages</h2>
+          <h2>{ui.whatEnvisManages}</h2>
           <ul>
             {service.manages.map((item) => <li key={item}><RichText text={item} /></li>)}
           </ul>
         </section>
 
         <section>
-          <h2>Configuration</h2>
+          <h2>{ui.configuration}</h2>
           <ul>
             {service.configuration.map((item) => <li key={item}><RichText text={item} /></li>)}
           </ul>
         </section>
 
         <section>
-          <h2>Getting started</h2>
+          <h2>{ui.gettingStarted}</h2>
           <ol>
             {service.steps.map((item) => <li key={item}><RichText text={item} /></li>)}
           </ol>
         </section>
 
         <section>
-          <h2>Notes</h2>
+          <h2>{ui.notes}</h2>
           <ul>
             {service.notes.map((item) => <li key={item}><RichText text={item} /></li>)}
           </ul>
         </section>
 
         <section id="faq">
-          <h2>Frequently asked questions</h2>
+          <h2>{ui.faq}</h2>
           <div className="space-y-3">
             {service.faq.map((item) => <FaqItem key={item.question} item={item} />)}
           </div>
         </section>
 
         <section>
-          <h2>Further reading</h2>
+          <h2>{ui.furtherReading}</h2>
           <ul>
             {service.links.map((link) => (
               <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
@@ -188,17 +234,17 @@ export default async function ServiceDetailPage({ params }: Props) {
 
         {related.length > 0 && (
           <section>
-            <h2>Related services</h2>
+            <h2>{ui.relatedServices}</h2>
             <ul>
               {related.map((item) => (
                 <li key={item.slug}>
-                  <Link href={`/services/${item.slug}/`}>{item.name}</Link> — {item.description}
+                  <Link href={`${pathPrefix}/services/${item.slug}/`}>{item.name}</Link> — {item.description}
                 </li>
               ))}
             </ul>
           </section>
         )}
       </ResourceArticle>
-    </>
+    </ServiceChrome>
   )
 }

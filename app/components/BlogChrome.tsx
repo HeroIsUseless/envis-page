@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { BookOpen, Github, Home, Newspaper } from 'lucide-react'
 import type { Locale } from '../lib/i18n'
 import { getLocaleConfig, getTranslations } from '../lib/i18n'
+import { getServiceUi } from '../lib/service-ui'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -16,6 +17,7 @@ export function BlogChrome({
   children: React.ReactNode
 }) {
   const t = getTranslations(locale)
+  const serviceUi = getServiceUi(locale)
   const { pathPrefix } = getLocaleConfig(locale)
   const isDocs = section === 'docs'
   const SectionIcon = isDocs ? BookOpen : Newspaper
@@ -34,11 +36,9 @@ export function BlogChrome({
             <Link href={`${pathPrefix}/${isDocs ? 'blog' : 'docs'}/`} className="hidden items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-900 sm:flex dark:text-gray-400 dark:hover:text-white">
               {isDocs ? t.nav.blog : t.nav.docs}
             </Link>
-            {locale === 'en' && (
-              <Link href="/services/" className="hidden items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-900 sm:flex dark:text-gray-400 dark:hover:text-white">
-                Services
-              </Link>
-            )}
+            <Link href={`${pathPrefix}/services/`} className="hidden items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-900 sm:flex dark:text-gray-400 dark:hover:text-white">
+              {serviceUi.navServices}
+            </Link>
             <LanguageSwitcher locale={locale} label={t.ui.switchLanguage} />
             <ThemeToggle
               labels={{

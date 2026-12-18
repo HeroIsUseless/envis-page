@@ -21,12 +21,12 @@ Envis 官方网站：跨平台开发环境管理器 Envis 的官网。
 - 界面词条：`app/locales/*.ts`。
 - 文章元数据：`app/locales/posts/*.ts`。
 - Node.js 文章正文：`app/locales/nodejs/*.ts`。
-- 服务介绍页：`app/lib/services.ts` 合并 `service-content-languages.json` 与 `service-content-platform.json`；路由在 `app/(resources)/services/`。
+- 服务介绍页：`app/lib/services.ts` 合并英文与各语种的 `service-content-*`；路由在 `app/[locale]/services/`，`/services/` 重定向到 `/en/services/`。
 - 文档正文：`docs/<section>/<locale>.md`。
 
 `bo` / `ug` 目前沿用 reader 仓库的策略：语言入口已开放，但内容暂回落到英文，等待母语译者补齐。
 
-站点默认语言是英文，根路径 `/` 与 `x-default` 都指向 `/en/`。英文站另有 `/about/`、`/services/`、`/versions/`、`/guides/` 四个资源区，当前为英文内容；后续要本地化时再在 `[locale]` 路由里扩展。
+站点默认语言是英文，根路径 `/` 与 `x-default` 都指向 `/en/`。`/about/`、`/versions/`、`/guides/` 仍是英文资源区；服务介绍页已本地化，统一在 `/{locale}/services/`，旧的 `/services/` 会重定向到 `/en/services/`。9 个可索引语种有正文翻译，`bo` / `ug` 按站点策略回落英文并 noindex。
 
 ## 埋点
 

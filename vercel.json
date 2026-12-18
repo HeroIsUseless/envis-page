@@ -148,6 +148,206 @@
       "permanent": true
     },
     {
+      "source": "/services",
+      "destination": "/en/services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/en/services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/nodejs",
+      "destination": "/en/services/nodejs/",
+      "permanent": true
+    },
+    {
+      "source": "/services/nodejs/",
+      "destination": "/en/services/nodejs/",
+      "permanent": true
+    },
+    {
+      "source": "/services/python",
+      "destination": "/en/services/python/",
+      "permanent": true
+    },
+    {
+      "source": "/services/python/",
+      "destination": "/en/services/python/",
+      "permanent": true
+    },
+    {
+      "source": "/services/java",
+      "destination": "/en/services/java/",
+      "permanent": true
+    },
+    {
+      "source": "/services/java/",
+      "destination": "/en/services/java/",
+      "permanent": true
+    },
+    {
+      "source": "/services/php",
+      "destination": "/en/services/php/",
+      "permanent": true
+    },
+    {
+      "source": "/services/php/",
+      "destination": "/en/services/php/",
+      "permanent": true
+    },
+    {
+      "source": "/services/rust",
+      "destination": "/en/services/rust/",
+      "permanent": true
+    },
+    {
+      "source": "/services/rust/",
+      "destination": "/en/services/rust/",
+      "permanent": true
+    },
+    {
+      "source": "/services/nasm",
+      "destination": "/en/services/nasm/",
+      "permanent": true
+    },
+    {
+      "source": "/services/nasm/",
+      "destination": "/en/services/nasm/",
+      "permanent": true
+    },
+    {
+      "source": "/services/go",
+      "destination": "/en/services/go/",
+      "permanent": true
+    },
+    {
+      "source": "/services/go/",
+      "destination": "/en/services/go/",
+      "permanent": true
+    },
+    {
+      "source": "/services/csharp",
+      "destination": "/en/services/csharp/",
+      "permanent": true
+    },
+    {
+      "source": "/services/csharp/",
+      "destination": "/en/services/csharp/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mysql",
+      "destination": "/en/services/mysql/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mysql/",
+      "destination": "/en/services/mysql/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mariadb",
+      "destination": "/en/services/mariadb/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mariadb/",
+      "destination": "/en/services/mariadb/",
+      "permanent": true
+    },
+    {
+      "source": "/services/postgresql",
+      "destination": "/en/services/postgresql/",
+      "permanent": true
+    },
+    {
+      "source": "/services/postgresql/",
+      "destination": "/en/services/postgresql/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mongodb",
+      "destination": "/en/services/mongodb/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mongodb/",
+      "destination": "/en/services/mongodb/",
+      "permanent": true
+    },
+    {
+      "source": "/services/redis",
+      "destination": "/en/services/redis/",
+      "permanent": true
+    },
+    {
+      "source": "/services/redis/",
+      "destination": "/en/services/redis/",
+      "permanent": true
+    },
+    {
+      "source": "/services/nginx",
+      "destination": "/en/services/nginx/",
+      "permanent": true
+    },
+    {
+      "source": "/services/nginx/",
+      "destination": "/en/services/nginx/",
+      "permanent": true
+    },
+    {
+      "source": "/services/apache",
+      "destination": "/en/services/apache/",
+      "permanent": true
+    },
+    {
+      "source": "/services/apache/",
+      "destination": "/en/services/apache/",
+      "permanent": true
+    },
+    {
+      "source": "/services/dnsmasq",
+      "destination": "/en/services/dnsmasq/",
+      "permanent": true
+    },
+    {
+      "source": "/services/dnsmasq/",
+      "destination": "/en/services/dnsmasq/",
+      "permanent": true
+    },
+    {
+      "source": "/services/custom",
+      "destination": "/en/services/custom/",
+      "permanent": true
+    },
+    {
+      "source": "/services/custom/",
+      "destination": "/en/services/custom/",
+      "permanent": true
+    },
+    {
+      "source": "/services/hosts",
+      "destination": "/en/services/hosts/",
+      "permanent": true
+    },
+    {
+      "source": "/services/hosts/",
+      "destination": "/en/services/hosts/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ssl",
+      "destination": "/en/services/ssl/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ssl/",
+      "destination": "/en/services/ssl/",
+      "permanent": true
+    },
+    {
       "source": "/zh/docs/01_main",
       "destination": "/zh/blog/envis-intro/",
       "permanent": true

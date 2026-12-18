@@ -21,7 +21,7 @@ export function ResourceChrome({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-1 sm:gap-2">
             <div className="hidden items-center gap-1 md:flex">
               <Link href="/en/docs/" className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"><BookOpen className="h-3.5 w-3.5" />Docs</Link>
-              <Link href="/services/" className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"><Boxes className="h-3.5 w-3.5" />Services</Link>
+              <Link href="/en/services/" className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"><Boxes className="h-3.5 w-3.5" />Services</Link>
               <Link href="/guides/" className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"><Layers3 className="h-3.5 w-3.5" />Guides</Link>
               <Link href="/versions/" className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"><Download className="h-3.5 w-3.5" />Versions</Link>
               <Link href="/about/" className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"><Info className="h-3.5 w-3.5" />About</Link>
@@ -42,7 +42,7 @@ export function ResourceChrome({ children }: { children: React.ReactNode }) {
           <Link href="/en/" className="transition-colors hover:text-gray-950 dark:hover:text-white">Home</Link>
           <Link href="/en/docs/" className="transition-colors hover:text-gray-950 dark:hover:text-white">Docs</Link>
           <Link href="/en/blog/" className="transition-colors hover:text-gray-950 dark:hover:text-white">Blog</Link>
-          <Link href="/services/" className="transition-colors hover:text-gray-950 dark:hover:text-white">Services</Link>
+          <Link href="/en/services/" className="transition-colors hover:text-gray-950 dark:hover:text-white">Services</Link>
           <Link href="/guides/" className="transition-colors hover:text-gray-950 dark:hover:text-white">Guides</Link>
           <Link href="/versions/" className="transition-colors hover:text-gray-950 dark:hover:text-white">Versions</Link>
           <Link href="/about/" className="transition-colors hover:text-gray-950 dark:hover:text-white">About</Link>

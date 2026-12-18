@@ -1,0 +1,612 @@
+{
+  "services": [
+    {
+      "slug": "mysql",
+      "name": "MySQL",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Gerenciador de ambientes MySQL",
+      "description": "Inicialize e execute o MySQL por ambiente e gerencie bancos de dados, usuários e permissões por banco em um único painel.",
+      "h1": "Gerencie o MySQL dentro de um ambiente Envis",
+      "lede": "Crie uma instância MySQL isolada para um ambiente, inicialize-a com uma senha de root e controle o servidor sem sair do Envis. O painel adiciona ferramentas de banco de dados, usuários e privilégios quando o serviço está em execução.",
+      "overview": [
+        "O MySQL no Envis é um serviço executável restrito a um ambiente. O painel inicializa uma instância nova, inicia e interrompe o servidor e lê a configuração ativa para que você verifique a porta, o diretório de dados e o endereço de bind.",
+        "Quando o servidor está em execução, o mesmo painel lista bancos de dados e tabelas, cria bancos e usuários e edita permissões por banco. Ele também expõe o cliente MySQL e uma ação de redefinição que recria a instância do zero."
+      ],
+      "manages": [
+        "Inicialize o MySQL com senha de root, porta e endereço de bind, com acesso apenas local por padrão.",
+        "Inicie, interrompa e reinicie o servidor, com verificação de status no painel do serviço.",
+        "Mostre o caminho do arquivo de configuração e uma visão geral do diretório de dados, arquivo de log, host e porta.",
+        "Liste bancos de dados, expanda-os para inspecionar tabelas e crie novos bancos enquanto o serviço está em execução.",
+        "Crie usuários de banco de dados, edite suas permissões e exclua usuários na seção de gerenciamento de usuários.",
+        "Abra o cliente MySQL ou redefina a inicialização na seção de outras operações."
+      ],
+      "configuration": [
+        "O serviço usa um arquivo `my.cnf`; selecione outro caminho de arquivo de configuração quando o ambiente precisar de outra configuração.",
+        "A visão geral da configuração mostra o diretório de dados, o arquivo de log, o host de bind e a porta ativa a partir desse arquivo.",
+        "A senha de root registrada na inicialização é armazenada com o ambiente e pode ser revelada no painel.",
+        "As permissões do usuário são editadas por banco de dados, com `SELECT` para acesso de leitura ou `ALL PRIVILEGES` para acesso de leitura e gravação.",
+        "A inicialização e a redefinição aceitam uma nova senha de root, porta e endereço de bind; use `0.0.0.0` apenas quando o acesso remoto for desejado."
+      ],
+      "steps": [
+        "Adicione MySQL a um ambiente e ative o serviço.",
+        "Execute a inicialização e escolha a senha de root, a porta e o endereço de bind.",
+        "Inicie o servidor e use as seções de bancos de dados e usuários para criar objetos e permissões.",
+        "Abra o cliente MySQL para trabalhos SQL que o painel não cobre.",
+        "Interrompa o servidor antes de redefinir, se quiser recriar a instância."
+      ],
+      "notes": [
+        "A redefinição exclui dados existentes, arquivos de configuração e usuários antes de reinicializar, portanto não é possível recuperar o conteúdo anterior.",
+        "O serviço precisa estar interrompido para o painel aceitar uma redefinição; instâncias em execução são rejeitadas.",
+        "Bancos de dados e usuários são gerenciados apenas enquanto o servidor está em execução e inicializado.",
+        "O comportamento de bind padrão é apenas local; definir o endereço de bind como `0.0.0.0` expõe o MySQL a conexões remotas."
+      ],
+      "faq": [
+        {
+          "question": "O que a redefinição do MySQL faz?",
+          "answer": "A redefinição remove todos os dados existentes, arquivos de configuração e informações de usuários, e então reinicializa a instância com a nova senha de root fornecida. Interrompa o servidor primeiro; o Envis rejeita uma redefinição enquanto o MySQL está em execução."
+        },
+        {
+          "question": "Como me conecto a partir de outra máquina?",
+          "answer": "Durante a inicialização, defina o endereço de bind como `0.0.0.0` em vez do padrão apenas local e conecte-se usando a porta configurada e as credenciais de root ou de usuário. O Envis vincula ao host local por padrão, então conexões remotas falham até você alterar essa opção."
+        },
+        {
+          "question": "Posso executar SQL arbitrário pelo painel?",
+          "answer": "O painel cria bancos de dados e usuários e lista tabelas, mas não oferece um editor de consultas geral. Use a ação do cliente MySQL para abrir uma sessão de cliente e executar instruções na instância do ambiente."
+        }
+      ]
+    },
+    {
+      "slug": "mariadb",
+      "name": "MariaDB",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Gerenciador de ambientes MariaDB",
+      "description": "Inicialize e execute o MariaDB por ambiente, com ferramentas no painel para bancos de dados, usuários, permissões e configuração.",
+      "h1": "Gerencie o MariaDB dentro de um ambiente Envis",
+      "lede": "Execute um servidor MariaDB dentro de um ambiente, inicialize-o com sua própria senha de root e gerencie bancos de dados e usuários pelo painel. Detalhes de configuração e um fluxo de redefinição permanecem no ambiente.",
+      "overview": [
+        "O MariaDB é um serviço executável que o Envis instala por ambiente. O painel inicializa o diretório de dados e a conta de root, controla iniciar, parar e reiniciar e informa a configuração salva e os detalhes de conexão.",
+        "A seção de bancos de dados lista bancos e tabelas e pode criar bancos; a seção de usuários cria contas e atribui privilégios por banco. Uma ação de cliente e uma ação de redefinição cobrem consultas e recriações."
+      ],
+      "manages": [
+        "Inicialize o MariaDB com senha de root, porta e endereço de bind, com acesso apenas local por padrão.",
+        "Inicie, interrompa e reinicie o servidor e acompanhe seu estado de execução no painel.",
+        "Exiba o caminho do arquivo de configuração, além do diretório de dados, arquivo de log, host e porta.",
+        "Navegue por bancos de dados e tabelas e crie novos bancos enquanto o MariaDB está em execução.",
+        "Crie usuários, altere suas permissões por banco e remova usuários da lista de usuários.",
+        "Abra o cliente MariaDB e redefina a instância quando precisar de um diretório de dados limpo."
+      ],
+      "configuration": [
+        "O ambiente armazena um arquivo de configuração `my.cnf`; escolha outro caminho de arquivo na seção de configuração.",
+        "A visão geral informa o diretório de dados, o arquivo de log, o host de bind e a porta analisados a partir do arquivo selecionado.",
+        "A senha de root inserida na inicialização é armazenada nos metadados do serviço para consulta posterior.",
+        "Os privilégios são atribuídos por banco de dados como `SELECT` ou `ALL PRIVILEGES`, correspondendo a acesso de leitura e leitura/gravação.",
+        "A inicialização e a redefinição aceitam porta e endereço de bind, para que outra instância evite conflitos de porta."
+      ],
+      "steps": [
+        "Adicione MariaDB a um ambiente e ative o serviço.",
+        "Inicialize o MariaDB com uma senha de root e porta e endereço de bind opcionais.",
+        "Inicie o servidor e crie bancos de dados e usuários e ajuste suas permissões.",
+        "Abra o cliente MariaDB para consultas interativas além das ações de gerenciamento do painel.",
+        "Interrompa o servidor antes de redefini-lo para uma recriação limpa."
+      ],
+      "notes": [
+        "A instalação, os dados e a configuração do MariaDB permanecem dentro do ambiente, separados de outros bancos de dados.",
+        "A redefinição limpa dados, configuração e usuários antes da reinicialização e não pode ser desfeita.",
+        "O servidor precisa estar interrompido para que a ação de redefinição seja aceita.",
+        "Assim como no MySQL, o acesso apenas local é o padrão; o acesso remoto exige um endereço de bind que não seja loopback."
+      ],
+      "faq": [
+        {
+          "question": "Como o MariaDB é diferente do MySQL no Envis?",
+          "answer": "Ambos são serviços de banco de dados executáveis com inicialização, controles de servidor e permissões de usuário por banco. No Envis, cada um roda a partir de sua própria instalação e configuração limitadas ao ambiente, então os dois podem ser usados lado a lado sem compartilhar diretórios de dados."
+        },
+        {
+          "question": "O que a redefinição do MariaDB faz?",
+          "answer": "A redefinição remove dados, arquivos de configuração e usuários existentes, e então reinicializa a instância MariaDB do ambiente com a nova senha de root e as configurações de conexão fornecidas. Interrompa o servidor antes de confirmar a redefinição."
+        },
+        {
+          "question": "Posso alterar o acesso de um usuário depois?",
+          "answer": "Sim. O gerenciamento de usuários permite editar contas existentes, e as permissões são substituídas por banco de dados com `SELECT` ou `ALL PRIVILEGES`; o diálogo de edição grava o novo conjunto completo de permissões do usuário."
+        }
+      ]
+    },
+    {
+      "slug": "postgresql",
+      "name": "PostgreSQL",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Gerenciador de ambientes PostgreSQL",
+      "description": "Inicialize e execute o PostgreSQL por ambiente e gerencie bancos de dados, roles, privilégios por banco e configuração.",
+      "h1": "Gerencie o PostgreSQL dentro de um ambiente Envis",
+      "lede": "Dê a um ambiente seu próprio cluster PostgreSQL, senha de superusuário e conjunto de roles. O painel inicializa e controla o servidor e permite criar bancos, conceder privilégios a roles e inspecionar a configuração.",
+      "overview": [
+        "O PostgreSQL é um serviço executável. O painel cria os arquivos de configuração, o diretório de dados e o cluster de banco de dados durante a inicialização, depois inicia, interrompe e reinicia o servidor enquanto acompanha seu status.",
+        "O gerenciamento de bancos de dados lista bancos e tabelas e cria bancos; o gerenciamento de roles cria roles de login e atribui privilégios de leitura ou leitura/gravação por banco. Um cliente `psql` e uma operação de redefinição completam o fluxo."
+      ],
+      "manages": [
+        "Inicialize o PostgreSQL com senha de superusuário, porta e endereço de bind, com acesso local por padrão.",
+        "Inicie, interrompa e reinicie o cluster e leia seu estado no cartão de controle do serviço.",
+        "Mostre o arquivo de configuração, o diretório de dados, o arquivo de log, o host e a porta do cluster.",
+        "Liste bancos de dados e tabelas e crie novos bancos enquanto o servidor está em execução.",
+        "Crie roles, edite privilégios por banco e exclua roles no gerenciamento de roles.",
+        "Abra o cliente `psql` para trabalhos SQL ou redefina o cluster para recriá-lo."
+      ],
+      "configuration": [
+        "O cluster lê `postgresql.conf` dentro de seu diretório de dados; o painel permite selecionar o arquivo de configuração que ele exibe.",
+        "A visão geral da configuração resume o diretório de dados, o arquivo de log, o host de bind e a porta lidos desse arquivo.",
+        "Os privilégios de role são definidos por banco de dados como leitura (`SELECT`) ou leitura/gravação (`ALL PRIVILEGES`).",
+        "A senha de superusuário inserida na inicialização é mantida nos metadados do serviço e exibida no gerenciamento de roles.",
+        "A inicialização e a redefinição aceitam uma senha de superusuário, porta e endereço de bind para o novo cluster."
+      ],
+      "steps": [
+        "Adicione PostgreSQL a um ambiente e ative o serviço.",
+        "Inicialize o cluster e defina a senha de superusuário, a porta e o endereço de bind.",
+        "Inicie o servidor e crie bancos de dados no gerenciamento de bancos de dados.",
+        "Crie roles de login e atribua privilégios de leitura ou leitura/gravação nos bancos de dados de que precisam.",
+        "Use o cliente `psql` para consultas fora das ações de listagem e criação do painel."
+      ],
+      "notes": [
+        "A redefinição exclui todos os dados, arquivos de configuração e roles existentes antes de reinicializar o cluster.",
+        "O PostgreSQL precisa estar interrompido para o painel aceitar uma redefinição; clusters em execução são rejeitados.",
+        "Os privilégios de role são substituídos por banco de dados quando o diálogo de edição é salvo, não mesclados.",
+        "O bind apenas local é o padrão; use `0.0.0.0` apenas quando o cluster precisar aceitar conexões remotas."
+      ],
+      "faq": [
+        {
+          "question": "O que é inicializado no primeiro uso?",
+          "answer": "O Envis cria os arquivos de configuração do PostgreSQL, o diretório de dados e o cluster de banco de dados, usando a senha de superusuário fornecida. A inicialização também registra a porta e o endereço de bind que o cluster deve usar quando iniciar."
+        },
+        {
+          "question": "Como funcionam os privilégios de role?",
+          "answer": "Cada role recebe uma entrada de privilégio separada por banco de dados. O painel oferece acesso de leitura com `SELECT` ou leitura/gravação com `ALL PRIVILEGES`, e salvar o diálogo de edição substitui o conjunto de permissões existente da role."
+        },
+        {
+          "question": "Como executo consultas SQL?",
+          "answer": "A seção de bancos de dados lista bancos e tabelas e pode criar bancos, mas não há um editor SQL geral. Use a ação do cliente `psql` para abrir uma sessão no cluster do ambiente e executar consultas."
+        }
+      ]
+    },
+    {
+      "slug": "mongodb",
+      "name": "MongoDB",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Gerenciador de ambientes MongoDB",
+      "description": "Inicialize e execute um MongoDB local com segurança por keyfile, bancos de dados, coleções, usuários e um conjunto de réplicas opcional.",
+      "h1": "Gerencie o MongoDB dentro de um ambiente Envis",
+      "lede": "Execute um servidor MongoDB restrito ao ambiente com sua própria configuração, diretório de dados, keyfile e conta de administrador. O painel controla o processo e adiciona ações de banco de dados, coleções, usuários e ferramentas.",
+      "overview": [
+        "O MongoDB é um serviço executável. A inicialização pela primeira vez cria o arquivo de configuração, o diretório de dados, o keyfile e a conta de administrador; depois o painel inicia, interrompe e reinicia o `mongod` e informa seu estado.",
+        "A seção de dados lista bancos de dados e coleções e pode criar bancos. O gerenciamento de usuários cria contas com roles por banco, enquanto as ferramentas abrem o MongoDB Compass ou o Mongo Shell e uma ação de redefinição recria a instância."
+      ],
+      "manages": [
+        "Inicialize o MongoDB com nome de usuário e senha de administrador, caminhos de dados, keyfile e conjunto de réplicas opcional.",
+        "Inicie, interrompa e reinicie o `mongod` e acompanhe o estado de execução no painel do serviço.",
+        "Exiba o caminho do arquivo de configuração, o diretório de dados, o arquivo de log, o endereço de bind e a porta.",
+        "Liste bancos de dados e coleções e crie novos bancos enquanto o servidor está em execução.",
+        "Crie usuários, defina roles de leitura ou leitura/gravação por banco, edite permissões e exclua usuários.",
+        "Abra o MongoDB Compass ou o Mongo Shell e redefina a inicialização quando precisar de uma instância limpa."
+      ],
+      "configuration": [
+        "O serviço lê `mongod.conf`; escolha o caminho do arquivo de configuração e veja sua visão geral ou a fonte YAML.",
+        "A inicialização cria o diretório de dados, o keyfile e a conta de administrador, com porta e endereço de bind nas opções avançadas.",
+        "Uma flag opcional de conjunto de réplicas pode ser ativada na inicialização; ela é descrita como geralmente desnecessária para desenvolvimento local.",
+        "As roles de usuário são atribuídas por banco de dados como Read ou ReadWrite, e o diálogo de edição substitui o conjunto de roles armazenado.",
+        "O nome de usuário e a senha de administrador são armazenados com o ambiente para que o painel possa identificar e gerenciar a conta de administrador."
+      ],
+      "steps": [
+        "Adicione MongoDB a um ambiente e ative o serviço.",
+        "Execute a inicialização e escolha as credenciais de administrador, a porta, o IP de bind e a opção de conjunto de réplicas.",
+        "Inicie o `mongod` e crie bancos de dados e usuários conforme necessário.",
+        "Use o MongoDB Compass ou o Mongo Shell para inspecionar e consultar dados fora do painel.",
+        "Interrompa o servidor antes de redefini-lo para uma reinicialização limpa."
+      ],
+      "notes": [
+        "A redefinição remove dados, arquivos de configuração e usuários antes de reinicializar e não pode ser desfeita.",
+        "O MongoDB precisa estar interrompido para uma redefinição; o painel rejeita a ação enquanto o `mongod` está em execução.",
+        "O MongoDB Compass não é incluído no serviço; o painel abre o aplicativo Compass instalado com a conexão configurada.",
+        "Ativar um conjunto de réplicas é opcional; o painel de inicialização observa que uma falha não torna o serviço inutilizável."
+      ],
+      "faq": [
+        {
+          "question": "O que é criado durante a inicialização do MongoDB?",
+          "answer": "A inicialização cria o arquivo de configuração, o diretório de dados, o keyfile de segurança e a conta de administrador com as credenciais inseridas. Também pode inicializar um conjunto de réplicas se você ativar essa opção avançada."
+        },
+        {
+          "question": "Onde ficam os dados, logs e configuração do MongoDB?",
+          "answer": "A visão geral da configuração do painel mostra o diretório de dados, o arquivo de log, o endereço de bind e a porta, e o caminho do arquivo de configuração é editável acima. Use a aba de fonte para ler o `mongod.conf` selecionado sem sair do ambiente."
+        },
+        {
+          "question": "Preciso de um conjunto de réplicas para desenvolvimento local?",
+          "answer": "Não. O painel apresenta o conjunto de réplicas como uma configuração avançada opcional para redundância e alta disponibilidade, e observa que o desenvolvimento local normalmente não precisa de um. A inicialização ainda pode dar certo se a configuração do conjunto de réplicas falhar."
+        }
+      ]
+    },
+    {
+      "slug": "redis",
+      "name": "Redis",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Gerenciador de ambientes Redis",
+      "description": "Inicialize e execute o Redis por ambiente, com proteção por senha opcional e opções de persistência RDB ou AOF.",
+      "h1": "Gerencie o Redis dentro de um ambiente Envis",
+      "lede": "Inicie um servidor Redis restrito ao ambiente com sua própria porta, endereço de bind e senha opcional. O painel controla o processo, lê o arquivo de configuração e abre um cliente Redis para trabalho interativo.",
+      "overview": [
+        "O Redis é um serviço executável. O painel inicializa seu arquivo de configuração e depois inicia, interrompe e reinicia o servidor. A inicialização aceita porta, endereço de bind, senha opcional e configurações de persistência RDB ou AOF.",
+        "A seção de configuração lê o arquivo ativo e resume o diretório de dados, o arquivo de log, o endereço de bind e a porta. Uma ação da CLI do Redis abre um cliente, e uma ação de redefinição exclui e recria a configuração e os dados do Redis."
+      ],
+      "manages": [
+        "Inicialize o Redis com porta, endereço de bind, senha opcional e opções de persistência RDB ou AOF.",
+        "Inicie, interrompa e reinicie o servidor após a inicialização ser concluída.",
+        "Exiba o arquivo de configuração e o diretório de dados, o arquivo de log, o endereço de bind e a porta.",
+        "Abra uma sessão do cliente Redis na instância em execução a partir da seção de ferramentas de gerenciamento.",
+        "Redefina a inicialização para remover dados e arquivos de configuração e começar do zero."
+      ],
+      "configuration": [
+        "O serviço lê seu arquivo de configuração do Redis; escolha o caminho do arquivo e navegue pela visão geral ou pela aba de fonte.",
+        "A persistência RDB e AOF é selecionada durante a inicialização e armazenada na configuração.",
+        "O painel informa o diretório de dados, o arquivo de log, o endereço de bind e a porta analisados a partir da configuração.",
+        "A inicialização e a redefinição aceitam porta, endereço de bind, senha e opções de persistência para a instância recriada."
+      ],
+      "steps": [
+        "Adicione Redis a um ambiente e ative o serviço.",
+        "Inicialize o Redis com porta, endereço de bind, senha opcional e opções de persistência.",
+        "Inicie o servidor e abra um cliente Redis para executar comandos.",
+        "Interrompa o servidor antes de redefini-lo para limpar dados e configuração."
+      ],
+      "notes": [
+        "O acesso ao Redis é apenas local por padrão; use `0.0.0.0` como endereço de bind somente quando o acesso remoto for necessário.",
+        "A redefinição exige que o serviço esteja interrompido e exclui dados e arquivos de configuração existentes.",
+        "O painel atual abre um cliente Redis em vez de renderizar um navegador de chaves dentro do Envis.",
+        "A inicialização deve ser concluída antes que os controles de iniciar, parar e reiniciar e a ação de cliente possam ser usados."
+      ],
+      "faq": [
+        {
+          "question": "O Envis inclui um navegador de chaves Redis?",
+          "answer": "O painel do Redis atual não renderiza chaves nem navega por valores dentro do aplicativo. Ele oferece uma ação de cliente Redis que abre o `redis-cli` no servidor do ambiente, então use isso para inspecionar chaves e executar comandos."
+        },
+        {
+          "question": "Como a persistência é configurada?",
+          "answer": "RDB e AOF são caixas de seleção opcionais durante a inicialização e a redefinição. As configurações escolhidas são gravadas na configuração do Redis, então o servidor as carrega na próxima vez que iniciar."
+        },
+        {
+          "question": "Posso alterar a porta do Redis depois?",
+          "answer": "O painel exibe a porta da configuração ativa, mas a inicialização é o lugar onde uma nova porta é escolhida. Redefina a instância Redis quando precisar reinicializá-la com uma porta, endereço de bind, senha ou configuração de persistência diferentes."
+        }
+      ]
+    },
+    {
+      "slug": "nginx",
+      "name": "Nginx",
+      "category": "Servers",
+      "kind": "Runnable",
+      "metaTitle": "Gerenciador de ambientes Nginx",
+      "description": "Inicie, interrompa e valide o Nginx e inspecione seus blocos server, diretivas listen e configuração em um painel do ambiente.",
+      "h1": "Gerencie o Nginx dentro de um ambiente Envis",
+      "lede": "Execute uma instância Nginx restrita ao ambiente e mantenha sua configuração à vista. O painel controla o servidor, valida o `nginx.conf` selecionado e analisa blocos server, diretivas listen e nomes de servidor.",
+      "overview": [
+        "O Nginx é um serviço executável gerenciado pelo painel do ambiente. O cartão de controle do serviço inicia, interrompe e reinicia o servidor e mostra se ele está em execução; o cartão de configuração lê o `nginx.conf` selecionado quando o serviço está ativo.",
+        "A validação executa o comando de teste do Nginx contra esse arquivo. A aba de visão geral extrai processos worker, caminhos de log, contagem de servidores e, para cada servidor, portas de escuta, nomes de servidor e raiz, enquanto a aba de fonte mostra o arquivo completo com realce de sintaxe."
+      ],
+      "manages": [
+        "Inicie, interrompa e reinicie o Nginx e leia o estado de execução atual no painel.",
+        "Selecione o arquivo `nginx.conf` que o ambiente deve ler e gerenciar.",
+        "Valide a configuração selecionada e informe sucesso ou os detalhes da falha.",
+        "Analise blocos server em portas de escuta, nomes de servidor e diretórios raiz.",
+        "Mostre processos worker, log de erros, log de acesso e o número de blocos server.",
+        "Exiba o código completo da configuração com realce de diretivas e comentários."
+      ],
+      "configuration": [
+        "As instalações do Nginx usam `nginx.conf` por padrão, e o seletor de arquivos pode apontar o painel para outro arquivo de configuração.",
+        "A visão geral analisa apenas o arquivo selecionado; diretivas `include` aparecem na fonte, mas seus arquivos não são expandidos.",
+        "A validação executa `nginx -t` e informa a saída de erro padrão quando a configuração é inválida.",
+        "O painel mostra os caminhos dos logs de erro e de acesso quando essas diretivas estão presentes no arquivo analisado.",
+        "O seletor de arquivos atualiza o caminho armazenado imediatamente; não há etapa de salvamento separada para o caminho da configuração."
+      ],
+      "steps": [
+        "Adicione Nginx a um ambiente e ative o serviço.",
+        "Escolha o `nginx.conf` que o ambiente deve usar ou mantenha seu caminho gerado.",
+        "Valide o arquivo e corrija os erros informados por `nginx -t`.",
+        "Inicie o servidor e revise os blocos server na visão geral da configuração.",
+        "Use a aba de fonte quando precisar ler a configuração completa antes de editá-la fora do Envis."
+      ],
+      "notes": [
+        "O painel analisa apenas o arquivo selecionado; os destinos de `include` são listados na fonte, mas não mesclados na visão geral.",
+        "Os controles do serviço ficam disponíveis apenas enquanto o Nginx está ativo no ambiente, e o cartão de configuração exige o mesmo estado ativo.",
+        "A validação é separada de iniciar e reiniciar, então uma configuração inválida pode ser verificada antes de o servidor ser reciclado.",
+        "Nenhum editor de configuração é exibido no painel; o painel mostra o caminho da configuração, a visão geral analisada e a fonte."
+      ],
+      "faq": [
+        {
+          "question": "O painel edita o `nginx.conf`?",
+          "answer": "Não. O painel do Nginx seleciona o caminho do arquivo, valida a configuração e mostra uma visão geral analisada e a fonte completa. Faça as edições em um editor fora do Envis e depois use a ação de validação ou reinicie o servidor."
+        },
+        {
+          "question": "Por que arquivos de configuração incluídos estão ausentes da visão geral?",
+          "answer": "O analisador da visão geral lê apenas o arquivo selecionado. Diretivas `include` são exibidas na aba de fonte, mas o painel não abre nem mescla os arquivos incluídos, então valores definidos apenas nesses arquivos não são mostrados."
+        },
+        {
+          "question": "O que a validação executa de fato?",
+          "answer": "A validação invoca o binário do Nginx do ambiente com `-t` contra o `nginx.conf` selecionado. O painel informa sucesso ou a saída de erro, mas não inicia nem recarrega o servidor por conta própria."
+        }
+      ]
+    },
+    {
+      "slug": "apache",
+      "name": "Apache",
+      "category": "Servers",
+      "kind": "Runnable",
+      "metaTitle": "Gerenciador de ambientes Apache",
+      "description": "Inicie, interrompa e valide o Apache e inspecione seus hosts virtuais, portas e configuração. O processo é `httpd`.",
+      "h1": "Gerencie o Apache dentro de um ambiente Envis",
+      "lede": "Execute um servidor Apache restrito ao ambiente e inspecione seu `httpd.conf` pelo painel. Os controles cobrem iniciar, interromper e reiniciar, enquanto a visão geral lista portas, o servidor principal e os hosts virtuais.",
+      "overview": [
+        "O Apache é um serviço executável cujo processo de servidor é `httpd`. O painel inicia, interrompe e reinicia a instância do ambiente e depois lê o `httpd.conf` selecionado e mostra detalhes analisados da configuração quando o serviço está ativo.",
+        "A visão geral lista caminhos dos logs de erro e de acesso, portas de escuta e o servidor principal ou hosts virtuais com seus domínios e raízes de documentos. A validação executa `httpd -t`, e uma segunda aba mostra a fonte completa."
+      ],
+      "manages": [
+        "Inicie, interrompa e reinicie o Apache e acompanhe o estado de execução do processo `httpd`.",
+        "Selecione o arquivo `httpd.conf` usado pela instância Apache do ambiente.",
+        "Valide a configuração selecionada e mostre a saída de erro quando a validação falhar.",
+        "Analise hosts virtuais e mostre seus endereços, nomes de servidor, aliases e raízes de documentos.",
+        "Liste configurações do servidor principal, portas de escuta e caminhos dos logs de erro e de acesso.",
+        "Exiba o código completo da configuração com realce de diretivas e comentários."
+      ],
+      "configuration": [
+        "Escolha o caminho do `httpd.conf` no seletor de arquivos; as instalações do Apache usam `conf/httpd.conf` dentro do ambiente por padrão.",
+        "A visão geral analisa Listen, ServerName, ServerAlias, DocumentRoot, diretivas de log e blocos `<VirtualHost>`.",
+        "Arquivos incluídos não são expandidos pelo analisador, então configurações declaradas apenas em arquivos incluídos não aparecem na visão geral.",
+        "A validação executa `httpd -t` contra o arquivo selecionado e informa a saída de falha sem reiniciar o servidor.",
+        "A aba de fonte da configuração lê o arquivo selecionado diretamente e mostra comentários em uma cor separada."
+      ],
+      "steps": [
+        "Adicione Apache a um ambiente e ative o serviço.",
+        "Aponte o painel para o `httpd.conf` que o ambiente deve usar.",
+        "Valide a configuração e corrija os erros informados por `httpd -t`.",
+        "Inicie o servidor e revise o servidor principal, as portas de escuta e os hosts virtuais.",
+        "Leia a aba de fonte antes de editar a configuração fora do Envis."
+      ],
+      "notes": [
+        "O processo do serviço é `httpd`, não `apache`, o que é útil ao verificar listas de processos ou portas.",
+        "O painel exibe a configuração em vez de editá-la; altere os arquivos externamente e use a validação antes de reiniciar.",
+        "O analisador lê apenas o arquivo selecionado e não mescla destinos de `Include`.",
+        "Os controles do serviço e a análise da configuração exigem que o serviço Apache esteja ativo no ambiente."
+      ],
+      "faq": [
+        {
+          "question": "O processo do Apache se chama `apache`?",
+          "answer": "Não. O Envis inicia e monitora a instância Apache do ambiente como `httpd`. Esse é o nome do processo a procurar ao verificar uma lista de processos ou rastrear qual serviço é dono de uma porta."
+        },
+        {
+          "question": "O painel reescreve o `httpd.conf`?",
+          "answer": "Ele armazena o caminho de configuração selecionado e lê o arquivo para montar as visões de visão geral e fonte, mas não oferece um editor. Edite o arquivo em seu próprio editor e depois use a validação e reinicie."
+        },
+        {
+          "question": "Como os hosts virtuais são representados?",
+          "answer": "Cada bloco `<VirtualHost>` é analisado em seu endereço, nome de servidor opcional, aliases e raiz de documentos. A visão geral lista o servidor principal separadamente e mostra suas portas de escuta da configuração global."
+        }
+      ]
+    },
+    {
+      "slug": "dnsmasq",
+      "name": "Dnsmasq",
+      "category": "Servers",
+      "kind": "Runnable",
+      "metaTitle": "Gerenciador de ambientes Dnsmasq",
+      "description": "Execute o Dnsmasq por ambiente, aponte o painel para seu arquivo de configuração e siga as orientações do resolvedor do macOS para domínios locais.",
+      "h1": "Gerencie o Dnsmasq dentro de um ambiente Envis",
+      "lede": "Execute uma instância Dnsmasq por ambiente com seu próprio caminho de arquivo de configuração. O painel controla o serviço, abre a pasta que contém a configuração selecionada e avisa sobre a configuração do resolvedor do macOS para domínios personalizados.",
+      "overview": [
+        "O Dnsmasq é um serviço executável que o Envis baixa e instala por ambiente. O painel oferece controles de iniciar, parar e reiniciar e mostra o estado do processo informado pelo ambiente.",
+        "O tratamento da configuração gira em torno do caminho do arquivo: defina o caminho do `dnsmasq.conf` do ambiente, abra a pasta que o contém e ajuste-o quando outro arquivo deve ser usado. No macOS, o painel exibe orientações de resolvedor para `/etc/resolver`."
+      ],
+      "manages": [
+        "Inicie, interrompa e reinicie o Dnsmasq e exiba seu estado de execução.",
+        "Defina o caminho absoluto do arquivo `dnsmasq.conf` usado pelo serviço.",
+        "Abra a pasta que contém o arquivo de configuração selecionado.",
+        "Mostre orientações do resolvedor do macOS para colocar arquivos de resolvedor de domínio em `/etc/resolver`.",
+        "Informe o resultado dos comandos de iniciar, parar e reiniciar no painel."
+      ],
+      "configuration": [
+        "O cartão de configuração do painel consiste no campo de caminho do `dnsmasq.conf`, em um botão para abrir a pasta e em uma ação de atualização.",
+        "O caminho deve ser absoluto; atualize-o para corresponder ao arquivo que o Dnsmasq deve carregar neste ambiente.",
+        "No macOS, arquivos de resolvedor específicos de domínio ficam em `/etc/resolver`; o painel mostra esse lembrete ao editar o caminho da configuração.",
+        "Os controles de iniciar, parar e reiniciar enviam comandos ao serviço Dnsmasq instalado; o painel então mostra em execução, interrompido ou desconhecido."
+      ],
+      "steps": [
+        "Adicione Dnsmasq a um ambiente e ative o serviço.",
+        "Defina o caminho absoluto do arquivo `dnsmasq.conf` e aplique a atualização do caminho.",
+        "No macOS, crie a entrada de resolvedor necessária em `/etc/resolver` antes de contar com domínios personalizados.",
+        "Inicie o Dnsmasq e confirme que o painel o reporta como em execução."
+      ],
+      "notes": [
+        "O painel gerencia o caminho e a pasta da configuração, não o conteúdo do arquivo; continue editando o `dnsmasq.conf` em seu próprio editor.",
+        "A configuração do resolvedor do macOS é uma configuração de sistema fora do Envis, então domínios personalizados podem falhar até que `/etc/resolver` esteja preparado.",
+        "O painel consulta periodicamente o status do serviço e informa em execução, interrompido ou desconhecido.",
+        "Apenas iniciar/parar/reiniciar e o gerenciamento do caminho de configuração são expostos; não há editor de regras de DNS neste painel."
+      ],
+      "faq": [
+        {
+          "question": "Posso editar o `dnsmasq.conf` no painel?",
+          "answer": "O painel atual controla o caminho do arquivo de configuração e abre a pasta que o contém, mas não renderiza um editor para o arquivo. Edite o `dnsmasq.conf` com seu próprio editor e reinicie o serviço quando a mudança precisar ter efeito."
+        },
+        {
+          "question": "Por que um domínio personalizado não resolve no macOS?",
+          "answer": "No macOS, o Dnsmasq precisa de uma configuração de resolvedor correspondente em `/etc/resolver` para o domínio. O painel exibe esse lembrete; prepare o arquivo de resolvedor fora do Envis antes de esperar que o domínio personalizado resolva."
+        },
+        {
+          "question": "Como inicio e paro o Dnsmasq?",
+          "answer": "Use os botões de iniciar, parar e reiniciar no cartão de controle do serviço. O painel envia o comando ao serviço Dnsmasq instalado e consulta o estado do processo, então o rótulo pode ficar brevemente como desconhecido enquanto muda."
+        }
+      ]
+    },
+    {
+      "slug": "custom",
+      "name": "Serviço personalizado",
+      "category": "Custom & tools",
+      "kind": "Toolchain",
+      "metaTitle": "Configuração de ambiente para serviço personalizado",
+      "description": "Defina caminhos do shell, variáveis de ambiente, aliases e um diretório de projeto para que um serviço personalizado combine com seu fluxo de trabalho.",
+      "h1": "Defina um serviço personalizado para seu fluxo de trabalho no shell",
+      "lede": "Um serviço personalizado carrega a configuração de shell que não pertence a um único runtime: entradas de PATH, variáveis de ambiente, aliases e um diretório de projeto. O painel mantém essas configurações no ambiente e abre o diretório em suas ferramentas.",
+      "overview": [
+        "Serviços personalizados são entradas de toolchain, não servidores executáveis. Eles permitem que um ambiente contribua com entradas de PATH, variáveis de ambiente, aliases de shell e um diretório de projeto, e podem ser criados sem baixar uma versão.",
+        "O painel edita cada parte com salvamento automático, pode executar um alias no painel do serviço e oferece ações rápidas para abrir o diretório do projeto no VSCode, no Finder ou em um terminal. O auto-cd pode direcionar novos terminais para esse diretório."
+      ],
+      "manages": [
+        "Adicione diretórios ao `PATH` do ambiente e salve-os na configuração do shell.",
+        "Defina variáveis de ambiente como pares chave-valor para o shell do ambiente.",
+        "Crie aliases de shell e execute-os diretamente no painel do serviço.",
+        "Defina um diretório de projeto e abra-o no VSCode, no Finder ou em um terminal.",
+        "Ative ou desative o auto-cd para que um terminal abra no diretório de projeto configurado.",
+        "Crie um serviço personalizado sem escolher uma versão ou baixar um pacote."
+      ],
+      "configuration": [
+        "PATH, variáveis de ambiente, aliases e o diretório de projeto são salvos nos metadados do serviço e na configuração do shell.",
+        "Aliases são armazenados como pares de nome e comando; o dashboard lista cada comando ao lado de sua ação de reprodução.",
+        "Os valores das variáveis de ambiente e do PATH são gravados na configuração do shell pelo Envis em vez de ficarem apenas na interface.",
+        "O auto-cd e o diretório de projeto são armazenados nos metadados do serviço e usados pelas ações de abertura rápida.",
+        "Todas as quatro seções são salvas conforme você edita, então não há um botão de salvar separado para cada campo."
+      ],
+      "steps": [
+        "Adicione um serviço personalizado a um ambiente; nenhum download de versão é necessário.",
+        "Ative o serviço para que os campos e as ações rápidas do painel fiquem editáveis.",
+        "Configure entradas de PATH, variáveis de ambiente e aliases para o shell.",
+        "Defina o diretório de projeto e ative o auto-cd se novos terminais devem iniciar nele.",
+        "Use os botões do VSCode, do Finder e do terminal, ou execute um alias no dashboard."
+      ],
+      "notes": [
+        "Serviços personalizados são entradas de toolchain; o Envis não os inicia ou interrompe como faz com MySQL ou Nginx.",
+        "O campo de diretório de projeto também é o alvo do auto-cd; a chave decide se novos terminais mudam para ele.",
+        "O dashboard mostra um cartão de projeto quando um diretório de projeto está configurado e um cartão por alias para ações rápidas.",
+        "O painel desativa seus controles de edição até que o serviço personalizado esteja ativo no ambiente."
+      ],
+      "faq": [
+        {
+          "question": "Um serviço personalizado executa um programa?",
+          "answer": "Não. Serviços personalizados são entradas de toolchain para configuração de shell: entradas de PATH, variáveis de ambiente, aliases e um diretório de projeto. O Envis não os inicia ou interrompe, e suas ações rápidas abrem ferramentas externas."
+        },
+        {
+          "question": "Como uso um alias a partir do Envis?",
+          "answer": "Os aliases são listados com seus comandos no dashboard. Use o botão de reprodução para executar um; o Envis informa o comando e mostra um breve trecho de stdout ou stderr em uma notificação."
+        },
+        {
+          "question": "Onde o diretório de projeto é aberto?",
+          "answer": "O diretório de projeto pode ser aberto no VSCode, no Finder ou em um terminal pelo painel. Se o auto-cd estiver ativado, os terminais também começam mudando para esse diretório."
+        }
+      ]
+    },
+    {
+      "slug": "hosts",
+      "name": "Gerenciamento de Hosts",
+      "category": "Custom & tools",
+      "kind": "Toolchain",
+      "metaTitle": "Gerenciamento do arquivo hosts",
+      "description": "Edite mapeamentos de hosts em um painel visual que aplica alterações ao arquivo hosts do sistema com aprovação de administrador.",
+      "h1": "Edite mapeamentos de hosts locais visualmente",
+      "lede": "Gerencie o arquivo hosts do sistema por meio de uma lista visual em vez de editá-lo manualmente. Adicione, edite, ative e remova mapeamentos, enquanto o Envis solicita privilégios de administrador antes de gravar no arquivo do sistema.",
+      "overview": [
+        "O gerenciamento de Hosts é um serviço de toolchain. Seu painel lê os mapeamentos de hosts em uma lista em que cada entrada tem um endereço IP, nome de host, comentário opcional e uma chave de ativação; as alterações são aplicadas ao arquivo hosts do sistema.",
+        "Adicionar, editar, excluir e alternar entradas exige aprovação de administrador, então o painel solicita a senha do sistema. A senha é mantida durante a sessão, e uma ação separada abre a pasta que contém o arquivo hosts."
+      ],
+      "manages": [
+        "Exiba mapeamentos de hosts com endereço IP, nome de host, comentário e uma chave de ativação.",
+        "Adicione mapeamentos para um par de domínio e IP, opcionalmente com um comentário descritivo.",
+        "Edite mapeamentos existentes ou ative-os e desative-os sem removê-los.",
+        "Exclua mapeamentos da lista e abra a pasta que contém o arquivo hosts do sistema.",
+        "Solicite privilégios de administrador quando uma alteração precisar atualizar o arquivo do sistema."
+      ],
+      "configuration": [
+        "Cada mapeamento associa um endereço IP a um nome de host; o painel valida que ambos estão presentes e que o IP é válido.",
+        "Um mapeamento pode ter um comentário, e a chave de ativação controla se ele está ativo.",
+        "As alterações são gravadas no arquivo hosts do sistema; a aprovação de administrador é necessária para ações de adicionar, atualizar, excluir e alternar.",
+        "A solicitação de senha aceita a senha do sistema e a armazena na sessão atual para evitar solicitações repetidas."
+      ],
+      "steps": [
+        "Adicione Gerenciamento de Hosts a um ambiente e ative o serviço.",
+        "Clique em Adicionar host e insira um endereço IP, nome de host e comentário opcional.",
+        "Confirme a solicitação de administrador para gravar o novo mapeamento no arquivo hosts do sistema.",
+        "Use a chave de ativação para testar um mapeamento sem excluí-lo.",
+        "Abra a pasta de hosts quando quiser inspecionar o arquivo junto com a lista."
+      ],
+      "notes": [
+        "O painel altera o arquivo hosts do sistema, o que afeta a resolução de nomes para toda a máquina.",
+        "A aprovação de administrador é necessária para alterações; a senha é armazenada em cache para a sessão atual.",
+        "A lista mantém mapeamentos desativados, então uma chave pode ser reativada sem inserir a entrada novamente.",
+        "O gerenciamento de Hosts é um serviço de toolchain, então não tem controles próprios de iniciar ou parar."
+      ],
+      "faq": [
+        {
+          "question": "Por que adicionar um host solicita minha senha?",
+          "answer": "Modificar o arquivo hosts do sistema requer privilégios de administrador. O painel solicita a senha do sistema, usa-a para a gravação e a mantém na sessão atual para que alterações posteriores não solicitem novamente."
+        },
+        {
+          "question": "O que acontece quando desativo um host?",
+          "answer": "O mapeamento permanece na lista, mas fica desativado, então deixa de se aplicar à resolução de nomes. Você pode ativá-lo novamente depois sem inserir de novo o endereço IP, o nome de host ou o comentário."
+        },
+        {
+          "question": "O arquivo hosts é compartilhado entre ambientes?",
+          "answer": "Os mapeamentos editados aqui pertencem ao serviço de hosts do ambiente e são aplicados ao arquivo hosts do sistema da máquina quando esse serviço está ativo. Como o arquivo hosts é compartilhado por todo o sistema, as entradas podem afetar outros projetos na mesma máquina."
+        }
+      ]
+    },
+    {
+      "slug": "ssl",
+      "name": "Certificados SSL",
+      "category": "Custom & tools",
+      "kind": "Toolchain",
+      "metaTitle": "Autoridade de certificação SSL local",
+      "description": "Crie uma autoridade de certificação local e emita certificados de desenvolvimento confiáveis a partir de um serviço SSL no seu ambiente.",
+      "h1": "Execute uma autoridade de certificação local",
+      "lede": "Inicie uma autoridade de certificação privada para desenvolvimento local, emita certificados para domínios e SANs e revise a lista de certificados. O serviço SSL precisa estar ativo em seu ambiente para que o painel da CA possa ser usado.",
+      "overview": [
+        "SSL é um serviço de toolchain que adiciona uma autoridade de certificação local a um ambiente. Depois que o serviço é ativado, o painel inicializa a CA, mostra seu nome comum, emissor, validade e número de série e informa se a CA está instalada no armazenamento de confiança do sistema.",
+        "A seção de certificados emite certificados para um domínio com SANs opcionais e um período de validade, depois os lista com formatos para servidores comuns. Você pode abrir o local do certificado da CA, excluir certificados ou ler orientações de instalação para macOS, Windows e Linux."
+      ],
+      "manages": [
+        "Inicialize uma autoridade de certificação local com detalhes de organização e validade.",
+        "Veja o nome comum, o emissor, a janela de validade e o número de série da CA.",
+        "Emita certificados para um domínio com SANs opcionais e um período de validade escolhido.",
+        "Liste certificados emitidos com SANs, números de série e formatos de arquivo gerados.",
+        "Abra o local do certificado da CA e exclua certificados individuais.",
+        "Mostre orientações para confiar na CA no macOS, Windows, Ubuntu/Debian e CentOS/RHEL/Fedora."
+      ],
+      "configuration": [
+        "A CA é inicializada com um nome comum, organização, unidade organizacional opcional, país, estado, localidade e validade em dias.",
+        "A emissão de certificados aceita um domínio, entradas de SAN e validade em dias; o diálogo recomenda 365 dias e tem limite de 825.",
+        "O painel informa se o certificado da CA está instalado no sistema e fornece instruções de confiança por plataforma quando não está.",
+        "Os certificados emitidos são expostos como `PEM` para Nginx/Apache, `CRT` e `KEY` para Apache e `PFX` para IIS.",
+        "A CA deve ser inicializada antes que a lista de certificados e a ação de emissão apareçam."
+      ],
+      "steps": [
+        "Adicione Certificados SSL a um ambiente e ative o serviço SSL.",
+        "Inicialize a CA e forneça seu nome comum, organização e validade.",
+        "Revise os detalhes da CA e siga o guia de confiança para instalar o certificado da CA no seu sistema.",
+        "Emita um certificado com o domínio de destino, SANs opcionais e período de validade.",
+        "Use os arquivos de certificado listados na configuração do seu servidor ou exclua certificados que não forem mais necessários."
+      ],
+      "notes": [
+        "O painel da CA fica indisponível até que o serviço SSL esteja ativo no ambiente.",
+        "Confiar na CA é uma etapa separada do sistema; os navegadores avisam até que o certificado da CA seja instalado.",
+        "Excluir remove um certificado e seus arquivos relacionados para o domínio e não pode ser desfeito.",
+        "A ação Abrir certificado da CA revela a pasta do certificado da CA para que o arquivo possa ser instalado em outras máquinas."
+      ],
+      "faq": [
+        {
+          "question": "Preciso instalar o certificado da CA?",
+          "answer": "Sim, para que os navegadores confiem nos certificados emitidos sem avisos. O painel informa se a CA está instalada e fornece etapas específicas por plataforma; siga-as uma vez e os certificados emitidos por essa CA herdam a confiança."
+        },
+        {
+          "question": "O que o painel SSL precisa antes de emitir certificados?",
+          "answer": "O serviço SSL precisa estar ativo em seu ambiente e a CA precisa ser inicializada. Até que a CA exista, o painel mostra o prompt de inicialização em vez da seção de gerenciamento de certificados."
+        },
+        {
+          "question": "Quais formatos de certificado estão disponíveis?",
+          "answer": "Os certificados emitidos são listados com arquivos PEM para Nginx/Apache, arquivos CRT e KEY para Apache e um arquivo PFX para IIS. Expanda um certificado para copiar seus caminhos ou abrir a pasta que contém os arquivos."
+        }
+      ]
+    }
+  ]
+}

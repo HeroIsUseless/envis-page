@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import type { Locale } from '../lib/i18n'
 import { getLocaleConfig } from '../lib/i18n'
+import { getServiceUi } from '../lib/service-ui'
 import { TrackedLink } from './TrackedLink'
 import { MACOS_DOWNLOAD_URL } from '../lib/site'
 import type { Translations } from '../locales/zh'
@@ -27,6 +28,7 @@ interface HomePageProps {
 
 export function HomePage({ locale, t }: HomePageProps) {
   const { pathPrefix } = getLocaleConfig(locale)
+  const serviceUi = getServiceUi(locale)
   const blogHref = `${pathPrefix}/blog/`
   const docsHref = `${pathPrefix}/docs/`
 
@@ -79,12 +81,12 @@ export function HomePage({ locale, t }: HomePageProps) {
           </a>
           {locale === 'en' && (
             <Link
-              href="/services/"
+              href={`${pathPrefix}/services/`}
               className="hidden items-center gap-1.5 p-1.5 text-xs text-gray-600 transition-colors hover:text-gray-900 sm:px-3 xl:flex dark:text-gray-400 dark:hover:text-white"
-              aria-label="Services"
+              aria-label={serviceUi.navServices}
             >
               <Boxes className="h-4 w-4" />
-              <span className="hidden sm:inline">Services</span>
+              <span className="hidden sm:inline">{serviceUi.navServices}</span>
             </Link>
           )}
           <a
@@ -227,10 +229,10 @@ export function HomePage({ locale, t }: HomePageProps) {
                 >
                   {t.nav.blog}
                 </a>
+                <span>•</span>
+                <Link href={`${pathPrefix}/services/`} className="hover:text-gray-900 dark:hover:text-white transition-colors">{serviceUi.navServices}</Link>
                 {locale === 'en' && (
                   <>
-                    <span>•</span>
-                    <Link href="/services/" className="hover:text-gray-900 dark:hover:text-white transition-colors">Services</Link>
                     <span>•</span>
                     <Link href="/guides/" className="hover:text-gray-900 dark:hover:text-white transition-colors">Guides</Link>
                     <span>•</span>

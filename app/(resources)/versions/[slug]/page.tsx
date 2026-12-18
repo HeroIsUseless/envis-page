@@ -181,7 +181,7 @@ export default async function VersionDetailPage({ params }: Props) {
         <section>
           <h2>More from Envis</h2>
           <ul>
-            {SERVICE_PAGE_SLUGS[page.service] && <li><Link href={`/services/${SERVICE_PAGE_SLUGS[page.service]}/`}>{page.service} service page</Link></li>}
+            {SERVICE_PAGE_SLUGS[page.service] && <li><Link href={`/en/services/${SERVICE_PAGE_SLUGS[page.service]}/`}>{page.service} service page</Link></li>}
             <li><Link href="/en/docs/"><BookOpen className="mr-1 inline h-4 w-4" />Envis documentation</Link></li>
             <li><Link href="/en/blog/nodejs-versions/">Node.js versions, npm, and Corepack guide</Link></li>
             <li><Link href="/guides/">All Envis guides</Link></li>

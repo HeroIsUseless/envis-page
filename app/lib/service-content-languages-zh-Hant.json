@@ -1,0 +1,435 @@
+{
+  "services": [
+    {
+      "slug": "nodejs",
+      "name": "Node.js",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Node.js 環境管理工具",
+      "description": "安裝 Node.js 版本，並針對每個環境分別管理 npm registry、全域套件安裝前綴、`PNPM_HOME` 與全域 npm 套件；版本、設定與全域套件都隨環境保存，切換環境時不會互相干擾，也能避免手動調整。",
+      "h1": "每個環境各自的 Node.js 版本、npm 與 pnpm",
+      "lede": "Envis 會安裝你選擇的 Node.js 版本，並在環境中啟用它，讓 `node`、`npm` 與全域工具都從同一個位置解析。服務面板會把 npm 設定與全域套件綁定在該環境中，讓你切換專案時不必重複調整，也能清楚掌握目前使用的版本與設定。這讓每個專案的 Node.js 開發設定更容易重現與維護。",
+      "overview": [
+        "Envis 會把 Node.js 版本下載到服務資料夾，並啟用為環境選定的版本。啟用時會把 Node.js 可執行檔目錄，以及存在時的 npm prefix `bin` 目錄加入 `PATH`，因此在新開啟的終端機中，`node`、`npm` 與 `npx` 都會解析到這個版本。",
+        "Node.js 面板會管理 npm registry、`NPM_CONFIG_PREFIX`、`PNPM_HOME` 與全域 npm 套件。它也會偵測常見的版本管理員，並在 Apple Silicon 上使用 Node.js 14 時提出警告，因為該版本的 x64 版本需要透過 Rosetta 2 執行。"
+      ],
+      "manages": [
+        "Node.js 版本：安裝版本後，選擇要由哪個環境啟用。",
+        "npm registry URL，並提供官方 registry 與 npmmirror 的快速設定預設值。",
+        "`NPM_CONFIG_PREFIX`：全域 npm 套件的安裝位置，可透過資料夾選擇器設定。",
+        "`PNPM_HOME`：pnpm 全域套件的儲存位置，可透過資料夾選擇器設定。",
+        "全域 npm 套件：列出已安裝的套件，並以套件名稱安裝新的全域套件。",
+        "可能衝突的版本管理員，例如 `nvm`、`fnm`、`n`、`volt` 與 `nvs`，會顯示在警告橫幅中。"
+      ],
+      "configuration": [
+        "服務啟用期間會匯出 `NPM_CONFIG_REGISTRY`；registry 欄位接受任何 URL。",
+        "快速設定會套用 `https://registry.npmjs.org/` 或 `https://registry.npmmirror.com/`。",
+        "啟用時會匯出 `NPM_CONFIG_PREFIX`，並在該目錄存在時將其 `bin` 目錄加入 `PATH`。",
+        "`PNPM_HOME` 會被建立或匯出，並在環境啟用期間加入 `PATH`。",
+        "全域安裝會在啟用的 Node.js 環境中執行 `npm install -g <package>`。",
+        "registry、prefix 與 `PNPM_HOME` 的值會儲存在該環境的服務 metadata 中。"
+      ],
+      "steps": [
+        "將 Node.js 加入環境，並選擇要安裝的版本。",
+        "啟用環境，讓 Node.js 可執行檔與設定的 prefix 位於 `PATH` 中。",
+        "開啟 Node.js 面板，設定 registry、npm prefix 與 `PNPM_HOME`。",
+        "從面板安裝全域套件，或在終端機中使用 `npm install -g`。",
+        "執行 `node --version` 與 `npm --version`，確認目前啟用的版本。"
+      ],
+      "notes": [
+        "Node.js 14 沒有 macOS arm64 版本。Envis 會安裝 x64 套件並顯示警告；在 Apple Silicon 上，請透過 Rosetta 2 執行 x64 終端機。",
+        "Envis 發現 `nvm`、`fnm`、`n`、`volt` 或 `nvs` 時會提出警告，因為這些版本管理員可能會接管 `node`，並改變 `PATH` 的解析結果。",
+        "變更 `NPM_CONFIG_PREFIX` 會改變後續全域安裝的位置，並從 `PATH` 移除舊的 prefix 路徑。"
+      ],
+      "faq": [
+        {
+          "question": "每個環境可以使用不同的 Node.js 版本嗎？",
+          "answer": "可以。每個環境都有自己的 Node.js 服務項目。啟用你想要的版本所在的環境後，Envis 就會把該版本與其 npm 設定提供給新的終端機。"
+        },
+        {
+          "question": "Envis 可以在 Apple Silicon 上執行 Node.js 14 嗎？",
+          "answer": "可以，但需透過 macOS x64 版本與 Rosetta 2。Node.js 14 沒有官方的 macOS arm64 版本，因此 Envis 會改用 x64，並顯示相容性警告。請在 Rosetta 2 下執行 x64 終端機。"
+        },
+        {
+          "question": "Envis 會使用 nvm 或其他版本管理員嗎？",
+          "answer": "不會。Envis 會自行下載並安裝 Node.js 版本，並透過 `PATH` 啟用選定的版本。它會偵測 `nvm`、`fnm`、`n`、`volt` 與 `nvs`，並警告這些工具可能造成衝突，但不會匯入它們所安裝的版本。"
+        }
+      ]
+    },
+    {
+      "slug": "python",
+      "name": "Python",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Python 環境、pip 與 venv 管理工具",
+      "description": "安裝 Python 版本、設定 pip 套件索引、管理虛擬環境，並透過 Python 面板控制 python 與 pip 別名；每個環境都能分別保存自己的版本、套件來源與虛擬環境設定，切換專案時不必重新調整。",
+      "h1": "Python 版本、pip 設定與虛擬環境",
+      "lede": "Envis 會安裝 Python 版本，可設定 pip 索引與 `python`／`pip` 別名，並從面板管理虛擬環境；此外也會檢查系統中的 `uv`，因為它可能與這個服務發生衝突。版本、別名與虛擬環境都隨環境保存，讓你切換專案時仍能維持一致的開發設定。面板也會顯示目前選定的版本與別名狀態，方便隨時確認。",
+      "overview": [
+        "Envis 會把 Python 版本下載到服務資料夾，並將其可執行檔目錄加入 `PATH` 來啟用。面板會透過 `PIP_INDEX_URL` 設定 pip，並可建立 `python`／`pip` 別名，分別指向 `python3`／`pip3`。",
+        "虛擬環境檢視會在該環境的 Python 資料夾中建立虛擬環境，並列出、開啟或移除它們。若選定的 Python 不支援 `venv`，或系統已安裝 `uv`，面板也會顯示警告。"
+      ],
+      "manages": [
+        "Python 版本：安裝版本，並為目前環境啟用。",
+        "pip 索引 URL，提供官方 PyPI、清華與阿里雲的預設值，以及重設動作。",
+        "`python` 與 `pip` 別名，分別指向 `python3` 與 `pip3`。",
+        "位於該環境 Python 服務資料夾下的虛擬環境。",
+        "虛擬環境動作：列出、建立、在終端機中開啟、開啟資料夾與刪除。",
+        "`uv` 衝突檢查，以及在選定的 Python 無法建立 `venv` 時顯示警告。"
+      ],
+      "configuration": [
+        "`PIP_INDEX_URL` 會寫入終端機設定並供 pip 匯出使用；欄位可接受鏡像 URL。",
+        "快速設定按鈕會填入官方 PyPI 索引、清華與阿里雲鏡像，或重設為預設值。",
+        "別名開關會在終端機設定中加入 `python` 與 `pip` 別名，分別指向 `python3` 與 `pip3`。",
+        "虛擬環境會以 `python -m venv <path>` 建立在服務資料夾下。",
+        "venv 清單只涵蓋服務管理資料夾中的虛擬環境，不會列出在其他位置建立的 venv。",
+        "啟用時會匯出 `PYTHON_HOME`，並將 Python 可執行檔目錄加入 `PATH`。"
+      ],
+      "steps": [
+        "將 Python 加入環境，並選擇要安裝的版本。",
+        "啟用環境，讓選定的 Python 版本位於 `PATH` 中。",
+        "開啟 Python 面板，設定 pip 索引並啟用 `python`／`pip` 別名。",
+        "建立虛擬環境，需要時再於終端機中開啟。",
+        "執行 `python --version` 或 `pip --version`，檢查目前啟用的直譯器。"
+      ],
+      "notes": [
+        "Envis 會偵測 `uv` 並警告它與目前的 Python 服務不相容；若出現警告，請停用或解除安裝 `uv`。",
+        "面板會檢查 `python -m venv --help`；若選定的版本不支援 `venv`，虛擬環境區段會改為顯示警告。",
+        "只有服務管理資料夾內的虛擬環境會出現在清單中，因此在其他位置建立的 venv 不會顯示。",
+        "套用 pip 鏡像後，在環境終端機中執行 `echo $PIP_INDEX_URL` 確認目前生效的值。"
+      ],
+      "faq": [
+        {
+          "question": "Envis 支援 Python 虛擬環境嗎？",
+          "answer": "支援。Python 面板會列出服務管理資料夾中的虛擬環境，可在該資料夾中建立新的虛擬環境、開啟已啟用該環境的終端機，也能將其刪除。面板會先確認選定的 Python 支援 `venv`。"
+        },
+        {
+          "question": "如果已安裝 `uv` 會怎樣？",
+          "answer": "Envis 會偵測 `uv`，並顯示目前的 Python 服務與它不相容的警告，原因可能涉及環境變數、套件安裝或命令行為。若出現警告，請停用或解除安裝 `uv`。"
+        },
+        {
+          "question": "我可以使用 `python` 與 `pip`，取代 `python3` 與 `pip3` 嗎？",
+          "answer": "可以。在 Python 面板中啟用別名開關，就會在終端機設定中加入 `python` 與 `pip` 別名，分別指向 `python3` 與 `pip3`；停用開關則會移除這些別名。"
+        }
+      ]
+    },
+    {
+      "slug": "java",
+      "name": "Java",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Java、Maven 與 Gradle 環境管理工具",
+      "description": "安裝 JDK 版本，並針對每個環境分別管理 `JAVA_HOME`、`JAVA_OPTS`、Maven、Gradle、鏡像與本機儲存庫；版本與工具設定都隨環境保存，讓不同專案使用各自的 Java 工具鏈，也能集中掌握工具鏈狀態。",
+      "h1": "JDK 版本與 Maven、Gradle 設定",
+      "lede": "Envis 會安裝 JDK 版本，並為環境啟用選定的版本。面板也能下載並設定 Maven 與 Gradle，包括兩者的 home、Maven 鏡像與本機儲存庫；啟用環境後，建置工具會使用同一套 JDK 設定，讓版本與工具鏈保持可控。不同專案可以各自使用合適的 JDK、Maven 與 Gradle 組合。",
+      "overview": [
+        "Envis 會管理 JDK 版本，並透過 `JAVA_HOME` 與 `PATH` 提供選定的版本。啟用時也會套用 `JAVA_OPTS` 以及你設定的 Maven、Gradle home，讓建置工具使用同一套 JDK。",
+        "面板會顯示 JDK 版本、供應商、執行環境與安裝路徑。針對 Maven 與 Gradle，面板可以下載並初始化工具、設定 home，以及設定 Maven 鏡像與本機儲存庫。"
+      ],
+      "manages": [
+        "JDK 版本：`JAVA_HOME` 由 Envis 設定，`JAVA_OPTS` 可在面板中編輯。",
+        "Java 執行環境詳細資訊：啟用時顯示版本、供應商、執行環境字串與安裝路徑。",
+        "Maven 的下載與初始化，啟用時匯出 `MAVEN_HOME`。",
+        "Gradle 的下載與初始化，並提供 `GRADLE_HOME` 與 `GRADLE_USER_HOME` 設定。",
+        "Maven 遠端儲存庫與本機儲存庫設定，會寫入 Maven 設定。"
+      ],
+      "configuration": [
+        "面板中的 `JAVA_HOME` 為唯讀；啟用時會匯出 JDK home，並將其 `bin` 目錄加入 `PATH`。",
+        "`JAVA_OPTS` 透過「套用」按鈕套用，並在 Java 服務啟用時匯出。",
+        "Maven 初始化完成後，啟用時會匯出 `MAVEN_HOME` 與 `M2_HOME`，並將其 `bin` 目錄加入 `PATH`。",
+        "`MAVEN_REPO_URL` 設定 Envis 在 Maven 的 `settings.xml` 中指向的鏡像。",
+        "`MAVEN_LOCAL_REPO` 設定 `<localRepository>` 路徑，Envis 會將它寫入 Maven `settings.xml`。",
+        "啟用時會匯出 `GRADLE_HOME` 與 `GRADLE_USER_HOME`，並將 `GRADLE_HOME/bin` 加入 `PATH`。"
+      ],
+      "steps": [
+        "將 Java 加入環境，並選擇 JDK 版本。",
+        "啟用環境，讓 `JAVA_HOME` 與 JDK 的 `bin` 目錄完成設定。",
+        "如果需要 JVM 旗標，請設定 `JAVA_OPTS`，然後點選「套用」。",
+        "下載並初始化 Maven 與 Gradle，然後設定兩者的 home 與儲存庫。",
+        "執行 `java -version`、`mvn -version` 或 `gradle -version`，確認工具鏈狀態。"
+      ],
+      "notes": [
+        "Maven 與 Gradle 獨立於 JDK：必須先分別下載並初始化，才會匯出對應的 home。",
+        "Envis 會依 JDK 主要版本選擇 Maven 與 Gradle 版本；面板會顯示各工具是否已安裝。",
+        "面板不會設定 Gradle 儲存庫鏡像；建議在每個專案的 `settings.gradle` 或 `build.gradle` 中設定。",
+        "停用 Java 時，會從終端機設定中移除 `JAVA_HOME`、`JAVA_OPTS` 以及 Maven 與 Gradle 的匯出設定。"
+      ],
+      "faq": [
+        {
+          "question": "Maven 會隨 JDK 一併安裝嗎？",
+          "answer": "預設不會。Maven 與 Gradle 是 Java 面板中各自獨立的下載項目，兩者都必須先下載並初始化，才會匯出對應的 home。新增服務流程在加入 Java 時也提供安裝 Maven 的選項。"
+        },
+        {
+          "question": "Envis 預設使用哪個 Maven 儲存庫？",
+          "answer": "預設是 `https://repo.maven.apache.org/maven2`，也就是 Maven Central 的路徑。快速設定也提供阿里雲與清華鏡像，你可以在套用前先編輯 URL。"
+        },
+        {
+          "question": "Envis 會設定 Gradle 儲存庫嗎？",
+          "answer": "不會。面板不會設定 Gradle 鏡像。它會提供 `GRADLE_HOME` 與選用的 `GRADLE_USER_HOME`，並建議在各專案的 `settings.gradle` 或 `build.gradle` 中設定遠端儲存庫。"
+        }
+      ]
+    },
+    {
+      "slug": "php",
+      "name": "PHP",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "PHP 工具鏈與 php.ini 管理工具",
+      "description": "安裝 PHP 版本，並從 PHP 面板檢視 `php.ini` 中的記憶體、上傳檔案大小、POST 大小、執行時間與時區等設定；服務只作為工具鏈使用，啟用後即可在終端機中直接執行 PHP。服務面板也會顯示目前讀取的設定檔路徑。",
+      "h1": "PHP 工具鏈與 php.ini 概覽",
+      "lede": "Envis 會把 PHP 安裝為工具鏈，而不是伺服器。啟用時會把 `bin` 與 `sbin` 加入 `PATH`，並匯出 `PHP_HOME` 與 `PHPRC`；面板會讀取目前生效的 `php.ini`，顯示其中的關鍵限制值，方便你確認記憶體、上傳與執行時間等設定。讓你能在調整設定前先掌握實際生效的值。",
+      "overview": [
+        "PHP 是 Envis 中的工具鏈服務，沒有啟動或停止控制項，也沒有常駐程式。啟用時會將 `bin` 與 `sbin` 加入 `PATH`，並匯出 `PHP_HOME` 與（找到時）`PHPRC`，指向對應的 `php.ini`。",
+        "PHP 面板會讀取設定的 `php.ini`，並顯示 `memory_limit`、`upload_max_filesize`、`post_max_size`、`max_execution_time` 與 `date.timezone` 的值。你可以透過檔案選擇器改用其他檔案；這些值僅供檢視。"
+      ],
+      "manages": [
+        "由 Envis 安裝的 PHP 版本，以工具鏈形式依環境啟用。",
+        "啟用時匯出 `PHP_HOME` 與 `PHPRC`，並將 `bin` 與 `sbin` 加入 `PATH`。",
+        "目前生效的 `php.ini` 路徑，可透過檔案選擇器讓 Envis 讀取其他檔案。",
+        "`memory_limit`、`upload_max_filesize`、`post_max_size`、`max_execution_time` 與 `date.timezone` 的概覽。",
+        "唯讀的 `php.ini` 原始碼檢視，並提供語法醒目提示。"
+      ],
+      "configuration": [
+        "`PHP_HOME` 會匯出為 PHP 套件根目錄；`PHPRC` 則會在預設的 `php.ini` 存在時匯出。",
+        "在 Unix 上，啟用時會將 `bin` 與 `sbin` 加入 `PATH`；在 Windows 上則加入套件根目錄。",
+        "預設設定檔在 Unix 上是 `etc/php.ini`，在 Windows 上則是套件根目錄中的 `php.ini`。",
+        "選定的檔案會以 `PHP_INI` 儲存在該環境的服務 metadata 中。",
+        "概覽會讀取 `memory_limit`、`upload_max_filesize`、`post_max_size`、`max_execution_time` 與 `date.timezone`。"
+      ],
+      "steps": [
+        "將 PHP 加入環境，並選擇要安裝的版本。",
+        "啟用環境，將 `bin` 與 `sbin` 加入 `PATH`，並匯出 `PHP_HOME` 與 `PHPRC`。",
+        "開啟 PHP 面板，確認目前生效的 `php.ini` 路徑。",
+        "如果專案使用自訂檔案，請透過選擇器改用其他 `php.ini`。",
+        "在概覽中檢視限制值，並在原始碼分頁中檢視原始設定。"
+      ],
+      "notes": [
+        "PHP 僅是工具鏈：啟用不會啟動網頁伺服器或任何其他長時間執行的行程。",
+        "`PHPRC` 只有在套件中存在預設 `php.ini` 時才會匯出；面板的選擇器會改變它所讀取的檔案。",
+        "面板僅顯示 `php.ini` 的值供檢視，不提供修改記憶體、上傳或時區限制的控制項。"
+      ],
+      "faq": [
+        {
+          "question": "啟用 PHP 會啟動伺服器嗎？",
+          "answer": "不會。PHP 是工具鏈服務。啟用時會將 `bin` 與 `sbin` 加入 `PATH`，並匯出 `PHP_HOME`；若預設檔案存在，也會匯出 `PHPRC`。服務沒有啟動、停止或重新啟動控制項。"
+        },
+        {
+          "question": "我可以在 Envis 中編輯 `php.ini` 的 `memory_limit` 等設定嗎？",
+          "answer": "不行。Envis 會讀取設定的 `php.ini`，顯示常見限制值與原始檔案，但編輯必須在面板之外進行。請直接修改檔案，然後重新開啟面板以讀取新值。"
+        },
+        {
+          "question": "Envis 如何找到 `php.ini` 檔案？",
+          "answer": "預設在 Unix 上使用 PHP 套件內的 `etc/php.ini`，在 Windows 上使用套件根目錄中的 `php.ini`。你可以讓面板指向其他檔案，選定的路徑會以 `PHP_INI` 儲存。"
+        }
+      ]
+    },
+    {
+      "slug": "rust",
+      "name": "Rust",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Rust 工具鏈與 Cargo 環境管理工具",
+      "description": "安裝 Rust 工具鏈，並針對每個本機 Envis 環境管理 `RUST_HOME` 與選用的 `CARGO_HOME` 儲存位置；工具鏈版本與 Cargo 資料都隨環境保存，可依專案需求切換，不必共用全域設定。",
+      "h1": "Rust 工具鏈與可設定的 Cargo 儲存位置",
+      "lede": "Envis 會安裝 Rust 工具鏈，並為環境啟用選定的版本。啟用時會匯出 `RUST_HOME`，將工具鏈的可執行檔加入 `PATH`，並套用選用的 `CARGO_HOME`；若需要調整 Cargo 的資料位置，重新啟用服務即可讓設定生效。不同專案的 Rust 工具鏈與 Cargo 資料也能彼此獨立。",
+      "overview": [
+        "Envis 會把 Rust 工具鏈安裝到服務資料夾，並為環境啟用選定的版本。啟用時會匯出 `RUST_HOME`，將工具鏈的 `bin` 目錄加入 `PATH`，並讓 `rustc` 與 `cargo` 可在終端機中使用。",
+        "預設情況下，Envis 會把 Cargo 的 registry、下載的套件與可執行檔存放在工具鏈旁的 `cargo` 資料夾。設定 `CARGO_HOME` 即可移動這些資料，之後重新啟用服務讓變更生效。"
+      ],
+      "manages": [
+        "Rust 工具鏈版本，安裝在 Envis 的服務資料夾中，並依環境啟用。",
+        "`RUST_HOME` 依選定的工具鏈設定，並在啟用時匯出。",
+        "`CARGO_HOME`，可選擇自訂位置，另有預設的 Cargo 資料夾。",
+        "工具鏈的 `bin` 目錄位於 `PATH` 中，提供 `rustc` 與 `cargo`。",
+        "Cargo 的 `bin` 目錄位於 `PATH` 中，讓已安裝的 Cargo 工具可被找到。"
+      ],
+      "configuration": [
+        "服務啟用時會匯出 `RUST_HOME`，並將工具鏈的 `bin` 目錄加入 `PATH`。",
+        "`CARGO_HOME` 預設為工具鏈的 `cargo` 資料夾；若不存在，Envis 會自行建立。",
+        "自訂的 `CARGO_HOME` 會在啟用時匯出，並將其 `bin` 目錄加入 `PATH`。",
+        "`CARGO_HOME` 的變更會在重新啟用 Rust 服務後生效。",
+        "「套用」按鈕會儲存 Cargo 路徑；面板中的 `RUST_HOME` 維持唯讀。"
+      ],
+      "steps": [
+        "將 Rust 加入環境，並選擇要安裝的工具鏈版本。",
+        "啟用環境，讓 `RUST_HOME` 與工具鏈的 `bin` 目錄可用。",
+        "視需要設定 `CARGO_HOME`，然後點選「套用」並重新啟用服務。",
+        "在環境終端機中執行 `rustc --version` 與 `cargo --version`。"
+      ],
+      "notes": [
+        "啟用需要 Rust 1.85.0 或更新版本；較舊的工具鏈會遭拒，並顯示 edition 2024 相容性訊息。",
+        "`CARGO_HOME` 會儲存 Cargo 的 registry 索引、下載的套件與可執行檔，因此移動它會改變新的 Cargo 資料存放位置。",
+        "面板中的 `RUST_HOME` 為唯讀；其值來自已安裝的工具鏈版本。",
+        "面板會顯示 `RUST_HOME` 與 `CARGO_HOME`；若要知道工具鏈版本，請在環境終端機中執行 `rustc --version` 與 `cargo --version`。"
+      ],
+      "faq": [
+        {
+          "question": "我可以設定自訂的 Cargo home 目錄嗎？",
+          "answer": "可以。在 `CARGO_HOME` 欄位輸入路徑並點選「套用」。該路徑會以 `CARGO_HOME` 匯出，其 `bin` 目錄也會加入 `PATH`；請重新啟用 Rust 服務讓變更生效。"
+        },
+        {
+          "question": "為什麼較舊的 Rust 工具鏈無法啟用？",
+          "answer": "Envis 因支援 edition 2024 相依性，啟用時要求 Rust 1.85.0 或更新版本。較低的版本會回傳訊息，要求先升級才能啟用服務。"
+        },
+        {
+          "question": "RUST_HOME 與 CARGO_HOME 有什麼不同？",
+          "answer": "`RUST_HOME` 是已安裝工具鏈的 home，會在啟用時匯出。`CARGO_HOME` 控制 Cargo 儲存 registry 索引、下載套件與可執行檔的位置。兩者都會匯出到終端機環境中。"
+        }
+      ]
+    },
+    {
+      "slug": "nasm",
+      "name": "NASM",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "NASM 組譯器工具鏈",
+      "description": "安裝 NASM 組譯器版本，並依環境啟用。NASM 屬於工具鏈服務，啟用時只會把 NASM 可執行檔路徑加入 `PATH`，不會啟動常駐程式或管理其他設定，適合需要特定組譯器版本的專案。服務面板會顯示已安裝的 NASM 版本與工具鏈狀態。",
+      "h1": "Envis 環境中的 NASM 組譯器版本",
+      "lede": "Envis 會安裝 NASM 版本，並為環境啟用選定的組譯器。NASM 是工具鏈服務：沒有需要啟動的常駐程式，啟用時只會將其可執行檔路徑加入 `PATH`。你可以在服務面板確認已安裝的版本，然後在已啟用環境的終端機中直接使用 nasm。服務面板會顯示目前版本，方便你確認環境中使用的組譯器。",
+      "overview": [
+        "NASM 是 Envis 中的組譯器工具鏈。新增服務時選擇並安裝 NASM 版本，之後再啟用；啟用會把 NASM 可執行檔路徑加入環境的 `PATH`。",
+        "它沒有長時間執行的行程、連接埠或設定檔需要管理。NASM 面板會確認已安裝的工具鏈並顯示目前版本；在已啟用環境的終端機中使用 `nasm` 即可。"
+      ],
+      "manages": [
+        "NASM 組譯器版本：在新增服務時選擇版本並安裝。",
+        "啟用選定的 NASM 版本，並將其可執行檔路徑加入 `PATH`。",
+        "面板狀態卡片會顯示目前的 NASM 版本，並說明工具鏈的運作方式。",
+        "沒有啟動、停止或重新啟動狀態，因為 NASM 沒有長時間執行的行程。"
+      ],
+      "configuration": [
+        "啟用時會將 NASM 可執行檔目錄加入 `PATH`；不管理其他環境變數。",
+        "NASM 沒有由 Envis 管理的設定檔或設定；命令列選項由使用者自行提供。",
+        "面板會顯示目前環境所記錄的 NASM 版本。"
+      ],
+      "steps": [
+        "將 NASM 加入環境，並選擇要安裝的版本。",
+        "啟用環境，將 NASM 可執行檔路徑加入 `PATH`。",
+        "開啟 NASM 面板，確認已安裝的版本。",
+        "在環境終端機中執行 `nasm -v`，檢查目前啟用的組譯器。"
+      ],
+      "notes": [
+        "NASM 是工具鏈服務：Envis 不會啟動背景行程，也不提供啟動或停止控制項。",
+        "面板除了已安裝版本之外不提供其他設定；組譯時請使用 NASM 命令列選項。",
+        "NASM 版本會在新增服務時選定；面板只會回報該版本，不會在此切換版本。"
+      ],
+      "faq": [
+        {
+          "question": "啟用 NASM 會啟動行程嗎？",
+          "answer": "不會。NASM 是組譯器工具鏈。啟用時只會將 NASM 可執行檔路徑加入 `PATH`，沒有常駐程式、監聽器或啟動與停止控制項。"
+        },
+        {
+          "question": "我要如何檢查目前啟用的 NASM 版本？",
+          "answer": "開啟 NASM 面板，它會顯示目前環境服務項目中儲存的版本。你也可以在啟用服務後，於環境終端機中執行 `nasm -v`。"
+        },
+        {
+          "question": "Envis 會設定任何 NASM 環境變數嗎？",
+          "answer": "不會。NASM 沒有由 Envis 管理的環境變數。與會匯出 home 或設定變數的服務不同，啟用時只會將 NASM 可執行檔目錄加入 `PATH`。"
+        }
+      ]
+    },
+    {
+      "slug": "go",
+      "name": "Go",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Go 工具鏈環境管理工具",
+      "description": "安裝 Go 版本，將 Go 可執行檔目錄加入 `PATH`，並在啟用時為選定的環境匯出 `GOROOT`；每個環境都能保有自己的 Go 版本，讓多個專案同時開發時仍能清楚切換與辨識。服務面板會顯示安裝目錄與工具路徑。",
+      "h1": "每個環境的 Go 版本與 GOROOT",
+      "lede": "Envis 會安裝 Go 工具鏈，並依環境啟用選定的版本。啟用時會將 `go` 與 `gofmt` 加入 `PATH`，並匯出 `GOROOT`，讓多個 Go 版本的使用方式保持一致且可預期；面板也會顯示版本、安裝目錄與工具路徑，方便你確認目前狀態。這讓切換不同 Go 版本時更直覺，也更容易排查問題。",
+      "overview": [
+        "Envis 會把 Go 版本安裝到服務資料夾，並為環境啟用選定的版本。啟用時會將 Go 的 `bin` 目錄加入 `PATH` 並匯出 `GOROOT`；Go 也會依可執行檔的位置尋找自己的根目錄。",
+        "Go 面板會顯示選定的版本、安裝目錄、`go` 與 `gofmt` 執行檔，以及開啟安裝資料夾的捷徑。此服務沒有長時間執行的行程，也沒有個別服務的設定檔。"
+      ],
+      "manages": [
+        "Go 版本安裝在 Envis 的服務資料夾中，並依環境選定。",
+        "`go` 與 `gofmt` 執行檔位於工具鏈的 `bin` 目錄下。",
+        "`GOROOT` 會在啟用時匯出，讓每個版本都能明確識別。",
+        "環境啟用期間，Go 可執行檔目錄位於 `PATH` 中。",
+        "開啟安裝資料夾的捷徑，以及版本、執行檔與 `gofmt` 路徑的摘要。"
+      ],
+      "configuration": [
+        "啟用時會匯出 `GOROOT`，並將 Go 的 `bin` 目錄加入 `PATH`。",
+        "Go 會依可執行檔位置尋找根目錄，但 Envis 仍會匯出 `GOROOT`，以利版本切換。",
+        "Go 面板沒有設定欄位；它會回報版本與路徑，並依賴啟用時匯出的變數。",
+        "Go 面板不會提供 `GOPATH`、`GOBIN` 或模組代理設定。"
+      ],
+      "steps": [
+        "將 Go 加入環境，並選擇要安裝的版本。",
+        "啟用環境，讓 Go 的 `bin` 目錄位於 `PATH` 中並設定 `GOROOT`。",
+        "開啟 Go 面板，檢查安裝目錄與 `go`、`gofmt` 路徑。",
+        "在環境終端機中執行 `go version` 與 `gofmt -h`。"
+      ],
+      "notes": [
+        "Go 是工具鏈服務：啟用時會將執行檔加入 `PATH`，但不會啟動伺服器或背景行程。",
+        "Envis 仍會匯出 `GOROOT`，即使 `go` 能自行找到位置；這讓版本切換保持明確。",
+        "Go 面板為唯讀；它會顯示選定的版本與路徑，並提供「開啟資料夾」動作。"
+      ],
+      "faq": [
+        {
+          "question": "如果 Go 能自行找到位置，Envis 還需要設定 GOROOT 嗎？",
+          "answer": "Go 可以從執行檔路徑推導根目錄，但 Envis 仍會在啟用時匯出 `GOROOT`，讓已安裝 Go 版本之間的切換明確且可預期。"
+        },
+        {
+          "question": "我可以從面板管理 GOPATH 或 Go 模組嗎？",
+          "answer": "不行。Go 面板只回報工具鏈版本與路徑，不會提供 `GOPATH`、`GOBIN` 或模組代理設定。請在 shell 或專案設定中設定這些項目。"
+        },
+        {
+          "question": "啟用時會將哪些內容加入 PATH？",
+          "answer": "啟用時會將 Go 工具鏈的 `bin` 目錄（包含 `go` 與 `gofmt`）加入，並匯出 `GOROOT`。由於 Go 是工具鏈服務，因此沒有啟動或停止步驟。"
+        }
+      ]
+    },
+    {
+      "slug": "csharp",
+      "name": "C# / .NET",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "C# / .NET SDK 環境管理工具",
+      "description": "安裝 .NET SDK 版本，管理安裝目錄與 SDK 目錄，並在啟用時為每個環境匯出 `DOTNET_ROOT`；透過服務面板可以查看目前選定的 SDK、dotnet 執行檔與相關路徑，讓不同專案的 .NET 執行環境彼此隔離。",
+      "h1": "C# 與 .NET SDK 版本及 DOTNET_ROOT",
+      "lede": "Envis 會安裝 .NET SDK，並依環境啟用選定的版本。啟用時會將 SDK 套件根目錄加入 `PATH` 並匯出 `DOTNET_ROOT`，使 `dotnet` CLI 與工具使用相同的執行環境；面板也會顯示 SDK 版本、安裝目錄與 sdk 子目錄，方便你確認目前使用設定，讓每個環境的 .NET 工具鏈更容易維護。",
+      "overview": [
+        "Envis 會把 .NET SDK 版本安裝到服務資料夾，並為環境啟用選定的版本。啟用時會將 `dotnet` 所在的套件根目錄加入 `PATH`，並匯出 `DOTNET_ROOT`。",
+        "C# / .NET 面板會顯示 SDK 版本、安裝目錄、`dotnet` 執行檔與 `sdk` 子目錄，並提供「開啟安裝資料夾」動作；此服務沒有需要啟動的長時間執行程式。"
+      ],
+      "manages": [
+        "安裝在 Envis 服務資料夾下的 .NET SDK 版本，並依環境選定。",
+        "已安裝套件中的 `dotnet` 執行檔與 `sdk` 目錄。",
+        "`DOTNET_ROOT` 會在啟用時匯出，讓應用程式主機與工具解析到相同的執行環境。",
+        "環境啟用期間，套件根目錄位於 `PATH` 中，藉此提供 `dotnet` CLI。",
+        "選定 SDK 的版本與路徑摘要，以及「開啟安裝資料夾」動作。"
+      ],
+      "configuration": [
+        "啟用時會匯出 `DOTNET_ROOT`，指向同時包含 `dotnet` 的套件根目錄。",
+        "套件根目錄會加入 `PATH`，因此 `dotnet`、`dotnet build` 與 SDK 工具都會解析到這個版本。",
+        "C# / .NET 面板沒有可編輯欄位；它會回報選定的版本、安裝目錄、執行檔與 SDK 目錄。",
+        "面板會將 SDK 目錄回報為套件的 `sdk` 子目錄。"
+      ],
+      "steps": [
+        "將 C# / .NET 加入環境，並選擇要安裝的 SDK 版本。",
+        "啟用環境，讓套件根目錄位於 `PATH` 中並設定 `DOTNET_ROOT`。",
+        "開啟 C# / .NET 面板，確認安裝目錄與 `sdk` 路徑。",
+        "在環境終端機中執行 `dotnet --version` 與 `dotnet --list-sdks`。"
+      ],
+      "notes": [
+        ".NET 是工具鏈服務：啟用不會啟動伺服器或背景行程。",
+        "`DOTNET_ROOT` 指向套件根目錄；SDK 位於面板所回報的 `sdk` 目錄下。",
+        "面板為唯讀；它會回報選定的版本與路徑，並提供「開啟安裝資料夾」動作。"
+      ],
+      "faq": [
+        {
+          "question": "DOTNET_ROOT 的用途是什麼？",
+          "answer": "`DOTNET_ROOT` 會告訴應用程式主機與 .NET 工具執行環境的位置。Envis 將它指向 SDK 套件根目錄，並在啟用時匯出，讓 `dotnet` 與從環境啟動的工具都能找到相同的執行環境。"
+        },
+        {
+          "question": "Envis 會把 .NET SDK 安裝在哪裡？",
+          "answer": "每個 SDK 版本都會下載到 Envis 服務資料夾下各自的版本目錄。面板會顯示該安裝目錄、`dotnet` 執行檔與 `sdk` 子目錄。"
+        },
+        {
+          "question": "C# / .NET 面板會啟動行程嗎？",
+          "answer": "不會。此服務是工具鏈：啟用時會將套件根目錄加入 `PATH` 並匯出 `DOTNET_ROOT`。接著你就能在環境終端機中使用 `dotnet`；服務沒有啟動或停止控制項。"
+        }
+      ]
+    }
+  ]
+}

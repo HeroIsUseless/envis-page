@@ -3,7 +3,7 @@ import { POST_META } from './lib/blog-posts'
 import { indexedLocales, localePath } from './lib/i18n'
 import { GUIDES } from './lib/guides'
 import { VERSION_PAGES } from './lib/version-pages'
-import { SERVICES } from './lib/services'
+import { getServices } from './lib/services'
 
 export const dynamic = 'force-static'
 
@@ -37,22 +37,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     }))
-    return [home, blog, docs, ...postEntries]
-  })
-
-  const resources = [
-    {
-      url: `${baseUrl}/services/`,
+    const serviceHub = {
+      url: `${baseUrl}${localePath(locale, '/services/')}`,
       lastModified: contentDate,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
-    },
-    ...SERVICES.map((service) => ({
-      url: `${baseUrl}/services/${service.slug}/`,
+    }
+    const serviceEntries = getServices(locale).map((service) => ({
+      url: `${baseUrl}${localePath(locale, `/services/${service.slug}/`)}`,
       lastModified: contentDate,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
-    })),
+    }))
+    return [home, blog, docs, ...postEntries, serviceHub, ...serviceEntries]
+  })
+
+  const resources = [
     {
       url: `${baseUrl}/about/`,
       lastModified: contentDate,

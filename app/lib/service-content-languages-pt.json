@@ -1,0 +1,435 @@
+{
+  "services": [
+    {
+      "slug": "nodejs",
+      "name": "Node.js",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Gerenciador de ambientes Node.js",
+      "description": "Instale versões do Node.js e gerencie o registry npm, o prefixo de pacotes globais, o `PNPM_HOME` e os pacotes globais em cada ambiente.",
+      "h1": "Versões do Node.js, npm e pnpm para cada ambiente",
+      "lede": "O Envis instala o build do Node.js que você escolher e o ativa no ambiente, para que `node`, `npm` e ferramentas globais sejam resolvidos em um só lugar. O painel mantém configurações do npm e pacotes globais vinculados a esse ambiente.",
+      "overview": [
+        "O Envis baixa builds do Node.js para sua pasta de serviços e ativa a versão selecionada para um ambiente. A ativação adiciona o diretório do binário do Node.js e, quando existe, o diretório `bin` do prefixo npm ao `PATH`, para que `node`, `npm` e `npx` sejam resolvidos para esse build em um novo terminal.",
+        "O painel do Node.js gerencia o registry npm, `NPM_CONFIG_PREFIX`, `PNPM_HOME` e pacotes npm globais. Ele também detecta gerenciadores de versão comuns e avisa sobre o Node.js 14 em Apple Silicon, onde o build x64 precisa do Rosetta 2."
+      ],
+      "manages": [
+        "Versões do Node.js: instale um build e escolha qual deles um ambiente ativa.",
+        "URL do registry npm, com presets de definição rápida para o registry oficial e o npmmirror.",
+        "`NPM_CONFIG_PREFIX`, o local de instalação dos pacotes npm globais, com seletor de pasta.",
+        "`PNPM_HOME`, o local de armazenamento dos pacotes globais do pnpm, com seletor de pasta.",
+        "Pacotes npm globais: liste os pacotes instalados e instale um novo pacote pelo nome.",
+        "Gerenciadores de versão conflitantes como `nvm`, `fnm`, `n`, `volt` e `nvs`, exibidos em um banner de aviso."
+      ],
+      "configuration": [
+        "`NPM_CONFIG_REGISTRY` é exportado enquanto o serviço está ativo; o campo do registry aceita qualquer URL.",
+        "A definição rápida aplica `https://registry.npmjs.org/` ou `https://registry.npmmirror.com/`.",
+        "`NPM_CONFIG_PREFIX` é exportado na ativação e seu diretório `bin` entra no `PATH` quando esse diretório existe.",
+        "`PNPM_HOME` é criado ou exportado e então adicionado ao `PATH` enquanto o ambiente está ativo.",
+        "Instalações globais executam `npm install -g <package>` no ambiente Node.js ativo.",
+        "Valores de registry, prefixo e `PNPM_HOME` são armazenados nos metadados do serviço para aquele ambiente."
+      ],
+      "steps": [
+        "Adicione Node.js ao ambiente e selecione a versão a instalar.",
+        "Ative o ambiente para que os binários do Node.js e o prefixo configurado estejam no `PATH`.",
+        "Abra o painel do Node.js para definir o registry, o prefixo npm e o `PNPM_HOME`.",
+        "Instale pacotes globais pelo painel ou use `npm install -g` no terminal.",
+        "Execute `node --version` e `npm --version` para confirmar o build ativo."
+      ],
+      "notes": [
+        "O Node.js 14 não tem build para macOS arm64. O Envis instala o pacote x64 e exibe um aviso; em Apple Silicon, execute um terminal x64 com Rosetta 2.",
+        "O Envis avisa quando encontra `nvm`, `fnm`, `n`, `volt` ou `nvs`, pois esses gerenciadores de versão podem assumir o `node` no `PATH`.",
+        "Alterar `NPM_CONFIG_PREFIX` muda para onde vão as instalações globais posteriores e remove o caminho do prefixo antigo do `PATH`."
+      ],
+      "faq": [
+        {
+          "question": "Posso usar uma versão diferente do Node.js em cada ambiente?",
+          "answer": "Sim. Cada ambiente tem sua própria entrada de serviço Node.js. Ative o ambiente cuja versão você quer; o Envis então expõe esse build e suas configurações npm a novos terminais."
+        },
+        {
+          "question": "O Envis pode executar o Node.js 14 no Apple Silicon?",
+          "answer": "Sim, por meio do build x64 para macOS e do Rosetta 2. O Node.js 14 não tem build oficial arm64 para macOS, então o Envis recorre ao x64 e exibe um aviso de compatibilidade. Execute um terminal x64 com Rosetta 2."
+        },
+        {
+          "question": "O Envis usa nvm ou outro gerenciador de versão?",
+          "answer": "Não. O Envis baixa e instala seus próprios builds do Node.js e ativa a versão selecionada por meio do `PATH`. Ele detecta `nvm`, `fnm`, `n`, `volt` e `nvs` e avisa que eles podem entrar em conflito, mas não importa suas versões."
+        }
+      ]
+    },
+    {
+      "slug": "python",
+      "name": "Python",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Gerenciador de ambientes Python, pip e venv",
+      "description": "Instale versões do Python, configure o índice pip, gerencie ambientes virtuais e controle os aliases python/pip no painel do Python.",
+      "h1": "Versões do Python, configuração do pip, ambientes virtuais",
+      "lede": "O Envis instala builds do Python, pode configurar o índice pip e os aliases `python`/`pip` e gerencia ambientes virtuais pelo painel. Ele também verifica a presença de `uv`, que pode entrar em conflito com o serviço.",
+      "overview": [
+        "O Envis baixa um build do Python para sua pasta de serviços e o ativa adicionando o diretório do binário do Python ao `PATH`. O painel configura o pip por meio de `PIP_INDEX_URL` e pode criar aliases `python`/`pip` para `python3`/`pip3`.",
+        "A visualização de ambientes virtuais cria ambientes na pasta Python do ambiente e permite listá-los, abri-los ou removê-los. Ela também avisa quando o Python selecionado não tem suporte a `venv` ou quando `uv` está instalado."
+      ],
+      "manages": [
+        "Versões do Python: instale um build e ative-o para o ambiente atual.",
+        "URL do índice pip, com presets para o PyPI oficial, Tsinghua e Aliyun, além de uma ação de redefinição.",
+        "Aliases `python` e `pip` que apontam para `python3` e `pip3`.",
+        "Ambientes virtuais na pasta do serviço Python do ambiente.",
+        "Ações de ambiente virtual: listar, criar, abrir em um terminal, abrir a pasta e excluir.",
+        "Verificação de conflito com `uv` e aviso quando o Python selecionado não consegue criar `venv`."
+      ],
+      "configuration": [
+        "`PIP_INDEX_URL` é gravado na configuração do terminal e exportado para o pip; o campo aceita uma URL de espelho.",
+        "Botões de definição rápida preenchem o índice oficial do PyPI, os espelhos Tsinghua e Aliyun, ou redefinem para o padrão.",
+        "A chave de aliases adiciona aliases `python` e `pip` para `python3` e `pip3` na configuração do terminal.",
+        "Ambientes virtuais são criados com `python -m venv <path>` na pasta do serviço.",
+        "A lista de venvs cobre apenas ambientes na pasta gerenciada pelo serviço, não venvs criados em outros locais.",
+        "A ativação exporta `PYTHON_HOME` e adiciona o diretório do binário do Python ao `PATH`."
+      ],
+      "steps": [
+        "Adicione Python ao ambiente e escolha a versão a instalar.",
+        "Ative o ambiente para que o build do Python selecionado esteja no `PATH`.",
+        "Abra o painel do Python para definir o índice pip e ativar os aliases `python`/`pip`.",
+        "Crie um ambiente virtual e abra-o em um terminal quando precisar.",
+        "Execute `python --version` ou `pip --version` para verificar o interpretador ativo."
+      ],
+      "notes": [
+        "O Envis detecta `uv` e avisa que ele é incompatível com o serviço Python atual; desative ou desinstale `uv` se o aviso aparecer.",
+        "O painel verifica `python -m venv --help`; se a versão selecionada não suportar `venv`, a seção de ambientes virtuais exibe um aviso.",
+        "Apenas ambientes virtuais dentro da pasta gerenciada pelo serviço são listados, então venvs criados em outros locais não aparecem.",
+        "Depois de aplicar um espelho pip, confirme o valor ativo com `echo $PIP_INDEX_URL` no terminal do ambiente."
+      ],
+      "faq": [
+        {
+          "question": "O Envis suporta ambientes virtuais do Python?",
+          "answer": "Sim. O painel do Python lista ambientes virtuais na pasta gerenciada pelo serviço, pode criar um novo ali, abrir um terminal com ele ativado e excluí-lo. Ele verifica primeiro se o Python selecionado suporta `venv`."
+        },
+        {
+          "question": "O que acontece se `uv` estiver instalado?",
+          "answer": "O Envis detecta `uv` e exibe um aviso de que o serviço Python atual é incompatível com ele, citando variáveis de ambiente, instalação de pacotes ou comportamento de comandos. Desative ou desinstale `uv` se o aviso aparecer."
+        },
+        {
+          "question": "Posso usar `python` e `pip` em vez de `python3` e `pip3`?",
+          "answer": "Sim. Ative a chave de aliases no painel do Python. Ela adiciona aliases `python` e `pip` para `python3` e `pip3` na configuração do terminal. Desativá-la remove esses aliases."
+        }
+      ]
+    },
+    {
+      "slug": "java",
+      "name": "Java",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Gerenciador de ambientes Java, Maven e Gradle",
+      "description": "Instale versões do JDK e gerencie `JAVA_HOME`, `JAVA_OPTS`, Maven, Gradle, espelhos e repositórios locais em cada ambiente.",
+      "h1": "Versões do JDK com configuração do Maven e do Gradle",
+      "lede": "O Envis instala builds do JDK e ativa o selecionado para um ambiente. O painel também baixa e configura o Maven e o Gradle, incluindo seus diretórios de instalação, o espelho do Maven e o repositório local.",
+      "overview": [
+        "O Envis gerencia builds do JDK e expõe o selecionado por meio de `JAVA_HOME` e `PATH`. A ativação também aplica `JAVA_OPTS` e os diretórios do Maven e do Gradle configurados, para que as ferramentas de build usem o mesmo JDK.",
+        "O painel informa a versão, o fornecedor, o runtime e o caminho de instalação do JDK. Para Maven e Gradle, ele pode baixar e inicializar uma ferramenta, definir os diretórios, configurar um espelho Maven e o repositório local."
+      ],
+      "manages": [
+        "Versões do JDK, com `JAVA_HOME` definido pelo Envis e `JAVA_OPTS` editável no painel.",
+        "Detalhes do runtime Java: versão, fornecedor, string de runtime e caminho de instalação enquanto ativo.",
+        "Download e inicialização do Maven, com `MAVEN_HOME` exportado na ativação.",
+        "Download e inicialização do Gradle, com configurações de `GRADLE_HOME` e `GRADLE_USER_HOME`.",
+        "Configurações de repositório remoto e local do Maven gravadas na configuração do Maven."
+      ],
+      "configuration": [
+        "`JAVA_HOME` é somente leitura no painel; a ativação exporta o diretório do JDK e adiciona seu diretório `bin` ao `PATH`.",
+        "`JAVA_OPTS` é aplicado pelo botão Aplicar e exportado quando o serviço Java é ativado.",
+        "`MAVEN_HOME` e `M2_HOME` são exportados na ativação após a inicialização do Maven, e seu diretório `bin` entra no `PATH`.",
+        "`MAVEN_REPO_URL` define o espelho para o qual o Envis aponta no `settings.xml` do Maven.",
+        "`MAVEN_LOCAL_REPO` define o caminho de `<localRepository>` que o Envis grava no `settings.xml` do Maven.",
+        "`GRADLE_HOME` e `GRADLE_USER_HOME` são exportados na ativação, e `GRADLE_HOME/bin` é adicionado ao `PATH`."
+      ],
+      "steps": [
+        "Adicione Java ao ambiente e escolha a versão do JDK.",
+        "Ative o ambiente para que `JAVA_HOME` e o diretório `bin` do JDK sejam definidos.",
+        "Defina `JAVA_OPTS` se precisar de flags da JVM e clique em Aplicar.",
+        "Baixe e inicialize Maven e Gradle, depois configure seus diretórios e repositórios.",
+        "Execute `java -version`, `mvn -version` ou `gradle -version` para confirmar a toolchain."
+      ],
+      "notes": [
+        "Maven e Gradle são separados do JDK: baixe e inicialize cada um antes de seu diretório ser exportado.",
+        "O Envis escolhe uma versão do Maven e do Gradle com base na versão principal do JDK; o painel indica se cada ferramenta está instalada.",
+        "Espelhos de repositório do Gradle não são configurados pelo painel; o painel recomenda defini-los no `settings.gradle` ou `build.gradle` de cada projeto.",
+        "Desativar Java remove `JAVA_HOME`, `JAVA_OPTS` e as exportações de Maven e Gradle da configuração do terminal."
+      ],
+      "faq": [
+        {
+          "question": "O Maven é instalado junto com o JDK?",
+          "answer": "Não por padrão. Maven e Gradle são downloads separados no painel do Java, e cada um deve ser baixado e inicializado antes de seu diretório ser exportado. O fluxo Adicionar serviço também oferece uma opção de instalação do Maven ao adicionar Java."
+        },
+        {
+          "question": "Qual repositório Maven o Envis usa por padrão?",
+          "answer": "O padrão é `https://repo.maven.apache.org/maven2`, o caminho do Maven Central. A definição rápida também oferece espelhos Aliyun e Tsinghua, e você pode editar a URL antes de aplicá-la."
+        },
+        {
+          "question": "O Envis configura repositórios do Gradle?",
+          "answer": "Não. Os espelhos do Gradle não são definidos pelo painel. Ele fornece `GRADLE_HOME` e um `GRADLE_USER_HOME` opcional e recomenda configurar repositórios remotos no `settings.gradle` ou `build.gradle` de cada projeto."
+        }
+      ]
+    },
+    {
+      "slug": "php",
+      "name": "PHP",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Gerenciador de toolchain e php.ini do PHP",
+      "description": "Instale builds do PHP e inspecione valores do `php.ini` de memória, uploads, tamanho de POST, tempo de execução e fuso horário no painel.",
+      "h1": "Visão geral da toolchain PHP e do php.ini",
+      "lede": "O Envis instala o PHP como toolchain, não como servidor. A ativação adiciona `bin`/`sbin` ao `PATH` e exporta `PHP_HOME` e `PHPRC`; o painel lê o `php.ini` ativo e mostra seus limites principais.",
+      "overview": [
+        "PHP é um serviço de toolchain no Envis. Ele não tem controle de iniciar ou parar nem daemon: a ativação adiciona `bin` e `sbin` ao `PATH` e exporta `PHP_HOME`, além de `PHPRC` quando um `php.ini` é encontrado.",
+        "O painel do PHP lê o `php.ini` configurado e mostra valores de `memory_limit`, `upload_max_filesize`, `post_max_size`, `max_execution_time` e `date.timezone`. Você pode escolher outro arquivo com o seletor; os valores são exibidos para revisão."
+      ],
+      "manages": [
+        "Builds do PHP como toolchain, instalados pelo Envis e ativados por ambiente.",
+        "Exportações de `PHP_HOME` e `PHPRC` na ativação, com `bin` e `sbin` no `PATH`.",
+        "O caminho do `php.ini` ativo, com um seletor de arquivo para apontar o Envis para outro arquivo.",
+        "Uma visão geral de `memory_limit`, `upload_max_filesize`, `post_max_size`, `max_execution_time` e `date.timezone`.",
+        "Uma visualização somente leitura da fonte do `php.ini` com realce de sintaxe."
+      ],
+      "configuration": [
+        "`PHP_HOME` é exportado para a raiz do pacote PHP; `PHPRC` é exportado quando o `php.ini` padrão existe.",
+        "No Unix, a ativação adiciona `bin` e `sbin` ao `PATH`; no Windows, adiciona a raiz do pacote.",
+        "A configuração padrão é `etc/php.ini` no Unix e `php.ini` na raiz do pacote no Windows.",
+        "O arquivo selecionado é armazenado como `PHP_INI` nos metadados do serviço do ambiente.",
+        "A visão geral lê `memory_limit`, `upload_max_filesize`, `post_max_size`, `max_execution_time` e `date.timezone`."
+      ],
+      "steps": [
+        "Adicione PHP ao ambiente e selecione a versão a instalar.",
+        "Ative o ambiente para adicionar `bin` e `sbin` ao `PATH` e exportar `PHP_HOME` e `PHPRC`.",
+        "Abra o painel do PHP e confirme o caminho do `php.ini` ativo.",
+        "Escolha outro `php.ini` com o seletor se o projeto usar um arquivo personalizado.",
+        "Revise os valores de limite na visão geral e as configurações brutas na aba de fonte."
+      ],
+      "notes": [
+        "PHP é apenas uma toolchain: a ativação não inicia um servidor web nem qualquer outro processo de longa duração.",
+        "`PHPRC` só é exportado quando o `php.ini` padrão existe no pacote; o seletor do painel muda qual arquivo ele lê.",
+        "O painel mostra valores do `php.ini` para revisão; ele não oferece controles para alterar limites de memória, upload ou fuso horário."
+      ],
+      "faq": [
+        {
+          "question": "Ativar o PHP inicia um servidor?",
+          "answer": "Não. O PHP é um serviço de toolchain. A ativação adiciona `bin` e `sbin` ao `PATH` e exporta `PHP_HOME` e, quando o arquivo padrão existe, `PHPRC`. Não há controle de iniciar, parar ou reiniciar."
+        },
+        {
+          "question": "Posso editar configurações do `php.ini`, como `memory_limit`, no Envis?",
+          "answer": "Não. O Envis lê o `php.ini` configurado e mostra os valores de limite comuns e o arquivo bruto, mas a edição ocorre fora do painel. Altere o arquivo diretamente e reabra o painel para ler os novos valores."
+        },
+        {
+          "question": "Como o Envis encontra o arquivo `php.ini`?",
+          "answer": "Por padrão, ele usa `etc/php.ini` dentro do pacote PHP no Unix e `php.ini` na raiz do pacote no Windows. Você pode apontar o painel para outro arquivo, e o caminho selecionado é armazenado como `PHP_INI`."
+        }
+      ]
+    },
+    {
+      "slug": "rust",
+      "name": "Rust",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Gerenciador de toolchain Rust e ambiente Cargo",
+      "description": "Instale toolchains Rust e gerencie `RUST_HOME` e o armazenamento opcional de `CARGO_HOME` em cada ambiente local do Envis.",
+      "h1": "Toolchains Rust com armazenamento Cargo configurável",
+      "lede": "O Envis instala toolchains Rust e ativa a selecionada para um ambiente. A ativação exporta `RUST_HOME`, adiciona os binários da toolchain ao `PATH` e aplica um `CARGO_HOME` opcional.",
+      "overview": [
+        "O Envis instala toolchains Rust em sua pasta de serviços e ativa a versão selecionada para um ambiente. A ativação exporta `RUST_HOME`, adiciona o diretório `bin` da toolchain ao `PATH` e disponibiliza `rustc` e `cargo` no terminal.",
+        "Por padrão, o Envis mantém o registry, os downloads de pacotes e os binários do Cargo em uma pasta `cargo` ao lado da toolchain. Defina `CARGO_HOME` para mover esses dados e reative o serviço para que a mudança tenha efeito."
+      ],
+      "manages": [
+        "Versões de toolchain Rust, instaladas na pasta de serviços do Envis e ativadas por ambiente.",
+        "`RUST_HOME`, definido a partir da toolchain selecionada e exportado na ativação.",
+        "`CARGO_HOME`, com um local personalizado opcional e uma pasta Cargo padrão.",
+        "O diretório `bin` da toolchain no `PATH`, fornecendo `rustc` e `cargo`.",
+        "O diretório `bin` do Cargo no `PATH`, para que as ferramentas Cargo instaladas continuem localizáveis."
+      ],
+      "configuration": [
+        "`RUST_HOME` é exportado quando o serviço é ativado, e o diretório `bin` da toolchain é adicionado ao `PATH`.",
+        "`CARGO_HOME` usa por padrão a pasta `cargo` da toolchain, que o Envis cria se não existir.",
+        "Um `CARGO_HOME` personalizado é exportado na ativação e seu diretório `bin` é adicionado ao `PATH`.",
+        "Alterações em `CARGO_HOME` têm efeito após o serviço Rust ser reativado.",
+        "O botão Aplicar salva o caminho do Cargo; `RUST_HOME` permanece somente leitura no painel."
+      ],
+      "steps": [
+        "Adicione Rust ao ambiente e selecione a versão da toolchain a instalar.",
+        "Ative o ambiente para que `RUST_HOME` e o diretório `bin` da toolchain estejam disponíveis.",
+        "Opcionalmente, defina `CARGO_HOME`, depois clique em Aplicar e reative o serviço.",
+        "Execute `rustc --version` e `cargo --version` no terminal do ambiente."
+      ],
+      "notes": [
+        "A ativação exige Rust 1.85.0 ou mais recente; toolchains mais antigas são rejeitadas com uma mensagem de compatibilidade da edição 2024.",
+        "`CARGO_HOME` armazena o índice do registry do Cargo, os pacotes baixados e os binários, então movê-lo muda para onde novos dados do Cargo vão.",
+        "`RUST_HOME` é somente leitura no painel; seu valor vem da versão da toolchain instalada.",
+        "O painel mostra `RUST_HOME` e `CARGO_HOME`; execute `rustc --version` e `cargo --version` no terminal do ambiente para ver as versões da toolchain."
+      ],
+      "faq": [
+        {
+          "question": "Posso definir um diretório Cargo home personalizado?",
+          "answer": "Sim. Insira um caminho no campo `CARGO_HOME` e clique em Aplicar. O caminho é exportado com `CARGO_HOME` e seu diretório `bin` é adicionado ao `PATH`; reative o serviço Rust para que a mudança tenha efeito."
+        },
+        {
+          "question": "Por que a ativação falha em uma toolchain Rust mais antiga?",
+          "answer": "O Envis exige Rust 1.85.0 ou mais recente para ativação devido ao suporte a dependências da edição 2024. Uma versão anterior retorna uma mensagem pedindo que você atualize antes de o serviço poder ser ativado."
+        },
+        {
+          "question": "Qual é a diferença entre RUST_HOME e CARGO_HOME?",
+          "answer": "`RUST_HOME` é o diretório da toolchain instalada exportado na ativação. `CARGO_HOME` controla onde o Cargo armazena seu índice de registry, pacotes baixados e binários. Ambos são exportados para o ambiente do terminal."
+        }
+      ]
+    },
+    {
+      "slug": "nasm",
+      "name": "NASM",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Toolchain do montador NASM",
+      "description": "Instale versões do montador NASM e ative-as por ambiente. Como toolchain, a ativação apenas adiciona o caminho do binário NASM ao `PATH`.",
+      "h1": "Versões do montador NASM em um ambiente Envis",
+      "lede": "O Envis instala versões do NASM e ativa o montador selecionado para um ambiente. O NASM é um serviço de toolchain: não há daemon para iniciar, e a ativação adiciona o caminho do binário ao `PATH`.",
+      "overview": [
+        "O NASM é uma toolchain de montador no Envis. Você escolhe e instala uma versão do NASM ao adicionar o serviço, depois o ativa; a ativação adiciona o caminho do binário NASM ao `PATH` do ambiente.",
+        "Não há processo de longa duração, porta ou arquivo de configuração para gerenciar. O painel do NASM confirma a toolchain instalada e exibe a versão atual; use `nasm` no terminal de um ambiente ativado."
+      ],
+      "manages": [
+        "Versões do montador NASM: escolha um build ao Adicionar serviço e instale-o.",
+        "Ativação da versão do NASM selecionada, que adiciona o caminho do binário ao `PATH`.",
+        "Um cartão de status no painel que mostra a versão atual do NASM e explica o comportamento da toolchain.",
+        "Nenhum estado de iniciar, parar ou reiniciar, porque o NASM não tem processo de longa duração."
+      ],
+      "configuration": [
+        "A ativação adiciona o diretório do binário NASM ao `PATH`; nenhuma outra variável de ambiente é gerenciada.",
+        "O NASM não tem arquivo de configuração nem configurações gerenciadas pelo Envis; as opções de linha de comando são fornecidas pelo usuário.",
+        "O painel exibe a versão do NASM registrada para o ambiente atual."
+      ],
+      "steps": [
+        "Adicione NASM ao ambiente e escolha a versão a instalar.",
+        "Ative o ambiente para que o caminho do binário NASM seja adicionado ao `PATH`.",
+        "Abra o painel do NASM para confirmar a versão instalada.",
+        "Execute `nasm -v` no terminal do ambiente para verificar o montador ativo."
+      ],
+      "notes": [
+        "O NASM é um serviço de toolchain: o Envis não inicia um processo em segundo plano e não oferece controles de iniciar ou parar.",
+        "O painel não expõe configurações além da versão instalada; use as opções de linha de comando do NASM ao montar.",
+        "A versão do NASM é escolhida quando o serviço é adicionado; o painel informa essa versão em vez de alterná-la."
+      ],
+      "faq": [
+        {
+          "question": "Ativar o NASM inicia um processo?",
+          "answer": "Não. O NASM é uma toolchain de montador. A ativação adiciona o caminho do binário NASM ao `PATH`; não há daemon, listener nem controle de iniciar e parar."
+        },
+        {
+          "question": "Como verifico a versão ativa do NASM?",
+          "answer": "Abra o painel do NASM; ele mostra a versão armazenada na entrada de serviço do ambiente atual. Você também pode executar `nasm -v` em um terminal do ambiente depois de ativar o serviço."
+        },
+        {
+          "question": "O Envis define alguma variável de ambiente do NASM?",
+          "answer": "Não. O NASM não tem variáveis de ambiente gerenciadas pelo Envis. A ativação apenas adiciona o diretório do binário NASM ao `PATH`, ao contrário de serviços que exportam uma variável de home ou de configuração."
+        }
+      ]
+    },
+    {
+      "slug": "go",
+      "name": "Go",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Gerenciador de ambiente da toolchain Go",
+      "description": "Instale versões do Go, adicione o diretório de binários do Go ao `PATH` e exporte `GOROOT` na ativação para o ambiente selecionado.",
+      "h1": "Versões do Go e GOROOT em cada ambiente",
+      "lede": "O Envis instala toolchains Go e ativa a selecionada por ambiente. A ativação adiciona `go` e `gofmt` ao `PATH` e exporta `GOROOT`, para que várias versões do Go permaneçam previsíveis.",
+      "overview": [
+        "O Envis instala versões do Go em sua pasta de serviços e ativa a selecionada para um ambiente. A ativação adiciona o diretório `bin` do Go ao `PATH` e exporta `GOROOT`; o Go também localiza sua raiz a partir do local do executável.",
+        "O painel do Go mostra a versão selecionada, o diretório de instalação, os executáveis `go` e `gofmt` e um atalho para abrir a pasta de instalação. Não há processo de longa duração nem arquivo de configuração por serviço."
+      ],
+      "manages": [
+        "Versões do Go instaladas na pasta de serviços do Envis e selecionadas por ambiente.",
+        "Os binários `go` e `gofmt` no diretório `bin` da toolchain.",
+        "`GOROOT`, exportado na ativação para que cada versão seja inequívoca.",
+        "O diretório de binários do Go no `PATH` enquanto o ambiente está ativo.",
+        "Um atalho para a pasta de instalação e um resumo dos caminhos de versão, binário e `gofmt`."
+      ],
+      "configuration": [
+        "`GOROOT` é exportado na ativação e o diretório `bin` do Go é adicionado ao `PATH`.",
+        "O Go localiza sua raiz a partir do local do executável, mas o Envis ainda exporta `GOROOT` para a troca de versões.",
+        "O painel do Go não tem campos de configuração; ele informa a versão e os caminhos e depende das exportações da ativação.",
+        "Nenhuma configuração de `GOPATH`, `GOBIN` ou proxy de módulos é exposta no painel do Go."
+      ],
+      "steps": [
+        "Adicione Go ao ambiente e escolha a versão a instalar.",
+        "Ative o ambiente para que o diretório `bin` do Go esteja no `PATH` e `GOROOT` seja definido.",
+        "Abra o painel do Go para verificar o diretório de instalação e os caminhos de `go` e `gofmt`.",
+        "Execute `go version` e `gofmt -h` no terminal do ambiente."
+      ],
+      "notes": [
+        "Go é um serviço de toolchain: a ativação adiciona binários ao `PATH`, mas não inicia um servidor nem um processo em segundo plano.",
+        "`GOROOT` é exportado mesmo que `go` possa encontrá-lo em seu próprio local, o que mantém a troca de versões explícita.",
+        "O painel do Go é somente leitura; ele mostra a versão selecionada e os caminhos e oferece uma ação Abrir pasta."
+      ],
+      "faq": [
+        {
+          "question": "O Envis precisa definir GOROOT se o Go consegue encontrá-lo?",
+          "answer": "O Go pode derivar sua raiz do caminho do executável, mas o Envis exporta `GOROOT` na ativação mesmo assim, para que a troca entre versões instaladas do Go seja explícita e previsível."
+        },
+        {
+          "question": "Posso gerenciar GOPATH ou módulos Go pelo painel?",
+          "answer": "Não. O painel do Go informa a versão da toolchain e os caminhos e não expõe configurações de `GOPATH`, `GOBIN` ou proxy de módulos. Defina-as no shell ou na configuração do projeto."
+        },
+        {
+          "question": "O que a ativação adiciona ao PATH?",
+          "answer": "A ativação adiciona o diretório `bin` da toolchain Go, que contém `go` e `gofmt`, e exporta `GOROOT`. Não há etapa de iniciar ou parar porque Go é um serviço de toolchain."
+        }
+      ]
+    },
+    {
+      "slug": "csharp",
+      "name": "C# / .NET",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Gerenciador de ambientes do SDK C# / .NET",
+      "description": "Instale versões do SDK .NET, gerencie os diretórios de instalação e SDK e exporte `DOTNET_ROOT` na ativação de cada ambiente.",
+      "h1": "Versões do SDK C# e .NET com DOTNET_ROOT",
+      "lede": "O Envis instala SDKs .NET e ativa o selecionado por ambiente. A ativação adiciona a raiz do pacote do SDK ao `PATH` e exporta `DOTNET_ROOT`, para que a CLI `dotnet` e as ferramentas usem o mesmo runtime.",
+      "overview": [
+        "O Envis instala versões do SDK .NET em sua pasta de serviços e ativa a selecionada para um ambiente. A ativação adiciona a raiz do pacote, onde está o `dotnet`, ao `PATH` e exporta `DOTNET_ROOT`.",
+        "O painel do C# / .NET mostra a versão do SDK, o diretório de instalação, o executável `dotnet` e o subdiretório `sdk`. Ele oferece uma ação Abrir pasta de instalação, e não há processo de longa duração para iniciar."
+      ],
+      "manages": [
+        "Versões do SDK .NET instaladas na pasta de serviços do Envis e selecionadas por ambiente.",
+        "O executável `dotnet` e o diretório `sdk` dentro do pacote instalado.",
+        "`DOTNET_ROOT`, exportado na ativação para que hosts de aplicativos e ferramentas resolvam o mesmo runtime.",
+        "A raiz do pacote no `PATH` enquanto o ambiente está ativo, expondo a CLI `dotnet`.",
+        "Um resumo de versão e caminhos para o SDK selecionado, além de uma ação Abrir pasta de instalação."
+      ],
+      "configuration": [
+        "`DOTNET_ROOT` é exportado na ativação e aponta para a raiz do pacote que também contém `dotnet`.",
+        "A raiz do pacote é adicionada ao `PATH`, para que `dotnet`, `dotnet build` e as ferramentas do SDK sejam resolvidos para esta versão.",
+        "O painel do C# / .NET não tem campos editáveis; ele informa a versão selecionada, o diretório de instalação, o binário e o diretório do SDK.",
+        "O painel informa o diretório do SDK como o subdiretório `sdk` do pacote."
+      ],
+      "steps": [
+        "Adicione C# / .NET ao ambiente e escolha a versão do SDK a instalar.",
+        "Ative o ambiente para que a raiz do pacote esteja no `PATH` e `DOTNET_ROOT` seja definido.",
+        "Abra o painel do C# / .NET para confirmar o diretório de instalação e o caminho de `sdk`.",
+        "Execute `dotnet --version` e `dotnet --list-sdks` no terminal do ambiente."
+      ],
+      "notes": [
+        ".NET é um serviço de toolchain: a ativação não inicia um servidor nem um processo em segundo plano.",
+        "`DOTNET_ROOT` aponta para a raiz do pacote; os SDKs ficam no diretório `sdk` informado pelo painel.",
+        "O painel é somente leitura; ele informa a versão selecionada e os caminhos e oferece uma ação Abrir pasta de instalação."
+      ],
+      "faq": [
+        {
+          "question": "Para que serve o DOTNET_ROOT?",
+          "answer": "`DOTNET_ROOT` informa a hosts de aplicativos e ferramentas .NET onde está o runtime. O Envis o aponta para a raiz do pacote do SDK e o exporta na ativação, para que `dotnet` e as ferramentas iniciadas a partir do ambiente encontrem o mesmo runtime."
+        },
+        {
+          "question": "Onde o Envis instala o SDK .NET?",
+          "answer": "Cada versão do SDK é baixada para a pasta de serviços do Envis em seu próprio diretório de versão. O painel mostra esse diretório de instalação, o executável `dotnet` e o subdiretório `sdk`."
+        },
+        {
+          "question": "O painel do C# / .NET inicia um processo?",
+          "answer": "Não. O serviço é uma toolchain: a ativação adiciona a raiz do pacote ao `PATH` e exporta `DOTNET_ROOT`. Depois, use `dotnet` em um terminal do ambiente; não há controle de iniciar ou parar."
+        }
+      ]
+    }
+  ]
+}

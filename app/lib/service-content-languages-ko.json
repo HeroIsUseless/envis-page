@@ -1,0 +1,435 @@
+{
+  "services": [
+    {
+      "slug": "nodejs",
+      "name": "Node.js",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Node.js 버전과 npm 환경 관리자",
+      "description": "각 Envis 환경에 Node.js 버전을 설치하고 npm registry, 전역 패키지 prefix, `PNPM_HOME`, 전역 패키지를 관리합니다. 버전별로 격리된 Node.js 환경과 npm 설정을 한곳에서 유지합니다.",
+      "h1": "환경별 Node.js 버전과 npm, pnpm 관리",
+      "lede": "Envis는 선택한 Node.js 빌드를 설치한 뒤 해당 환경에 활성화하여 `node`, `npm`, 전역 도구가 한곳에서 확인되도록 합니다. 패널은 npm 설정과 전역 패키지를 그 환경에 묶어 유지합니다. 필요한 버전을 골라 환경마다 다른 Node.js를 사용할 수 있습니다.",
+      "overview": [
+        "Envis는 Node.js 빌드를 services 폴더에 다운로드하고 환경별로 선택한 버전을 활성화합니다. 활성화 시 Node.js 바이너리 디렉터리와, 존재하는 경우 npm prefix의 `bin` 디렉터리를 `PATH`에 추가하므로 새 터미널에서 `node`, `npm`, `npx`가 해당 빌드로 연결됩니다.",
+        "Node.js 패널은 npm registry, `NPM_CONFIG_PREFIX`, `PNPM_HOME`, 전역 npm 패키지를 관리합니다. 또한 일반적인 버전 관리자를 감지하고 x64 빌드에 Rosetta 2가 필요한 Apple Silicon의 Node.js 14에 대해 경고합니다."
+      ],
+      "manages": [
+        "Node.js 버전: 빌드를 설치한 다음 환경에서 활성화할 버전을 선택합니다.",
+        "npm registry URL: 공식 registry와 npmmirror용 Quick Set 프리셋을 제공합니다.",
+        "전역 npm 패키지 설치 위치인 `NPM_CONFIG_PREFIX`: 폴더 선택기를 제공합니다.",
+        "pnpm 전역 패키지 저장 위치인 `PNPM_HOME`: 폴더 선택기를 제공합니다.",
+        "전역 npm 패키지: 설치된 패키지를 나열하고 이름으로 새 패키지를 설치합니다.",
+        "`nvm`, `fnm`, `n`, `volt`, `nvs` 같은 충돌하는 버전 관리자를 경고 배너에 표시합니다."
+      ],
+      "configuration": [
+        "서비스가 활성화된 동안 `NPM_CONFIG_REGISTRY`가 내보내지며 registry 필드는 모든 URL을 허용합니다.",
+        "Quick Set은 `https://registry.npmjs.org/` 또는 `https://registry.npmmirror.com/`을 적용합니다.",
+        "`NPM_CONFIG_PREFIX`는 활성화 시 내보내지고 해당 디렉터리가 존재하면 `bin` 디렉터리가 `PATH`에 추가됩니다.",
+        "`PNPM_HOME`은 생성하거나 내보낸 뒤 환경이 활성화된 동안 `PATH`에 추가됩니다.",
+        "전역 설치는 활성 Node.js 환경에서 `npm install -g <package>`를 실행합니다.",
+        "Registry, prefix, `PNPM_HOME` 값은 해당 환경의 서비스 메타데이터에 저장됩니다."
+      ],
+      "steps": [
+        "환경에 Node.js를 추가하고 설치할 버전을 선택합니다.",
+        "환경을 활성화하여 Node.js 바이너리와 설정된 prefix가 `PATH`에 오도록 합니다.",
+        "Node.js 패널을 열어 registry, npm prefix, `PNPM_HOME`을 설정합니다.",
+        "패널에서 전역 패키지를 설치하거나 터미널에서 `npm install -g`를 사용합니다.",
+        "`node --version` 및 `npm --version`을 실행하여 활성 빌드를 확인합니다."
+      ],
+      "notes": [
+        "Node.js 14에는 macOS arm64 빌드가 없습니다. Envis는 x64 패키지를 설치하고 경고를 표시하며, Apple Silicon에서는 Rosetta 2에서 x64 터미널을 실행하세요.",
+        "`nvm`, `fnm`, `n`, `volt`, `nvs`가 발견되면 경고합니다. 이러한 버전 관리자가 `node`를 `PATH`에서 차지할 수 있기 때문입니다.",
+        "`NPM_CONFIG_PREFIX`를 변경하면 이후 전역 설치 위치가 바뀌고 이전 prefix 경로가 `PATH`에서 제거됩니다."
+      ],
+      "faq": [
+        {
+          "question": "각 환경에서 서로 다른 Node.js 버전을 사용할 수 있나요?",
+          "answer": "네. 각 환경에는 자체 Node.js 서비스 항목이 있습니다. 원하는 버전이 있는 환경을 활성화하면 Envis가 해당 빌드와 npm 설정을 새 터미널에 제공합니다."
+        },
+        {
+          "question": "Apple Silicon에서 Envis로 Node.js 14를 실행할 수 있나요?",
+          "answer": "네, x64 macOS 빌드와 Rosetta 2를 통해 가능합니다. Node.js 14에는 macOS용 공식 arm64 빌드가 없으므로 Envis는 x64로 대체하고 호환성 경고를 표시합니다. Rosetta 2에서 x64 터미널을 실행하세요."
+        },
+        {
+          "question": "Envis는 nvm이나 다른 버전 관리자를 사용하나요?",
+          "answer": "아니요. Envis는 자체 Node.js 빌드를 다운로드·설치하고 `PATH`를 통해 선택한 버전을 활성화합니다. `nvm`, `fnm`, `n`, `volt`, `nvs`를 감지하고 충돌 가능성을 경고하지만 해당 버전을 가져오지는 않습니다."
+        }
+      ]
+    },
+    {
+      "slug": "python",
+      "name": "Python",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Python 환경과 pip, venv 관리자",
+      "description": "Python 버전을 설치하고 pip 인덱스를 구성하며 가상 환경을 관리하고 Python 패널에서 python/pip 별칭을 제어합니다. pip 설정과 가상 환경을 환경별로 유지합니다.",
+      "h1": "Python 버전, pip 구성, 가상 환경",
+      "lede": "Envis는 Python 빌드를 설치하고 pip 인덱스와 `python`/`pip` 별칭을 구성할 수 있으며 패널에서 가상 환경을 관리합니다. 서비스와 충돌할 수 있는 `uv`도 확인합니다. 가상 환경을 만들고 터미널에서 열어 프로젝트별로 분리된 Python을 사용하세요.",
+      "overview": [
+        "Envis는 Python 빌드를 services 폴더에 다운로드하고 Python 바이너리 디렉터리를 `PATH`에 추가하여 활성화합니다. 패널은 `PIP_INDEX_URL`로 pip를 구성하고 `python`/`pip` 별칭을 `python3`/`pip3`용으로 만들 수 있습니다.",
+        "가상 환경 보기에서는 환경의 Python 폴더에 가상 환경을 만들고 이를 나열, 열기, 삭제할 수 있습니다. 선택한 Python에 `venv` 지원이 없거나 `uv`가 설치된 경우에도 경고합니다."
+      ],
+      "manages": [
+        "Python 버전: 빌드를 설치하고 현재 환경에서 활성화합니다.",
+        "pip 인덱스 URL: 공식 PyPI, Tsinghua, Aliyun 프리셋과 초기화 작업을 제공합니다.",
+        "`python` 및 `pip` 별칭으로 `python3`와 `pip3`를 가리킵니다.",
+        "환경의 Python 서비스 폴더 아래에 있는 가상 환경.",
+        "가상 환경 작업: 나열, 생성, 터미널에서 열기, 폴더 열기, 삭제.",
+        "`uv` 충돌 검사 및 선택한 Python이 `venv`를 만들 수 없을 때 표시되는 경고."
+      ],
+      "configuration": [
+        "`PIP_INDEX_URL`은 터미널 구성에 기록되고 pip용으로 내보내지며, 필드는 미러 URL을 허용합니다.",
+        "Quick Set 버튼은 공식 PyPI 인덱스, Tsinghua, Aliyun 미러를 채우거나 기본값으로 초기화합니다.",
+        "별칭 스위치는 터미널 구성에 `python`/`pip` 별칭을 `python3`/`pip3`용으로 추가합니다.",
+        "가상 환경은 서비스 폴더 아래에서 `python -m venv <path>`로 생성됩니다.",
+        "venv 목록은 서비스가 관리하는 폴더의 환경만 포함하며 다른 곳에서 만든 venv는 표시되지 않습니다.",
+        "활성화 시 `PYTHON_HOME`을 내보내고 Python 바이너리 디렉터리를 `PATH`에 추가합니다."
+      ],
+      "steps": [
+        "환경에 Python을 추가하고 설치할 버전을 선택합니다.",
+        "선택한 Python 빌드가 `PATH`에 오도록 환경을 활성화합니다.",
+        "Python 패널을 열어 pip 인덱스를 설정하고 `python`/`pip` 별칭을 활성화합니다.",
+        "가상 환경을 만든 다음 필요할 때 터미널에서 엽니다.",
+        "`python --version` 또는 `pip --version`을 실행하여 활성 인터프리터를 확인합니다."
+      ],
+      "notes": [
+        "Envis는 `uv`를 감지하고 현재 Python 서비스와 호환되지 않는다고 경고합니다. 경고가 표시되면 `uv`를 비활성화하거나 제거하세요.",
+        "패널은 `python -m venv --help`를 확인하며, 선택한 버전이 `venv`를 지원하지 않으면 가상 환경 섹션 대신 경고를 표시합니다.",
+        "서비스가 관리하는 폴더 안의 가상 환경만 나열되므로 다른 곳에서 만든 venv는 표시되지 않습니다.",
+        "pip 미러를 적용한 후 환경 터미널에서 `echo $PIP_INDEX_URL`로 활성 값을 확인하세요."
+      ],
+      "faq": [
+        {
+          "question": "Envis는 Python 가상 환경을 지원하나요?",
+          "answer": "네. Python 패널은 서비스가 관리하는 폴더의 가상 환경을 나열하고 새로 만들 수 있으며, 활성화된 터미널을 열고 삭제할 수 있습니다. 먼저 선택한 Python이 `venv`를 지원하는지 확인합니다."
+        },
+        {
+          "question": "`uv`가 설치되어 있으면 어떻게 되나요?",
+          "answer": "Envis는 `uv`를 감지하고 환경 변수, 패키지 설치, 명령 동작 측면에서 현재 Python 서비스와 호환되지 않는다는 경고를 표시합니다. 경고가 표시되면 `uv`를 비활성화하거나 제거하세요."
+        },
+        {
+          "question": "`python`과 `pip`를 `python3`와 `pip3` 대신 사용할 수 있나요?",
+          "answer": "네. Python 패널에서 별칭 스위치를 활성화하세요. 터미널 구성에 `python`/`pip` 별칭이 `python3`/`pip3`용으로 추가됩니다. 비활성화하면 해당 별칭이 제거됩니다."
+        }
+      ]
+    },
+    {
+      "slug": "java",
+      "name": "Java",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Java, Maven, Gradle 환경 관리자",
+      "description": "JDK 버전을 설치하고 환경별로 `JAVA_HOME`, `JAVA_OPTS`, Maven, Gradle, 미러, 로컬 저장소를 관리합니다. Maven과 Gradle 도구 설정도 함께 관리합니다.",
+      "h1": "Maven 및 Gradle 구성과 함께 JDK 버전 관리",
+      "lede": "Envis는 JDK 빌드를 설치하고 환경에서 선택한 버전을 활성화합니다. 패널은 Maven과 Gradle을 다운로드하고 해당 홈, Maven 미러, 로컬 저장소를 구성하기도 합니다. Maven과 Gradle 설정도 환경별로 유지됩니다. 필요한 빌드 도구를 함께 준비하세요.",
+      "overview": [
+        "Envis는 JDK 빌드를 관리하고 선택한 빌드를 `JAVA_HOME`과 `PATH`로 노출합니다. 활성화 시 `JAVA_OPTS`와 구성한 Maven·Gradle 홈도 적용되므로 빌드 도구가 같은 JDK를 사용합니다.",
+        "패널은 JDK 버전, 벤더, 런타임, 설치 경로를 보고합니다. Maven과 Gradle의 경우 도구를 다운로드·초기화하고 홈을 설정하며 Maven 미러와 로컬 저장소를 구성할 수 있습니다."
+      ],
+      "manages": [
+        "JDK 버전: Envis가 `JAVA_HOME`을 설정하고 패널에서 `JAVA_OPTS`를 편집할 수 있습니다.",
+        "Java 런타임 세부 정보: 활성 시 버전, 벤더, 런타임 문자열, 설치 경로.",
+        "Maven 다운로드 및 초기화: 활성화 시 `MAVEN_HOME`을 내보냅니다.",
+        "Gradle 다운로드 및 초기화: `GRADLE_HOME`과 `GRADLE_USER_HOME` 설정을 제공합니다.",
+        "Maven 원격 저장소와 로컬 저장소 설정을 Maven 구성에 기록합니다."
+      ],
+      "configuration": [
+        "`JAVA_HOME`은 패널에서 읽기 전용이며 활성화 시 JDK 홈을 내보내고 `bin` 디렉터리를 `PATH`에 추가합니다.",
+        "`JAVA_OPTS`는 Apply 버튼으로 적용되며 Java 서비스가 활성화될 때 내보내집니다.",
+        "Maven이 초기화되면 활성화 시 `MAVEN_HOME`과 `M2_HOME`이 내보내지고 `bin` 디렉터리가 `PATH`에 추가됩니다.",
+        "`MAVEN_REPO_URL`은 Envis가 Maven `settings.xml`에서 가리키는 미러를 설정합니다.",
+        "`MAVEN_LOCAL_REPO`는 `<localRepository>` 경로를 설정하며 Envis가 Maven `settings.xml`에 기록합니다.",
+        "`GRADLE_HOME`과 `GRADLE_USER_HOME`은 활성화 시 내보내지고 `GRADLE_HOME/bin`이 `PATH`에 추가됩니다."
+      ],
+      "steps": [
+        "환경에 Java를 추가하고 JDK 버전을 선택합니다.",
+        "`JAVA_HOME`과 JDK `bin` 디렉터리가 설정되도록 환경을 활성화합니다.",
+        "JVM 플래그가 필요하면 `JAVA_OPTS`를 설정한 다음 Apply를 클릭합니다.",
+        "Maven과 Gradle을 다운로드·초기화한 다음 홈과 저장소를 구성합니다.",
+        "`java -version`, `mvn -version`, `gradle -version`을 실행하여 툴체인을 확인합니다."
+      ],
+      "notes": [
+        "Maven과 Gradle은 JDK와 별개입니다. 각 홈이 내보내지기 전에 해당 도구를 다운로드하고 초기화하세요.",
+        "Envis는 JDK 메이저 버전을 기준으로 Maven과 Gradle 릴리스를 선택하며, 패널은 각 도구의 설치 여부를 표시합니다.",
+        "Gradle 저장소 미러는 패널에서 구성하지 않으며, 각 프로젝트의 `settings.gradle` 또는 `build.gradle`에서 설정할 것을 권장합니다.",
+        "Java를 비활성화하면 터미널 구성에서 `JAVA_HOME`, `JAVA_OPTS`, Maven·Gradle 내보내기가 제거됩니다."
+      ],
+      "faq": [
+        {
+          "question": "Maven은 JDK와 함께 설치되나요?",
+          "answer": "기본적으로는 아닙니다. Maven과 Gradle은 Java 패널에서 별도로 다운로드하며, 각각을 다운로드·초기화해야 홈이 내보내집니다. Java를 추가할 때 Maven 설치 옵션을 선택할 수도 있습니다."
+        },
+        {
+          "question": "Envis는 기본적으로 어떤 Maven 저장소를 사용하나요?",
+          "answer": "기본값은 Maven Central 경로인 `https://repo.maven.apache.org/maven2`입니다. Quick Set은 Aliyun과 Tsinghua 미러도 제공하며 적용 전에 URL을 편집할 수 있습니다."
+        },
+        {
+          "question": "Envis는 Gradle 저장소를 구성하나요?",
+          "answer": "아니요. Gradle 미러는 패널에서 설정하지 않습니다. `GRADLE_HOME`과 선택적 `GRADLE_USER_HOME`을 제공하며, 각 프로젝트의 `settings.gradle` 또는 `build.gradle`에서 원격 저장소를 구성할 것을 권장합니다."
+        }
+      ]
+    },
+    {
+      "slug": "php",
+      "name": "PHP",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "PHP 툴체인과 php.ini 관리자",
+      "description": "PHP 빌드를 설치하고 PHP 패널에서 메모리, 업로드, POST 크기, 실행 시간, 시간대에 대한 `php.ini` 값을 확인합니다. PHP 패널에서 주요 제한 값을 한눈에 확인할 수 있습니다.",
+      "h1": "PHP 툴체인과 php.ini 개요",
+      "lede": "Envis는 PHP를 서버가 아닌 툴체인으로 설치합니다. 활성화 시 `bin`/`sbin`을 `PATH`에 추가하고 `PHP_HOME`과 `PHPRC`를 내보내며, 패널은 활성 `php.ini`와 주요 제한 값을 표시합니다. 설정 값은 검토용으로 표시됩니다.",
+      "overview": [
+        "PHP는 Envis의 툴체인 서비스입니다. 시작·중지 제어나 데몬이 없으며, 활성화 시 `bin`과 `sbin`을 `PATH`에 추가하고 `PHP_HOME`을 내보내며, `PHPRC`는 `php.ini`가 있는 경우에 내보냅니다.",
+        "PHP 패널은 구성된 `php.ini`를 읽고 `memory_limit`, `upload_max_filesize`, `post_max_size`, `max_execution_time`, `date.timezone` 값을 표시합니다. 선택기로 다른 파일을 고를 수 있으며 값은 검토용으로 표시됩니다."
+      ],
+      "manages": [
+        "Envis가 설치하고 환경별로 활성화하는 툴체인으로서의 PHP 빌드.",
+        "활성화 시 `PHP_HOME`과 `PHPRC` 내보내기, `bin` 및 `sbin`의 `PATH` 추가.",
+        "활성 `php.ini` 경로와 Envis를 다른 파일로 지정할 수 있는 파일 선택기.",
+        "`memory_limit`, `upload_max_filesize`, `post_max_size`, `max_execution_time`, `date.timezone` 개요.",
+        "구문 강조가 적용된 읽기 전용 `php.ini` 소스 보기."
+      ],
+      "configuration": [
+        "`PHP_HOME`은 PHP 패키지 루트로 내보내지고, `PHPRC`는 기본 `php.ini`가 있을 때 내보내집니다.",
+        "Unix에서는 활성화 시 `bin`과 `sbin`을 `PATH`에 추가하고, Windows에서는 패키지 루트를 추가합니다.",
+        "기본 구성은 Unix에서 `etc/php.ini`, Windows에서 패키지 루트의 `php.ini`입니다.",
+        "선택한 파일은 환경의 서비스 메타데이터에 `PHP_INI`로 저장됩니다.",
+        "개요는 `memory_limit`, `upload_max_filesize`, `post_max_size`, `max_execution_time`, `date.timezone`을 읽습니다."
+      ],
+      "steps": [
+        "환경에 PHP를 추가하고 설치할 버전을 선택합니다.",
+        "`bin`과 `sbin`을 `PATH`에 추가하고 `PHP_HOME`과 `PHPRC`를 내보내도록 환경을 활성화합니다.",
+        "PHP 패널을 열어 활성 `php.ini` 경로를 확인합니다.",
+        "프로젝트가 사용자 정의 파일을 사용하면 선택기로 다른 `php.ini`를 고릅니다.",
+        "개요의 제한 값과 소스 탭의 원시 설정을 검토합니다."
+      ],
+      "notes": [
+        "PHP는 툴체인 전용입니다. 활성화해도 웹 서버나 장기 실행 프로세스가 시작되지 않습니다.",
+        "`PHPRC`는 패키지에 기본 `php.ini`가 있을 때만 내보내지며, 패널의 선택기가 읽을 파일을 변경합니다.",
+        "패널은 `php.ini` 값을 검토용으로 표시하며 메모리, 업로드, 시간대 제한을 변경하는 제어를 제공하지 않습니다."
+      ],
+      "faq": [
+        {
+          "question": "PHP를 활성화하면 서버가 시작되나요?",
+          "answer": "아니요. PHP는 툴체인 서비스입니다. 활성화 시 `bin`과 `sbin`을 `PATH`에 추가하고 `PHP_HOME`을, 기본 파일이 있으면 `PHPRC`를 내보냅니다. 시작, 중지, 재시작 제어는 없습니다."
+        },
+        {
+          "question": "Envis에서 `php.ini`의 `memory_limit` 같은 설정을 편집할 수 있나요?",
+          "answer": "아니요. Envis는 구성된 `php.ini`를 읽어 일반적인 제한 값과 원시 파일을 보여 주지만 편집은 패널 밖에서 합니다. 파일을 직접 변경한 뒤 패널을 다시 열어 새 값을 확인하세요."
+        },
+        {
+          "question": "Envis는 `php.ini` 파일을 어떻게 찾나요?",
+          "answer": "기본적으로 Unix에서는 PHP 패키지 내부의 `etc/php.ini`를, Windows에서는 패키지 루트의 `php.ini`를 사용합니다. 패널이 다른 파일을 가리키도록 할 수 있으며 선택한 경로는 `PHP_INI`로 저장됩니다."
+        }
+      ]
+    },
+    {
+      "slug": "rust",
+      "name": "Rust",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Rust 툴체인과 Cargo 환경 관리자",
+      "description": "Rust 툴체인을 설치하고 각 로컬 Envis 환경에 대해 `RUST_HOME`과 선택적 `CARGO_HOME` 저장소를 관리합니다. 툴체인과 Cargo 데이터를 환경별로 분리해 관리합니다.",
+      "h1": "구성 가능한 Cargo 저장소와 Rust 툴체인",
+      "lede": "Envis는 Rust 툴체인을 설치하고 환경에서 선택한 버전을 활성화합니다. 활성화 시 `RUST_HOME`을 내보내고 툴체인 바이너리를 `PATH`에 추가하며 선택적 `CARGO_HOME`을 적용합니다. 각 환경에서 다른 Rust 툴체인을 선택해 사용할 수 있습니다.",
+      "overview": [
+        "Envis는 Rust 툴체인을 services 폴더에 설치하고 환경에서 선택한 버전을 활성화합니다. 활성화 시 `RUST_HOME`을 내보내고 툴체인 `bin` 디렉터리를 `PATH`에 추가하여 터미널에서 `rustc`와 `cargo`를 사용할 수 있게 합니다.",
+        "기본적으로 Envis는 Cargo의 registry, 패키지 다운로드, 바이너리를 툴체인 옆의 `cargo` 폴더에 둡니다. 해당 데이터를 옮기려면 `CARGO_HOME`을 설정한 다음 변경 사항이 적용되도록 서비스를 다시 활성화하세요."
+      ],
+      "manages": [
+        "Rust 툴체인 버전: Envis의 services 폴더에 설치하고 환경별로 활성화합니다.",
+        "선택한 툴체인에서 설정되어 활성화 시 내보내지는 `RUST_HOME`.",
+        "선택적 사용자 정의 위치와 기본 Cargo 폴더를 갖는 `CARGO_HOME`.",
+        "툴체인 `bin` 디렉터리를 `PATH`에 추가하여 `rustc`와 `cargo`를 제공합니다.",
+        "Cargo `bin` 디렉터리를 `PATH`에 추가해 설치된 Cargo 도구를 찾을 수 있게 합니다."
+      ],
+      "configuration": [
+        "서비스가 활성화될 때 `RUST_HOME`이 내보내지고 툴체인 `bin` 디렉터리가 `PATH`에 추가됩니다.",
+        "`CARGO_HOME`은 기본적으로 툴체인의 `cargo` 폴더이며, 존재하지 않으면 Envis가 만듭니다.",
+        "사용자 정의 `CARGO_HOME`은 활성화 시 내보내지고 `bin` 디렉터리가 `PATH`에 추가됩니다.",
+        "`CARGO_HOME` 변경은 Rust 서비스를 다시 활성화한 후 적용됩니다.",
+        "Apply 버튼은 Cargo 경로를 저장하며, `RUST_HOME`은 패널에서 읽기 전용으로 유지됩니다."
+      ],
+      "steps": [
+        "환경에 Rust를 추가하고 설치할 툴체인 버전을 선택합니다.",
+        "`RUST_HOME`과 툴체인 `bin` 디렉터리를 사용할 수 있도록 환경을 활성화합니다.",
+        "필요하면 `CARGO_HOME`을 설정한 뒤 Apply를 클릭하고 서비스를 다시 활성화합니다.",
+        "환경 터미널에서 `rustc --version`과 `cargo --version`을 실행합니다."
+      ],
+      "notes": [
+        "활성화하려면 Rust 1.85.0 이상이 필요하며, 이전 툴체인은 edition 2024 호환성 메시지와 함께 거부됩니다.",
+        "`CARGO_HOME`은 Cargo의 registry 인덱스, 다운로드한 패키지, 바이너리를 저장하므로 이를 옮기면 새 Cargo 데이터가 저장되는 위치가 바뀝니다.",
+        "`RUST_HOME`은 패널에서 읽기 전용이며 값은 설치된 툴체인 버전에서 나옵니다.",
+        "패널은 `RUST_HOME`과 `CARGO_HOME`을 표시하며, 툴체인 버전은 환경 터미널에서 `rustc --version`과 `cargo --version`으로 확인하세요."
+      ],
+      "faq": [
+        {
+          "question": "Cargo 홈 디렉터리를 사용자 정의할 수 있나요?",
+          "answer": "네. `CARGO_HOME` 필드에 경로를 입력하고 Apply를 클릭하세요. 해당 경로가 `CARGO_HOME`으로 내보내지고 `bin` 디렉터리가 `PATH`에 추가됩니다. 변경 사항을 적용하려면 Rust 서비스를 다시 활성화하세요."
+        },
+        {
+          "question": "이전 Rust 툴체인에서 활성화가 실패하는 이유는 무엇인가요?",
+          "answer": "Envis는 edition 2024 종속성 지원 때문에 활성화에 Rust 1.85.0 이상이 필요합니다. 더 낮은 버전은 서비스를 활성화하기 전에 업그레이드하라는 메시지를 반환합니다."
+        },
+        {
+          "question": "RUST_HOME과 CARGO_HOME의 차이는 무엇인가요?",
+          "answer": "`RUST_HOME`은 활성화 시 내보내지는 설치된 툴체인 홈입니다. `CARGO_HOME`은 Cargo가 registry 인덱스, 다운로드한 패키지, 바이너리를 저장하는 위치를 제어합니다. 둘 다 터미널 환경으로 내보내집니다."
+        }
+      ]
+    },
+    {
+      "slug": "nasm",
+      "name": "NASM",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "NASM 어셈블러 툴체인",
+      "description": "NASM 어셈블러 버전을 설치하고 환경별로 활성화합니다. 툴체인이므로 활성화 시 NASM 바이너리 경로만 `PATH`에 추가합니다. 각 환경에서 어셈블러 버전을 분리해 사용할 수 있습니다.",
+      "h1": "Envis 환경의 NASM 어셈블러 버전",
+      "lede": "Envis는 NASM 버전을 설치하고 환경에서 선택한 어셈블러를 활성화합니다. NASM은 툴체인 서비스로 시작할 데몬이 없으며, 활성화 시 `PATH`에 바이너리 경로를 추가합니다. 버전을 추가할 때 선택하고 환경을 활성화하면 터미널에서 바로 nasm을 사용할 수 있습니다.",
+      "overview": [
+        "NASM은 Envis의 어셈블러 툴체인입니다. 서비스를 추가할 때 NASM 버전을 선택·설치한 뒤 활성화하면 환경의 `PATH`에 NASM 바이너리 경로가 추가됩니다.",
+        "관리할 장기 실행 프로세스, 포트, 구성 파일이 없습니다. NASM 패널은 설치된 툴체인을 확인하고 현재 버전을 표시하며, 활성화된 환경 터미널에서 `nasm`을 사용하세요."
+      ],
+      "manages": [
+        "NASM 어셈블러 버전: Add Service 중 빌드를 선택하고 설치합니다.",
+        "선택한 NASM 버전 활성화: `PATH`에 바이너리 경로를 추가합니다.",
+        "현재 NASM 버전을 표시하고 툴체인 동작을 설명하는 패널 상태 카드.",
+        "장기 실행 프로세스가 없으므로 시작, 중지, 재시작 상태가 없습니다."
+      ],
+      "configuration": [
+        "활성화 시 NASM 바이너리 디렉터리를 `PATH`에 추가하며 다른 환경 변수는 관리하지 않습니다.",
+        "NASM에는 Envis가 관리하는 구성 파일이나 설정이 없으며 명령줄 옵션은 사용자가 제공합니다.",
+        "패널은 현재 환경에 기록된 NASM 버전을 표시합니다."
+      ],
+      "steps": [
+        "환경에 NASM을 추가하고 설치할 버전을 선택합니다.",
+        "NASM 바이너리 경로가 `PATH`에 추가되도록 환경을 활성화합니다.",
+        "NASM 패널을 열어 설치된 버전을 확인합니다.",
+        "환경 터미널에서 `nasm -v`를 실행하여 활성 어셈블러를 확인합니다."
+      ],
+      "notes": [
+        "NASM은 툴체인 서비스입니다. Envis는 백그라운드 프로세스를 시작하지 않으며 시작·중지 제어를 제공하지 않습니다.",
+        "패널은 설치된 버전 외에 설정을 노출하지 않으며, 어셈블할 때 NASM 명령줄 옵션을 사용하세요.",
+        "NASM 버전은 서비스를 추가할 때 선택되며, 패널은 버전을 전환하지 않고 해당 버전을 보고합니다."
+      ],
+      "faq": [
+        {
+          "question": "NASM을 활성화하면 프로세스가 시작되나요?",
+          "answer": "아니요. NASM은 어셈블러 툴체인입니다. 활성화 시 NASM 바이너리 경로를 `PATH`에 추가하며 데몬, 리스너, 시작·중지 제어는 없습니다."
+        },
+        {
+          "question": "활성 NASM 버전은 어떻게 확인하나요?",
+          "answer": "NASM 패널을 여세요. 현재 환경의 서비스 항목에 저장된 버전이 표시됩니다. 서비스를 활성화한 후 환경 터미널에서 `nasm -v`를 실행할 수도 있습니다."
+        },
+        {
+          "question": "Envis는 NASM 환경 변수를 설정하나요?",
+          "answer": "아니요. NASM에는 Envis가 관리하는 환경 변수가 없습니다. 활성화 시 NASM 바이너리 디렉터리를 `PATH`에 추가할 뿐이며, 홈이나 구성 변수를 내보내는 서비스와 다릅니다."
+        }
+      ]
+    },
+    {
+      "slug": "go",
+      "name": "Go",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "Go 툴체인 환경 관리자",
+      "description": "Go 버전을 설치하고 `PATH`에 Go 바이너리 디렉터리를 추가하며 선택한 환경의 활성화 시 `GOROOT`를 내보냅니다. 여러 Go 버전을 환경별로 분리해 예측 가능하게 사용합니다.",
+      "h1": "환경별 Go 버전과 GOROOT",
+      "lede": "Envis는 Go 툴체인을 설치하고 환경별로 선택한 버전을 활성화합니다. 활성화 시 `go`와 `gofmt`를 `PATH`에 추가하고 `GOROOT`를 내보내 여러 Go 버전이 예측 가능하게 유지됩니다. Go 패널은 설치 위치와 바이너리 경로를 요약해 보여 줍니다.",
+      "overview": [
+        "Envis는 Go 버전을 services 폴더에 설치하고 환경에서 선택한 버전을 활성화합니다. 활성화 시 Go `bin` 디렉터리를 `PATH`에 추가하고 `GOROOT`를 내보내며, Go는 실행 파일 위치에서도 루트를 찾습니다.",
+        "Go 패널은 선택한 버전, 설치 디렉터리, `go` 및 `gofmt` 실행 파일, 설치 폴더를 여는 바로 가기를 표시합니다. 장기 실행 프로세스나 서비스별 구성 파일은 없습니다."
+      ],
+      "manages": [
+        "Envis의 services 폴더에 설치되고 환경별로 선택되는 Go 버전.",
+        "`go`와 `gofmt` 바이너리는 툴체인의 `bin` 디렉터리 아래에 있습니다.",
+        "각 버전을 명확하게 하기 위해 활성화 시 내보내지는 `GOROOT`.",
+        "환경이 활성화된 동안 `PATH`에 있는 Go 바이너리 디렉터리.",
+        "설치 폴더 바로 가기와 버전, 바이너리, `gofmt` 경로 요약."
+      ],
+      "configuration": [
+        "활성화 시 `GOROOT`가 내보내지고 Go `bin` 디렉터리가 `PATH`에 추가됩니다.",
+        "Go는 실행 파일 위치에서 루트를 찾지만 Envis는 버전 전환을 위해 `GOROOT`를 계속 내보냅니다.",
+        "Go 패널에는 구성 필드가 없으며 버전과 경로를 표시하고 활성화 내보내기에 의존합니다.",
+        "Go 패널에는 `GOPATH`, `GOBIN`, 모듈 프록시 설정이 노출되지 않습니다."
+      ],
+      "steps": [
+        "환경에 Go를 추가하고 설치할 버전을 선택합니다.",
+        "Go `bin` 디렉터리가 `PATH`에 있고 `GOROOT`가 설정되도록 환경을 활성화합니다.",
+        "Go 패널을 열어 설치 디렉터리와 `go` 및 `gofmt` 경로를 확인합니다.",
+        "환경 터미널에서 `go version`과 `gofmt -h`를 실행합니다."
+      ],
+      "notes": [
+        "Go는 툴체인 서비스입니다. 활성화 시 `PATH`에 바이너리를 추가하지만 서버나 백그라운드 프로세스를 시작하지 않습니다.",
+        "`GOROOT`는 `go`가 자체 위치에서 루트를 찾을 수 있지만 버전 전환을 명시적으로 유지하기 위해 내보냅니다.",
+        "Go 패널은 읽기 전용이며 선택한 버전과 경로를 표시하고 Open folder 작업을 제공합니다."
+      ],
+      "faq": [
+        {
+          "question": "Go가 루트를 찾을 수 있는데도 Envis가 GOROOT를 설정해야 하나요?",
+          "answer": "Go는 실행 파일 경로에서 루트를 추론할 수 있지만, Envis는 설치된 Go 버전 간 전환을 명시적이고 예측 가능하게 하기 위해 활성화 시 `GOROOT`를 내보냅니다."
+        },
+        {
+          "question": "패널에서 GOPATH나 Go 모듈을 관리할 수 있나요?",
+          "answer": "아니요. Go 패널은 툴체인 버전과 경로를 보고하며 `GOPATH`, `GOBIN`, 모듈 프록시 설정을 노출하지 않습니다. 해당 설정은 셸이나 프로젝트 구성에서 설정하세요."
+        },
+        {
+          "question": "활성화 시 PATH에 무엇이 추가되나요?",
+          "answer": "활성화 시 Go 툴체인의 `bin` 디렉터리를 추가하며 여기에는 `go`와 `gofmt`가 들어 있고, `GOROOT`를 내보냅니다. Go는 툴체인 서비스이므로 시작·중지 단계가 없습니다."
+        }
+      ]
+    },
+    {
+      "slug": "csharp",
+      "name": "C# / .NET",
+      "category": "Languages",
+      "kind": "Toolchain",
+      "metaTitle": "C# / .NET SDK 환경 관리자",
+      "description": ".NET SDK 버전을 설치하고 설치 및 SDK 디렉터리를 관리하며 각 환경의 활성화 시 `DOTNET_ROOT`를 내보냅니다. .NET SDK 설정을 환경별로 분리해 사용할 수 있으며, 패널에서 설치 경로를 확인할 수 있습니다.",
+      "h1": "DOTNET_ROOT와 C# 및 .NET SDK 버전",
+      "lede": "Envis는 .NET SDK를 설치하고 환경별로 선택한 버전을 활성화합니다. 활성화 시 SDK 패키지 루트를 `PATH`에 추가하고 `DOTNET_ROOT`를 내보내 `dotnet` CLI와 도구가 같은 런타임을 사용하게 합니다. 패널에서 설치 경로와 SDK 디렉터리를 확인할 수 있습니다.",
+      "overview": [
+        "Envis는 .NET SDK 버전을 services 폴더에 설치하고 환경에서 선택한 버전을 활성화합니다. 활성화 시 `dotnet`이 있는 패키지 루트를 `PATH`에 추가하고 `DOTNET_ROOT`를 내보냅니다.",
+        "C# / .NET 패널은 SDK 버전, 설치 디렉터리, `dotnet` 실행 파일, `sdk` 하위 디렉터리를 표시합니다. Open install folder 작업을 제공하며 시작할 장기 실행 프로세스는 없습니다."
+      ],
+      "manages": [
+        "Envis의 services 폴더 아래에 설치되고 환경별로 선택되는 .NET SDK 버전.",
+        "설치된 패키지 내부의 `dotnet` 실행 파일과 `sdk` 디렉터리.",
+        "앱 호스트와 도구가 같은 런타임을 확인하도록 활성화 시 내보내지는 `DOTNET_ROOT`.",
+        "환경이 활성화된 동안 `PATH`에 있는 패키지 루트로, `dotnet` CLI를 노출합니다.",
+        "선택한 SDK의 버전 및 경로 요약과 Open install folder 작업."
+      ],
+      "configuration": [
+        "`DOTNET_ROOT`는 활성화 시 내보내지며 `dotnet`도 들어 있는 패키지 루트를 가리킵니다.",
+        "패키지 루트가 `PATH`에 추가되므로 `dotnet`, `dotnet build`, SDK 도구가 이 버전으로 연결됩니다.",
+        "C# / .NET 패널에는 편집 가능한 필드가 없으며 선택한 버전, 설치 디렉터리, 바이너리, SDK 디렉터리를 보고합니다.",
+        "패널은 SDK 디렉터리를 패키지의 `sdk` 하위 디렉터리로 보고합니다."
+      ],
+      "steps": [
+        "환경에 C# / .NET을 추가하고 설치할 SDK 버전을 선택합니다.",
+        "패키지 루트가 `PATH`에 있고 `DOTNET_ROOT`가 설정되도록 환경을 활성화합니다.",
+        "C# / .NET 패널을 열어 설치 디렉터리와 `sdk` 경로를 확인합니다.",
+        "환경 터미널에서 `dotnet --version`과 `dotnet --list-sdks`를 실행합니다."
+      ],
+      "notes": [
+        ".NET은 툴체인 서비스입니다. 활성화해도 서버나 백그라운드 프로세스가 시작되지 않습니다.",
+        "`DOTNET_ROOT`는 패키지 루트를 가리키며, SDK는 패널이 보고하는 `sdk` 디렉터리 아래에 있습니다.",
+        "패널은 읽기 전용이며 선택한 버전과 경로를 보고하고 Open install folder 작업을 제공합니다."
+      ],
+      "faq": [
+        {
+          "question": "DOTNET_ROOT는 무엇에 사용되나요?",
+          "answer": "`DOTNET_ROOT`는 앱 호스트와 .NET 도구에 런타임 위치를 알려 줍니다. Envis는 이를 SDK 패키지 루트로 지정하고 활성화 시 내보내어 `dotnet`과 환경에서 실행한 도구가 같은 런타임을 찾게 합니다."
+        },
+        {
+          "question": "Envis는 .NET SDK를 어디에 설치하나요?",
+          "answer": "각 SDK 버전은 자체 버전 디렉터리 아래의 Envis services 폴더에 다운로드됩니다. 패널은 해당 설치 디렉터리, `dotnet` 실행 파일, `sdk` 하위 디렉터리를 표시합니다."
+        },
+        {
+          "question": "C# / .NET 패널은 프로세스를 시작하나요?",
+          "answer": "아니요. 이 서비스는 툴체인입니다. 활성화 시 패키지 루트를 `PATH`에 추가하고 `DOTNET_ROOT`를 내보냅니다. 이후 환경 터미널에서 `dotnet`을 사용하며 시작·중지 제어는 없습니다."
+        }
+      ]
+    }
+  ]
+}

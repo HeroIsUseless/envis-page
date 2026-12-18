@@ -133,7 +133,7 @@ export function NodejsArticle({ locale }: { locale: Locale }) {
             <section>
               <h2>Related guides</h2>
               <ul>
-                <li><Link href="/services/nodejs/">Node.js service page</Link></li>
+                <li><Link href="/en/services/nodejs/">Node.js service page</Link></li>
                 <li><Link href="/guides/corepack/">Corepack: manage pnpm and Yarn with Node.js</Link></li>
                 <li><Link href="/guides/npm-registry/">npm registry and global prefix</Link></li>
                 <li><Link href="/versions/nodejs-14-apple-silicon/">Node.js 14 on Apple Silicon</Link></li>

@@ -1,0 +1,612 @@
+{
+  "services": [
+    {
+      "slug": "mysql",
+      "name": "MySQL",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Gestionnaire d'environnements MySQL",
+      "description": "Initialisez et exécutez MySQL par environnement, puis gérez les bases de données, les utilisateurs et les privilèges par base depuis un seul panneau.",
+      "h1": "Gérer MySQL dans un environnement Envis",
+      "lede": "Créez une instance MySQL isolée pour un environnement, initialisez-la avec un mot de passe root et contrôlez le serveur sans quitter Envis. Le panneau ajoute des outils de base de données, d'utilisateurs et de privilèges une fois le service démarré.",
+      "overview": [
+        "MySQL dans Envis est un service exécutable limité à un environnement. Le panneau initialise une instance neuve, démarre et arrête le serveur, et lit la configuration active pour que vous puissiez vérifier le port, le répertoire de données et l'adresse d'écoute.",
+        "Une fois le serveur démarré, le même panneau liste les bases de données et les tables, crée des bases de données et des utilisateurs, et modifie les privilèges par base. Il expose aussi le client MySQL et une action de réinitialisation qui reconstruit l'instance de zéro."
+      ],
+      "manages": [
+        "Initialiser MySQL avec un mot de passe root, un port et une adresse d'écoute, avec un accès local uniquement par défaut.",
+        "Démarrer, arrêter et redémarrer le serveur, avec interrogation de l'état dans le panneau du service.",
+        "Afficher le chemin du fichier de configuration et une vue du répertoire de données, du fichier de journal, de l'hôte et du port.",
+        "Lister les bases de données, les développer pour inspecter les tables et créer de nouvelles bases pendant que le service est en cours d'exécution.",
+        "Créer des utilisateurs de base de données, modifier leurs privilèges et supprimer des utilisateurs depuis la section de gestion des utilisateurs.",
+        "Ouvrir le client MySQL ou réinitialiser l'installation depuis la section des autres opérations."
+      ],
+      "configuration": [
+        "Le service utilise un fichier `my.cnf` ; sélectionnez un autre chemin de fichier de configuration lorsque l'environnement a besoin d'une autre configuration.",
+        "La vue d'ensemble de la configuration affiche le répertoire de données, le fichier de journal, l'hôte d'écoute et le port actif depuis ce fichier.",
+        "Le mot de passe root enregistré à l'initialisation est stocké avec l'environnement et peut être révélé dans le panneau.",
+        "Les privilèges des utilisateurs sont modifiés par base de données, avec `SELECT` pour l'accès en lecture ou `ALL PRIVILEGES` pour l'accès en lecture et en écriture.",
+        "L'initialisation et la réinitialisation acceptent tous deux un nouveau mot de passe root, un port et une adresse d'écoute ; n'utilisez `0.0.0.0` que si l'accès distant est souhaité."
+      ],
+      "steps": [
+        "Ajoutez MySQL à un environnement et activez le service.",
+        "Lancez l'initialisation et choisissez le mot de passe root, le port et l'adresse d'écoute.",
+        "Démarrez le serveur, puis utilisez les sections de bases de données et d'utilisateurs pour créer des objets et des privilèges.",
+        "Ouvrez le client MySQL pour les requêtes SQL que le panneau ne couvre pas.",
+        "Arrêtez le serveur avant de le réinitialiser si vous voulez reconstruire l'instance."
+      ],
+      "notes": [
+        "La réinitialisation supprime les données, fichiers de configuration et utilisateurs existants avant de réinitialiser, elle ne peut donc pas récupérer le contenu précédent.",
+        "Le service doit être arrêté pour que le panneau accepte une réinitialisation ; les instances en cours d'exécution sont refusées.",
+        "Les bases de données et les utilisateurs ne sont gérés que lorsque le serveur est démarré et initialisé.",
+        "Le comportement d'écoute par défaut est limité au local ; définir l'adresse d'écoute à `0.0.0.0` expose MySQL aux connexions distantes."
+      ],
+      "faq": [
+        {
+          "question": "Que fait la réinitialisation de MySQL ?",
+          "answer": "La réinitialisation supprime toutes les données, fichiers de configuration et informations utilisateur existants, puis réinitialise l'instance avec le nouveau mot de passe root que vous fournissez. Arrêtez d'abord le serveur ; Envis refuse une réinitialisation pendant que MySQL est en cours d'exécution."
+        },
+        {
+          "question": "Comment me connecter depuis une autre machine ?",
+          "answer": "Lors de l'initialisation, définissez l'adresse d'écoute à `0.0.0.0` au lieu de la valeur par défaut limitée au local, puis connectez-vous avec le port configuré et les identifiants root ou utilisateur. Envis écoute par défaut sur l'hôte local, donc les connexions distantes échouent tant que vous n'avez pas modifié cette option."
+        },
+        {
+          "question": "Puis-je exécuter du SQL arbitraire depuis le panneau ?",
+          "answer": "Le panneau crée des bases de données et des utilisateurs et liste les tables, mais il ne fournit pas d'éditeur de requêtes général. Utilisez l'action du client MySQL pour ouvrir une session client, puis exécutez les instructions contre l'instance de l'environnement."
+        }
+      ]
+    },
+    {
+      "slug": "mariadb",
+      "name": "MariaDB",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Gestionnaire d'environnements MariaDB",
+      "description": "Initialisez et exécutez MariaDB par environnement, avec des outils pour ses bases de données, ses utilisateurs, ses privilèges et sa configuration.",
+      "h1": "Gérer MariaDB dans un environnement Envis",
+      "lede": "Exécutez un serveur MariaDB dans un environnement, initialisez-le avec son propre mot de passe root et gérez bases de données et utilisateurs depuis le panneau. Les détails de configuration et le flux de réinitialisation restent liés à l'environnement.",
+      "overview": [
+        "MariaDB est un service exécutable qu'Envis installe par environnement. Le panneau initialise le répertoire de données et le compte root, contrôle le démarrage, l'arrêt et le redémarrage, et indique la configuration enregistrée et les détails de connexion.",
+        "La section des bases de données liste les bases de données et les tables et peut en créer ; la section des utilisateurs crée des comptes et attribue des privilèges par base. Une action client et une action de réinitialisation couvrent les requêtes et les reconstructions."
+      ],
+      "manages": [
+        "Initialiser MariaDB avec un mot de passe root, un port et une adresse d'écoute, avec un accès local uniquement par défaut.",
+        "Démarrer, arrêter et redémarrer le serveur et suivre son état d'exécution dans le panneau.",
+        "Afficher le chemin du fichier de configuration ainsi que le répertoire de données, le fichier de journal, l'hôte et le port.",
+        "Parcourir les bases de données et les tables et créer de nouvelles bases pendant que MariaDB est en cours d'exécution.",
+        "Créer des utilisateurs, modifier leurs privilèges par base et supprimer des utilisateurs de la liste.",
+        "Ouvrir le client MariaDB et réinitialiser l'instance lorsque vous avez besoin d'un répertoire de données propre."
+      ],
+      "configuration": [
+        "L'environnement stocke un fichier de configuration `my.cnf` ; choisissez un autre chemin de fichier dans la section de configuration.",
+        "La vue d'ensemble indique le répertoire de données, le fichier de journal, l'hôte d'écoute et le port extraits du fichier sélectionné.",
+        "Le mot de passe root saisi à l'initialisation est stocké dans les métadonnées de service pour référence ultérieure.",
+        "Les privilèges sont attribués par base de données sous la forme `SELECT` ou `ALL PRIVILEGES`, correspondant à l'accès en lecture et en lecture/écriture.",
+        "L'initialisation et la réinitialisation acceptent un port et une adresse d'écoute, afin qu'une autre instance puisse éviter les conflits de ports."
+      ],
+      "steps": [
+        "Ajoutez MariaDB à un environnement et activez le service.",
+        "Initialisez MariaDB avec un mot de passe root et, éventuellement, un port et une adresse d'écoute.",
+        "Démarrez le serveur, puis créez des bases de données et des utilisateurs et ajustez leurs privilèges.",
+        "Ouvrez le client MariaDB pour des requêtes interactives au-delà des actions de gestion du panneau.",
+        "Arrêtez le serveur avant de le réinitialiser pour une reconstruction propre."
+      ],
+      "notes": [
+        "L'installation, les données et la configuration de MariaDB restent dans l'environnement, séparées des autres bases de données.",
+        "La réinitialisation efface les données, la configuration et les utilisateurs avant de réinitialiser et est irréversible.",
+        "Le serveur doit être arrêté pour que l'action de réinitialisation soit acceptée.",
+        "Comme pour MySQL, l'accès local uniquement est la valeur par défaut ; l'accès distant nécessite une adresse d'écoute non locale."
+      ],
+      "faq": [
+        {
+          "question": "En quoi MariaDB diffère-t-il de MySQL dans Envis ?",
+          "answer": "Ce sont tous deux des services de base de données exécutables avec initialisation, contrôles du serveur et privilèges utilisateur par base. Dans Envis, chacun fonctionne à partir de sa propre installation et configuration liées à l'environnement, afin que les deux puissent être utilisés côte à côte sans partager de répertoires de données."
+        },
+        {
+          "question": "Que fait la réinitialisation de MariaDB ?",
+          "answer": "La réinitialisation supprime les données, fichiers de configuration et utilisateurs existants, puis réinitialise l'instance MariaDB de l'environnement avec le nouveau mot de passe root et les paramètres de connexion que vous fournissez. Arrêtez le serveur avant de confirmer la réinitialisation."
+        },
+        {
+          "question": "Puis-je modifier l'accès d'un utilisateur plus tard ?",
+          "answer": "Oui. La gestion des utilisateurs permet de modifier les comptes existants, et les privilèges sont remplacés par base de données par `SELECT` ou `ALL PRIVILEGES` ; la boîte de dialogue de modification écrit l'ensemble complet des nouveaux privilèges pour cet utilisateur."
+        }
+      ]
+    },
+    {
+      "slug": "postgresql",
+      "name": "PostgreSQL",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Gestionnaire d'environnements PostgreSQL",
+      "description": "Initialisez et exécutez PostgreSQL par environnement, puis gérez les bases de données, les rôles, les privilèges par base et la configuration.",
+      "h1": "Gérer PostgreSQL dans un environnement Envis",
+      "lede": "Donnez à un environnement son propre cluster PostgreSQL, son mot de passe superutilisateur et son ensemble de rôles. Le panneau initialise et contrôle le serveur, puis vous permet de créer des bases, d'accorder des privilèges aux rôles et d'inspecter la configuration.",
+      "overview": [
+        "PostgreSQL est un service exécutable. Le panneau crée les fichiers de configuration, le répertoire de données et le cluster de bases de données lors de l'initialisation, puis démarre, arrête et redémarre le serveur tout en suivant son état.",
+        "La gestion des bases de données liste les bases de données et les tables et crée des bases ; la gestion des rôles crée des rôles de connexion et attribue des privilèges de lecture ou de lecture/écriture par base. Un client `psql` et une opération de réinitialisation complètent le flux de travail."
+      ],
+      "manages": [
+        "Initialiser PostgreSQL avec un mot de passe superutilisateur, un port et une adresse d'écoute, avec un accès local par défaut.",
+        "Démarrer, arrêter et redémarrer le cluster et lire son état depuis la carte de contrôle du service.",
+        "Afficher le fichier de configuration, le répertoire de données, le fichier de journal, l'hôte et le port du cluster.",
+        "Lister les bases de données et les tables, et créer de nouvelles bases pendant que le serveur est en cours d'exécution.",
+        "Créer des rôles, modifier les privilèges par base et supprimer des rôles depuis la gestion des rôles.",
+        "Ouvrir le client `psql` pour le travail SQL ou réinitialiser le cluster pour le reconstruire."
+      ],
+      "configuration": [
+        "Le cluster lit le fichier `postgresql.conf` dans son répertoire de données ; le panneau vous permet de sélectionner le fichier de configuration qu'il affiche.",
+        "La vue d'ensemble de la configuration résume le répertoire de données, le fichier de journal, l'hôte d'écoute et le port lus dans ce fichier.",
+        "Les privilèges des rôles sont définis par base de données en lecture (`SELECT`) ou en lecture/écriture (`ALL PRIVILEGES`).",
+        "Le mot de passe superutilisateur saisi à l'initialisation est conservé dans les métadonnées de service et affiché dans la gestion des rôles.",
+        "L'initialisation et la réinitialisation demandent un mot de passe superutilisateur, un port et une adresse d'écoute pour le nouveau cluster."
+      ],
+      "steps": [
+        "Ajoutez PostgreSQL à un environnement et activez le service.",
+        "Initialisez le cluster et définissez le mot de passe superutilisateur, le port et l'adresse d'écoute.",
+        "Démarrez le serveur et créez des bases de données depuis la gestion des bases de données.",
+        "Créez des rôles de connexion et attribuez des privilèges de lecture ou de lecture/écriture sur les bases de données dont ils ont besoin.",
+        "Utilisez le client `psql` pour les requêtes qui dépassent les actions de liste et de création du panneau."
+      ],
+      "notes": [
+        "La réinitialisation supprime toutes les données, fichiers de configuration et rôles existants avant de réinitialiser le cluster.",
+        "PostgreSQL doit être arrêté pour que le panneau accepte une réinitialisation ; les clusters en cours d'exécution sont refusés.",
+        "Les privilèges des rôles sont remplacés par base de données lorsque la boîte de dialogue de modification est enregistrée, et non fusionnés.",
+        "L'écoute locale uniquement est la valeur par défaut ; n'utilisez `0.0.0.0` que si le cluster doit accepter les connexions distantes."
+      ],
+      "faq": [
+        {
+          "question": "Qu'est-ce qui est initialisé lors de la première utilisation ?",
+          "answer": "Envis crée les fichiers de configuration PostgreSQL, le répertoire de données et le cluster de bases de données, avec le mot de passe superutilisateur que vous fournissez. L'initialisation enregistre aussi le port et l'adresse d'écoute que le cluster doit utiliser au démarrage."
+        },
+        {
+          "question": "Comment fonctionnent les privilèges des rôles ?",
+          "answer": "Chaque rôle reçoit une entrée de privilèges distincte par base de données. Le panneau propose un accès en lecture avec `SELECT` ou en lecture/écriture avec `ALL PRIVILEGES`, et l'enregistrement de la boîte de dialogue de modification remplace l'ensemble des privilèges existants du rôle."
+        },
+        {
+          "question": "Comment exécuter des requêtes SQL ?",
+          "answer": "La section des bases de données liste les bases de données et les tables et peut en créer, mais il n'y a pas d'éditeur SQL général. Utilisez l'action du client `psql` pour ouvrir une session sur le cluster de l'environnement et y exécuter vos requêtes."
+        }
+      ]
+    },
+    {
+      "slug": "mongodb",
+      "name": "MongoDB",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Gestionnaire d'environnements MongoDB",
+      "description": "Initialisez et exécutez un MongoDB local avec une sécurité par keyfile, bases de données, collections, utilisateurs et un ensemble de réplicas optionnel.",
+      "h1": "Gérer MongoDB dans un environnement Envis",
+      "lede": "Exécutez un serveur MongoDB limité à un environnement, avec sa propre configuration, son répertoire de données, son keyfile et son compte administrateur. Le panneau contrôle le processus et ajoute des actions pour les bases de données, collections, utilisateurs et outils.",
+      "overview": [
+        "MongoDB est un service exécutable. La première initialisation crée le fichier de configuration, le répertoire de données, le keyfile et le compte administrateur ; le panneau démarre ensuite, arrête et redémarre `mongod` et indique son état.",
+        "La section des données liste les bases de données et les collections et peut en créer. La gestion des utilisateurs crée des comptes avec des rôles par base, tandis que les outils ouvrent MongoDB Compass ou Mongo Shell et qu'une action de réinitialisation reconstruit l'instance."
+      ],
+      "manages": [
+        "Initialiser MongoDB avec un nom d'utilisateur et un mot de passe administrateur, des chemins de données, un keyfile et un ensemble de réplicas optionnel.",
+        "Démarrer, arrêter et redémarrer `mongod` et suivre l'état d'exécution dans le panneau du service.",
+        "Afficher le chemin du fichier de configuration, le répertoire de données, le fichier de journal, l'adresse d'écoute et le port.",
+        "Lister les bases de données et les collections et créer de nouvelles bases pendant que le serveur est en cours d'exécution.",
+        "Créer des utilisateurs, définir des rôles de lecture ou de lecture/écriture par base, modifier les autorisations et supprimer des utilisateurs.",
+        "Ouvrir MongoDB Compass ou Mongo Shell, et réinitialiser l'installation lorsqu'une instance propre est nécessaire."
+      ],
+      "configuration": [
+        "Le service lit `mongod.conf` ; choisissez le chemin du fichier de configuration et consultez sa vue d'ensemble ou sa source YAML.",
+        "L'initialisation crée le répertoire de données, le keyfile et le compte administrateur, avec le port et l'adresse d'écoute dans les options avancées.",
+        "Une option d'ensemble de réplicas peut être activée lors de l'initialisation ; elle est décrite comme généralement inutile pour le développement local.",
+        "Les rôles utilisateur sont attribués par base de données en tant que Read ou ReadWrite, et la boîte de dialogue de modification remplace l'ensemble des rôles enregistrés.",
+        "Le nom d'utilisateur et le mot de passe administrateur sont stockés avec l'environnement, afin que le panneau puisse étiqueter et gérer le compte administrateur."
+      ],
+      "steps": [
+        "Ajoutez MongoDB à un environnement et activez le service.",
+        "Lancez l'initialisation et choisissez les identifiants administrateur, le port, l'IP d'écoute et l'option d'ensemble de réplicas.",
+        "Démarrez `mongod`, puis créez des bases de données et des utilisateurs selon vos besoins.",
+        "Utilisez MongoDB Compass ou Mongo Shell pour inspecter et interroger les données en dehors du panneau.",
+        "Arrêtez le serveur avant de le réinitialiser pour une réinitialisation propre."
+      ],
+      "notes": [
+        "La réinitialisation supprime les données, fichiers de configuration et utilisateurs avant de réinitialiser et est irréversible.",
+        "MongoDB doit être arrêté avant une réinitialisation ; le panneau refuse l'action pendant que `mongod` s'exécute.",
+        "MongoDB Compass n'est pas fourni avec le service ; le panneau ouvre l'application Compass installée avec la connexion configurée.",
+        "L'activation d'un ensemble de réplicas est optionnelle ; le panneau d'initialisation note qu'un échec ne rend pas le service inutilisable."
+      ],
+      "faq": [
+        {
+          "question": "Que crée l'initialisation de MongoDB ?",
+          "answer": "L'initialisation crée le fichier de configuration, le répertoire de données, le keyfile de sécurité et le compte administrateur avec les identifiants que vous saisissez. Elle peut aussi initialiser un ensemble de réplicas si vous activez cette option avancée."
+        },
+        {
+          "question": "Où se trouvent les données, les journaux et la configuration de MongoDB ?",
+          "answer": "La vue d'ensemble de la configuration du panneau affiche le répertoire de données, le fichier de journal, l'adresse d'écoute et le port, et le chemin du fichier de configuration est modifiable au-dessus. Utilisez l'onglet source pour lire le `mongod.conf` sélectionné sans quitter l'environnement."
+        },
+        {
+          "question": "Ai-je besoin d'un ensemble de réplicas pour le développement local ?",
+          "answer": "Non. Le panneau présente l'ensemble de réplicas comme un paramètre avancé optionnel pour la redondance et la haute disponibilité, et note que le développement local n'en a généralement pas besoin. L'initialisation peut tout de même réussir si la configuration de l'ensemble de réplicas échoue."
+        }
+      ]
+    },
+    {
+      "slug": "redis",
+      "name": "Redis",
+      "category": "Databases",
+      "kind": "Runnable",
+      "metaTitle": "Gestionnaire d'environnements Redis",
+      "description": "Initialisez et exécutez Redis par environnement, avec une protection par mot de passe optionnelle et des bascules de persistance RDB ou AOF.",
+      "h1": "Gérer Redis dans un environnement Envis",
+      "lede": "Démarrez un serveur Redis limité à un environnement, avec son propre port, son adresse d'écoute et un mot de passe optionnel. Le panneau contrôle le processus, lit le fichier de configuration et ouvre un client Redis pour le travail interactif.",
+      "overview": [
+        "Redis est un service exécutable. Le panneau initialise son fichier de configuration, puis démarre, arrête et redémarre le serveur. L'initialisation accepte un port, une adresse d'écoute, un mot de passe optionnel et des paramètres de persistance RDB ou AOF.",
+        "La section de configuration lit le fichier actif et résume le répertoire de données, le fichier de journal, l'adresse d'écoute et le port. Une action de CLI Redis ouvre un client, et une action de réinitialisation supprime et reconstruit la configuration et les données Redis."
+      ],
+      "manages": [
+        "Initialiser Redis avec un port, une adresse d'écoute, un mot de passe optionnel et des choix de persistance RDB ou AOF.",
+        "Démarrer, arrêter et redémarrer le serveur une fois l'initialisation terminée.",
+        "Afficher le fichier de configuration ainsi que le répertoire de données, le fichier de journal, l'adresse d'écoute et le port.",
+        "Ouvrir une session client Redis sur l'instance en cours depuis la section des outils de gestion.",
+        "Réinitialiser l'installation pour supprimer les données et les fichiers de configuration, puis repartir de zéro."
+      ],
+      "configuration": [
+        "Le service lit son fichier de configuration Redis ; choisissez le chemin du fichier et parcourez la vue d'ensemble ou l'onglet source.",
+        "La persistance RDB et AOF est sélectionnée lors de l'initialisation et stockée dans la configuration.",
+        "Le panneau indique le répertoire de données, le fichier de journal, l'adresse d'écoute et le port extraits de la configuration.",
+        "L'initialisation et la réinitialisation acceptent toutes deux le port, l'adresse d'écoute, le mot de passe et les bascules de persistance pour l'instance reconstruite."
+      ],
+      "steps": [
+        "Ajoutez Redis à un environnement et activez le service.",
+        "Initialisez Redis avec un port, une adresse d'écoute, un mot de passe optionnel et des options de persistance.",
+        "Démarrez le serveur, puis ouvrez un client Redis pour exécuter des commandes.",
+        "Arrêtez le serveur avant de le réinitialiser pour effacer les données et la configuration."
+      ],
+      "notes": [
+        "L'accès à Redis est limité au local par défaut ; n'utilisez `0.0.0.0` comme adresse d'écoute que si l'accès distant est requis.",
+        "La réinitialisation exige que le service soit arrêté et supprime les données et fichiers de configuration existants.",
+        "Le panneau actuel ouvre un client Redis plutôt que d'afficher un navigateur de clés dans Envis.",
+        "L'initialisation doit être terminée avant de pouvoir utiliser les contrôles de démarrage, d'arrêt et de redémarrage ainsi que l'action client."
+      ],
+      "faq": [
+        {
+          "question": "Envis inclut-il un navigateur de clés Redis ?",
+          "answer": "Le panneau Redis actuel n'affiche pas les clés et ne permet pas de parcourir les valeurs dans l'application. Il propose une action de client Redis qui ouvre `redis-cli` sur le serveur de l'environnement, à utiliser pour l'inspection des clés et les commandes."
+        },
+        {
+          "question": "Comment la persistance est-elle configurée ?",
+          "answer": "RDB et AOF sont des cases à cocher facultatives lors de l'initialisation et de la réinitialisation. Les paramètres choisis sont écrits dans la configuration Redis, afin que le serveur les charge au prochain démarrage."
+        },
+        {
+          "question": "Puis-je changer le port de Redis plus tard ?",
+          "answer": "Le panneau affiche le port de la configuration active, mais c'est lors de l'initialisation qu'un nouveau port est choisi. Réinitialisez l'instance Redis lorsque vous devez la réinitialiser avec un autre port, une autre adresse d'écoute, un autre mot de passe ou un autre paramètre de persistance."
+        }
+      ]
+    },
+    {
+      "slug": "nginx",
+      "name": "Nginx",
+      "category": "Servers",
+      "kind": "Runnable",
+      "metaTitle": "Gestionnaire d'environnements Nginx",
+      "description": "Démarrez, arrêtez et validez Nginx, puis inspectez ses blocs serveur, ses directives listen et sa configuration depuis un panneau d'environnement.",
+      "h1": "Gérer Nginx dans un environnement Envis",
+      "lede": "Exécutez une instance Nginx limitée à un environnement et gardez sa configuration à portée de vue. Le panneau contrôle le serveur, valide le `nginx.conf` sélectionné et analyse les blocs serveur, les directives listen et les noms de serveur.",
+      "overview": [
+        "Nginx est un service exécutable géré depuis le panneau de l'environnement. La carte de contrôle du service démarre, arrête et redémarre le serveur et indique s'il est en cours d'exécution ; la carte de configuration lit le `nginx.conf` sélectionné lorsque le service est actif.",
+        "La validation exécute la commande de test de Nginx sur ce fichier. L'onglet de vue d'ensemble extrait les processus worker, les chemins de journaux, le nombre de serveurs et, pour chaque serveur, les ports d'écoute, les noms de serveur et la racine, tandis que l'onglet source affiche le fichier complet avec coloration syntaxique."
+      ],
+      "manages": [
+        "Démarrer, arrêter et redémarrer Nginx et lire son état d'exécution actuel dans le panneau.",
+        "Sélectionner le fichier `nginx.conf` que l'environnement doit lire et gérer.",
+        "Valider la configuration sélectionnée et indiquer la réussite ou les détails de l'échec.",
+        "Analyser les blocs serveur pour en extraire les ports d'écoute, les noms de serveur et les répertoires racine.",
+        "Afficher les processus worker, le journal d'erreurs, le journal d'accès et le nombre de blocs serveur.",
+        "Afficher la source complète de la configuration avec coloration des directives et des commentaires."
+      ],
+      "configuration": [
+        "Les installations Nginx utilisent `nginx.conf` par défaut, et le sélecteur de fichier peut pointer le panneau vers un autre fichier de configuration.",
+        "La vue d'ensemble n'analyse que le fichier sélectionné ; les directives `include` apparaissent dans la source mais leurs fichiers ne sont pas développés.",
+        "La validation exécute `nginx -t` et indique la sortie d'erreur standard lorsque la configuration est invalide.",
+        "Le panneau affiche les chemins des journaux d'erreurs et d'accès lorsque ces directives sont présentes dans le fichier analysé.",
+        "Le sélecteur de fichier met immédiatement à jour le chemin enregistré ; il n'y a pas d'étape d'enregistrement distincte pour le chemin de configuration."
+      ],
+      "steps": [
+        "Ajoutez Nginx à un environnement et activez le service.",
+        "Choisissez le `nginx.conf` que l'environnement doit utiliser, ou conservez son chemin généré.",
+        "Validez le fichier et corrigez les erreurs signalées par `nginx -t`.",
+        "Démarrez le serveur et examinez les blocs serveur dans la vue d'ensemble de la configuration.",
+        "Utilisez l'onglet source lorsque vous devez lire la configuration complète avant de la modifier en dehors d'Envis."
+      ],
+      "notes": [
+        "Le panneau n'analyse que le fichier sélectionné ; les cibles `include` sont listées dans la source mais ne sont pas fusionnées dans la vue d'ensemble.",
+        "Les contrôles du service ne sont disponibles que lorsque Nginx est actif dans l'environnement, et la carte de configuration exige le même état actif.",
+        "La validation est distincte du démarrage et du redémarrage, afin qu'une mauvaise configuration puisse être vérifiée avant de redémarrer le serveur.",
+        "Aucun éditeur de configuration intégré au panneau n'est affiché ; le panneau montre le chemin de configuration, la vue d'ensemble analysée et la source."
+      ],
+      "faq": [
+        {
+          "question": "Le panneau modifie-t-il `nginx.conf` ?",
+          "answer": "Non. Le panneau Nginx sélectionne le chemin du fichier, valide la configuration et affiche une vue d'ensemble analysée ainsi que la source complète. Effectuez les modifications dans un éditeur en dehors d'Envis, puis utilisez l'action de validation ou redémarrez le serveur."
+        },
+        {
+          "question": "Pourquoi les fichiers inclus n'apparaissent-ils pas dans la vue d'ensemble ?",
+          "answer": "L'analyseur de la vue d'ensemble ne lit que le fichier sélectionné. Les directives `include` sont affichées dans l'onglet source, mais le panneau n'ouvre ni ne fusionne les fichiers inclus, donc les valeurs définies uniquement dans ces fichiers ne sont pas affichées."
+        },
+        {
+          "question": "Que lance réellement la validation ?",
+          "answer": "La validation invoque le binaire Nginx de l'environnement avec `-t` sur le `nginx.conf` sélectionné. Le panneau indique la réussite ou la sortie d'erreur, mais il ne démarre ni ne recharge le serveur de lui-même."
+        }
+      ]
+    },
+    {
+      "slug": "apache",
+      "name": "Apache",
+      "category": "Servers",
+      "kind": "Runnable",
+      "metaTitle": "Gestionnaire d'environnements Apache",
+      "description": "Démarrez, arrêtez et validez Apache, puis inspectez ses hôtes virtuels, ses ports et sa configuration. Le processus est `httpd`.",
+      "h1": "Gérer Apache dans un environnement Envis",
+      "lede": "Exécutez un serveur Apache limité à un environnement et inspectez son `httpd.conf` depuis le panneau. Les contrôles couvrent le démarrage, l'arrêt et le redémarrage, tandis que la vue d'ensemble liste les ports, le serveur principal et les hôtes virtuels.",
+      "overview": [
+        "Apache est un service exécutable dont le processus serveur est `httpd`. Le panneau démarre, arrête et redémarre l'instance de l'environnement, puis lit le `httpd.conf` sélectionné et affiche les détails de configuration analysés lorsque le service est actif.",
+        "La vue d'ensemble liste les chemins des journaux d'erreurs et d'accès, les ports d'écoute et le serveur principal ou les hôtes virtuels avec leurs domaines et racines de documents. La validation exécute `httpd -t`, et un second onglet affiche la source complète."
+      ],
+      "manages": [
+        "Démarrer, arrêter et redémarrer Apache et suivre l'état d'exécution du processus `httpd`.",
+        "Sélectionner le fichier `httpd.conf` utilisé par l'instance Apache de l'environnement.",
+        "Valider la configuration sélectionnée et afficher la sortie d'erreur lorsque la validation échoue.",
+        "Analyser les hôtes virtuels et afficher leurs adresses, noms de serveur, alias et racines de documents.",
+        "Lister les paramètres du serveur principal, les ports d'écoute et les chemins des journaux d'erreurs et d'accès.",
+        "Afficher la source complète de la configuration avec coloration des directives et des commentaires."
+      ],
+      "configuration": [
+        "Choisissez le chemin `httpd.conf` dans le sélecteur de fichier ; les installations Apache utilisent par défaut un `conf/httpd.conf` dans l'environnement.",
+        "La vue d'ensemble analyse Listen, ServerName, ServerAlias, DocumentRoot, les directives de journal et les blocs `<VirtualHost>`.",
+        "Les fichiers inclus ne sont pas développés par l'analyseur, donc les paramètres déclarés uniquement dans ces fichiers n'apparaissent pas dans la vue d'ensemble.",
+        "La validation exécute `httpd -t` sur le fichier sélectionné et indique la sortie d'échec sans redémarrer le serveur.",
+        "L'onglet source de la configuration lit directement le fichier sélectionné et affiche les commentaires dans une couleur distincte."
+      ],
+      "steps": [
+        "Ajoutez Apache à un environnement et activez le service.",
+        "Pointez le panneau vers le `httpd.conf` que l'environnement doit utiliser.",
+        "Validez la configuration et corrigez les erreurs signalées par `httpd -t`.",
+        "Démarrez le serveur et examinez le serveur principal, les ports d'écoute et les hôtes virtuels.",
+        "Lisez l'onglet source avant de modifier la configuration en dehors d'Envis."
+      ],
+      "notes": [
+        "Le processus du service est `httpd`, et non `apache`, ce qui est utile pour vérifier les listes de processus ou les ports.",
+        "Le panneau affiche la configuration au lieu de la modifier ; modifiez les fichiers à l'extérieur et utilisez Validate avant de redémarrer.",
+        "L'analyseur ne lit que le fichier sélectionné et ne fusionne pas les cibles `Include`.",
+        "Les contrôles du service et l'analyse de la configuration exigent que le service Apache soit actif dans l'environnement."
+      ],
+      "faq": [
+        {
+          "question": "Le processus d'Apache s'appelle-t-il `apache` ?",
+          "answer": "Non. Envis lance et surveille l'instance Apache de l'environnement sous le nom `httpd`. C'est le nom de processus à rechercher lors de la vérification d'une liste de processus ou pour savoir quel service occupe un port."
+        },
+        {
+          "question": "Le panneau réécrit-il `httpd.conf` ?",
+          "answer": "Il enregistre le chemin de configuration sélectionné et lit le fichier pour construire les vues d'ensemble et source, mais il ne fournit pas d'éditeur. Modifiez le fichier dans votre propre éditeur, puis utilisez la validation et le redémarrage."
+        },
+        {
+          "question": "Comment les hôtes virtuels sont-ils représentés ?",
+          "answer": "Chaque bloc `<VirtualHost>` est analysé pour en extraire l'adresse, le nom de serveur facultatif, les alias et la racine du document. La vue d'ensemble liste le serveur principal séparément et affiche ses ports d'écoute issus de la configuration globale."
+        }
+      ]
+    },
+    {
+      "slug": "dnsmasq",
+      "name": "Dnsmasq",
+      "category": "Servers",
+      "kind": "Runnable",
+      "metaTitle": "Gestionnaire d'environnements Dnsmasq",
+      "description": "Exécutez Dnsmasq par environnement, pointez le panneau vers son fichier de configuration et suivez les instructions de résolution macOS pour les domaines.",
+      "h1": "Gérer Dnsmasq dans un environnement Envis",
+      "lede": "Exécutez une instance Dnsmasq par environnement avec son propre chemin de fichier de configuration. Le panneau contrôle le service, ouvre le dossier contenant la configuration sélectionnée et avertit au sujet de la configuration du resolver macOS pour les domaines personnalisés.",
+      "overview": [
+        "Dnsmasq est un service exécutable qu'Envis télécharge et installe par environnement. Le panneau fournit des contrôles de démarrage, d'arrêt et de redémarrage et affiche l'état du processus indiqué par l'environnement.",
+        "La gestion de la configuration est centrée sur le chemin du fichier : définissez le chemin `dnsmasq.conf` de l'environnement, ouvrez son dossier parent et ajustez-le lorsqu'un autre fichier doit être utilisé. Sur macOS, le panneau affiche des indications de resolver pour `/etc/resolver`."
+      ],
+      "manages": [
+        "Démarrer, arrêter et redémarrer Dnsmasq et afficher son état d'exécution.",
+        "Définir le chemin absolu du fichier `dnsmasq.conf` utilisé par le service.",
+        "Ouvrir le dossier qui contient le fichier de configuration sélectionné.",
+        "Afficher les indications de resolver macOS pour placer les fichiers de resolver de domaine dans `/etc/resolver`.",
+        "Indiquer le résultat des commandes de démarrage, d'arrêt et de redémarrage dans le panneau."
+      ],
+      "configuration": [
+        "La carte de configuration du panneau se compose du champ de chemin `dnsmasq.conf`, d'un bouton d'ouverture de dossier et d'une action de mise à jour.",
+        "Le chemin doit être absolu ; mettez-le à jour pour qu'il corresponde au fichier que Dnsmasq doit charger pour cet environnement.",
+        "Sur macOS, les fichiers de resolver spécifiques à un domaine vont dans `/etc/resolver` ; le panneau affiche ce rappel pendant la modification du chemin de configuration.",
+        "Les contrôles de démarrage, d'arrêt et de redémarrage envoient des commandes au service Dnsmasq installé ; le panneau affiche ensuite running, stopped ou unknown."
+      ],
+      "steps": [
+        "Ajoutez Dnsmasq à un environnement et activez le service.",
+        "Définissez le chemin absolu du fichier `dnsmasq.conf` et appliquez la mise à jour du chemin.",
+        "Sur macOS, créez l'entrée de resolver nécessaire dans `/etc/resolver` avant de compter sur des domaines personnalisés.",
+        "Démarrez Dnsmasq et confirmez que le panneau l'indique comme en cours d'exécution."
+      ],
+      "notes": [
+        "Le panneau gère le chemin et le dossier de configuration, pas le contenu du fichier ; continuez à modifier `dnsmasq.conf` dans votre propre éditeur.",
+        "La configuration du resolver macOS est une configuration système externe à Envis, donc les domaines personnalisés peuvent échouer tant que `/etc/resolver` n'est pas préparé.",
+        "Le panneau interroge l'état du service et indique running, stopped ou unknown.",
+        "Seuls le démarrage, l'arrêt, le redémarrage et la gestion du chemin de configuration sont exposés ; il n'y a pas d'éditeur de règles DNS dans ce panneau."
+      ],
+      "faq": [
+        {
+          "question": "Puis-je modifier `dnsmasq.conf` dans le panneau ?",
+          "answer": "Le panneau actuel contrôle le chemin du fichier de configuration et ouvre son dossier parent, mais il n'affiche pas d'éditeur pour le fichier. Modifiez `dnsmasq.conf` avec votre propre éditeur, puis redémarrez le service lorsque la modification doit prendre effet."
+        },
+        {
+          "question": "Pourquoi un domaine personnalisé ne se résout-il pas sur macOS ?",
+          "answer": "Sur macOS, Dnsmasq a besoin d'une configuration de resolver correspondante dans `/etc/resolver` pour le domaine. Le panneau affiche ce rappel ; préparez ce fichier de resolver en dehors d'Envis avant de compter sur la résolution du domaine personnalisé."
+        },
+        {
+          "question": "Comment démarrer et arrêter Dnsmasq ?",
+          "answer": "Utilisez les boutons de démarrage, d'arrêt et de redémarrage de la carte de contrôle du service. Le panneau envoie la commande au service Dnsmasq installé et interroge l'état du processus, donc l'étiquette peut brièvement indiquer unknown pendant la transition."
+        }
+      ]
+    },
+    {
+      "slug": "custom",
+      "name": "Service personnalisé",
+      "category": "Custom & tools",
+      "kind": "Toolchain",
+      "metaTitle": "Configuration d'un service personnalisé",
+      "description": "Définissez chemins shell, variables d'environnement, alias et répertoire de projet pour un service personnalisé.",
+      "h1": "Définir un service personnalisé pour votre flux shell",
+      "lede": "Un service personnalisé porte la configuration shell qui n'appartient pas à un runtime unique : entrées PATH, variables d'environnement, alias et répertoire de projet. Le panneau conserve ces paramètres dans l'environnement et ouvre le répertoire dans vos outils.",
+      "overview": [
+        "Les services personnalisés sont des entrées de chaîne d'outils et non des serveurs exécutables. Ils permettent à un environnement de fournir des entrées PATH, des variables d'environnement, des alias shell et un répertoire de projet, et peuvent être créés sans télécharger de version.",
+        "Le panneau modifie chaque partie avec enregistrement automatique, peut exécuter un alias depuis le panneau du service et propose des actions rapides pour ouvrir le répertoire de projet dans VSCode, Finder ou un terminal. Auto-cd peut envoyer les nouveaux terminaux dans ce répertoire."
+      ],
+      "manages": [
+        "Ajouter des répertoires au `PATH` de l'environnement et les enregistrer dans la configuration du shell.",
+        "Définir des variables d'environnement sous forme de paires clé-valeur pour le shell de l'environnement.",
+        "Créer des alias shell et les exécuter directement depuis le panneau du service.",
+        "Définir un répertoire de projet et l'ouvrir dans VSCode, Finder ou un terminal.",
+        "Activer ou désactiver auto-cd pour qu'un terminal s'ouvre dans le répertoire de projet configuré.",
+        "Créer un service personnalisé sans choisir de version ni télécharger de paquet."
+      ],
+      "configuration": [
+        "Le PATH, les variables d'environnement, les alias et le répertoire de projet sont enregistrés dans les métadonnées de service et la configuration shell.",
+        "Les alias sont stockés sous forme de paires nom-commande ; le tableau de bord liste chaque commande à côté de son action de lecture.",
+        "Les variables d'environnement et les valeurs PATH sont écrites dans la configuration du shell par Envis plutôt que conservées uniquement dans l'interface.",
+        "Auto-cd et le répertoire de projet sont stockés dans les métadonnées de service et utilisés par les actions d'ouverture rapide.",
+        "Les quatre sections sont enregistrées au fil de vos modifications, sans bouton d'enregistrement distinct pour chaque champ."
+      ],
+      "steps": [
+        "Ajoutez un service personnalisé à un environnement ; aucun téléchargement de version n'est nécessaire.",
+        "Activez le service pour que les champs et les actions rapides du panneau deviennent modifiables.",
+        "Configurez les entrées PATH, les variables d'environnement et les alias pour le shell.",
+        "Définissez le répertoire de projet et activez auto-cd si les nouveaux terminaux doivent y démarrer.",
+        "Utilisez les boutons VSCode, Finder et terminal, ou exécutez un alias depuis le tableau de bord."
+      ],
+      "notes": [
+        "Les services personnalisés sont des entrées de chaîne d'outils ; Envis ne les démarre ni ne les arrête comme MySQL ou Nginx.",
+        "Le champ du répertoire de projet sert aussi de cible à auto-cd ; l'interrupteur décide si les nouveaux terminaux y basculent.",
+        "Le tableau de bord affiche une carte de projet lorsqu'un répertoire de projet est configuré et une carte par alias pour les actions rapides.",
+        "Le panneau désactive ses contrôles d'édition jusqu'à ce que le service personnalisé soit actif dans l'environnement."
+      ],
+      "faq": [
+        {
+          "question": "Un service personnalisé exécute-t-il un programme ?",
+          "answer": "Non. Les services personnalisés sont des entrées de chaîne d'outils pour la configuration du shell : entrées PATH, variables d'environnement, alias et répertoire de projet. Envis ne les démarre ni ne les arrête, et leurs actions rapides ouvrent des outils externes."
+        },
+        {
+          "question": "Comment utiliser un alias depuis Envis ?",
+          "answer": "Les alias sont listés avec leurs commandes dans le tableau de bord. Utilisez le bouton de lecture pour en exécuter un ; Envis indique la commande et affiche un court extrait de stdout ou stderr dans une notification."
+        },
+        {
+          "question": "Où s'ouvre le répertoire de projet ?",
+          "answer": "Le répertoire de projet peut être ouvert dans VSCode, dans Finder ou dans un terminal depuis le panneau. Si auto-cd est activé, les terminaux démarrent aussi en basculant dans ce répertoire."
+        }
+      ]
+    },
+    {
+      "slug": "hosts",
+      "name": "Gestion des Hosts",
+      "category": "Custom & tools",
+      "kind": "Toolchain",
+      "metaTitle": "Gestion du fichier hosts",
+      "description": "Modifiez les correspondances d'hôtes dans un panneau visuel qui applique les changements au fichier hosts du système.",
+      "h1": "Modifier visuellement les correspondances d'hôtes locales",
+      "lede": "Gérez le fichier hosts du système via une liste visuelle au lieu de le modifier à la main. Ajoutez, modifiez, activez et supprimez des correspondances, tandis qu'Envis demande les privilèges administrateur avant d'écrire dans le fichier système.",
+      "overview": [
+        "La gestion des Hosts est un service de chaîne d'outils. Son panneau lit les correspondances d'hôtes dans une liste où chaque entrée possède une adresse IP, un nom d'hôte, un commentaire facultatif et un interrupteur d'activation ; les modifications sont appliquées au fichier hosts du système.",
+        "L'ajout, la modification, la suppression et la bascule d'entrées nécessitent l'accord de l'administrateur, le panneau demande donc le mot de passe système. Le mot de passe est conservé pour la session, et une action distincte ouvre le dossier contenant le fichier hosts."
+      ],
+      "manages": [
+        "Afficher les correspondances d'hôtes avec l'adresse IP, le nom d'hôte, le commentaire et un interrupteur d'activation.",
+        "Ajouter des correspondances pour une paire domaine/IP, avec éventuellement un commentaire descriptif.",
+        "Modifier des correspondances existantes ou les activer et les désactiver sans les supprimer.",
+        "Supprimer des correspondances de la liste et ouvrir le dossier contenant le fichier hosts du système.",
+        "Demander les privilèges administrateur lorsqu'une modification doit mettre à jour le fichier système."
+      ],
+      "configuration": [
+        "Chaque correspondance associe une adresse IP à un nom d'hôte ; le panneau vérifie que les deux sont présents et que l'IP est valide.",
+        "Une correspondance peut porter un commentaire, et l'interrupteur d'activation détermine si elle est active.",
+        "Les modifications sont écrites dans le fichier hosts du système ; l'accord de l'administrateur est requis pour les actions d'ajout, de mise à jour, de suppression et de bascule.",
+        "L'invite de mot de passe accepte le mot de passe système et le conserve dans la session en cours pour éviter les demandes répétées."
+      ],
+      "steps": [
+        "Ajoutez la gestion des Hosts à un environnement et activez le service.",
+        "Cliquez sur Add Host, puis saisissez une adresse IP, un nom d'hôte et un commentaire facultatif.",
+        "Confirmez l'invite administrateur pour écrire la nouvelle correspondance dans le fichier hosts du système.",
+        "Utilisez l'interrupteur d'activation pour tester une correspondance sans la supprimer.",
+        "Ouvrez le dossier hosts pour inspecter le fichier à côté de la liste."
+      ],
+      "notes": [
+        "Le panneau modifie le fichier hosts du système, ce qui affecte la résolution de noms pour toute la machine.",
+        "L'accord de l'administrateur est requis pour les modifications ; le mot de passe est mis en cache pour la session en cours.",
+        "La liste conserve les correspondances désactivées, afin qu'un interrupteur puisse être réactivé sans saisir à nouveau l'entrée.",
+        "La gestion des Hosts est un service de chaîne d'outils ; elle n'a donc pas ses propres contrôles de démarrage ou d'arrêt."
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi l'ajout d'un hôte me demande-t-il mon mot de passe ?",
+          "answer": "La modification du fichier hosts du système nécessite des privilèges administrateur. Le panneau demande le mot de passe système, l'utilise pour l'écriture et le conserve dans la session en cours afin que les modifications ultérieures ne le redemandent pas."
+        },
+        {
+          "question": "Que se passe-t-il lorsque je désactive un hôte ?",
+          "answer": "La correspondance reste dans la liste mais est désactivée, elle ne s'applique donc plus à la résolution de noms. Vous pouvez la réactiver plus tard sans saisir à nouveau l'adresse IP, le nom d'hôte ou le commentaire."
+        },
+        {
+          "question": "Le fichier hosts est-il partagé entre les environnements ?",
+          "answer": "Les correspondances modifiées ici appartiennent au service hosts de l'environnement et sont appliquées au fichier hosts du système de la machine lorsque ce service est actif. Le fichier hosts étant partagé par tout le système, les entrées peuvent affecter d'autres projets sur la même machine."
+        }
+      ]
+    },
+    {
+      "slug": "ssl",
+      "name": "Certificats SSL",
+      "category": "Custom & tools",
+      "kind": "Toolchain",
+      "metaTitle": "Autorité de certification SSL locale",
+      "description": "Créez une autorité de certification locale et émettez des certificats de développement approuvés depuis un service SSL dans votre environnement.",
+      "h1": "Exécuter une autorité de certification locale",
+      "lede": "Initialisez une autorité de certification privée pour le développement local, émettez des certificats pour des domaines et des SAN, et consultez la liste des certificats. Le service SSL doit être actif dans son environnement pour que son panneau de CA soit utilisable.",
+      "overview": [
+        "SSL est un service de chaîne d'outils qui ajoute une autorité de certification locale à un environnement. Une fois le service activé, le panneau initialise la CA, affiche son nom commun, son émetteur, sa validité et son numéro de série, et indique si la CA est installée dans le magasin de confiance du système.",
+        "La section des certificats émet des certificats pour un domaine avec des SAN facultatifs et une période de validité, puis les liste avec des formats pour les serveurs courants. Vous pouvez ouvrir l'emplacement du certificat de la CA, supprimer des certificats ou lire les instructions d'installation pour macOS, Windows et Linux."
+      ],
+      "manages": [
+        "Initialiser une autorité de certification locale avec les détails d'organisation et de validité.",
+        "Afficher le nom commun, l'émetteur, la fenêtre de validité et le numéro de série de la CA.",
+        "Émettre des certificats pour un domaine avec des SAN facultatifs et une période de validité choisie.",
+        "Lister les certificats émis avec les SAN, les numéros de série et les formats de fichiers générés.",
+        "Ouvrir l'emplacement du certificat de la CA et supprimer des certificats individuellement.",
+        "Afficher les instructions pour faire confiance à la CA sur macOS, Windows, Ubuntu/Debian et CentOS/RHEL/Fedora."
+      ],
+      "configuration": [
+        "La CA est initialisée avec un nom commun, une organisation, une unité d'organisation facultative, un pays, un état, une localité et une validité en jours.",
+        "L'émission d'un certificat accepte un domaine, des entrées SAN et une validité en jours ; la boîte de dialogue recommande 365 jours et plafonne à 825.",
+        "Le panneau indique si le certificat de la CA est installé dans le système et fournit des instructions de confiance par plateforme lorsqu'il ne l'est pas.",
+        "Les certificats émis sont exposés au format `PEM` pour Nginx/Apache, `CRT` et `KEY` pour Apache, et `PFX` pour IIS.",
+        "La CA doit être initialisée avant que la liste des certificats et l'action d'émission n'apparaissent."
+      ],
+      "steps": [
+        "Ajoutez Certificats SSL à un environnement et activez le service SSL.",
+        "Initialisez la CA et fournissez son nom commun, son organisation et sa validité.",
+        "Examinez les détails de la CA et suivez le guide de confiance pour installer le certificat de la CA sur votre système.",
+        "Émettez un certificat avec le domaine cible, des SAN facultatifs et une période de validité.",
+        "Utilisez les fichiers de certificat listés dans la configuration de votre serveur, ou supprimez les certificats qui ne sont plus nécessaires."
+      ],
+      "notes": [
+        "Le panneau de la CA n'est pas disponible tant que le service SSL n'est pas actif dans l'environnement.",
+        "Faire confiance à la CA est une étape système distincte ; les navigateurs avertissent tant que le certificat de la CA n'est pas installé.",
+        "Delete supprime un certificat et ses fichiers associés pour le domaine et cette action est irréversible.",
+        "L'action Open CA Certificate révèle le dossier du certificat de la CA afin que le fichier puisse être installé sur d'autres machines."
+      ],
+      "faq": [
+        {
+          "question": "Dois-je installer le certificat de la CA ?",
+          "answer": "Oui, pour que les navigateurs fassent confiance aux certificats émis sans avertissement. Le panneau indique si la CA est installée et fournit des étapes propres à chaque plateforme ; suivez-les une fois, puis les certificats émis par cette CA héritent de la confiance."
+        },
+        {
+          "question": "De quoi le panneau SSL a-t-il besoin avant d'émettre des certificats ?",
+          "answer": "Le service SSL doit être actif dans son environnement et la CA doit être initialisée. Tant que la CA n'existe pas, le panneau affiche l'invite d'initialisation au lieu de la section de gestion des certificats."
+        },
+        {
+          "question": "Quels formats de certificat sont disponibles ?",
+          "answer": "Les certificats émis sont listés avec des fichiers PEM pour Nginx/Apache, des fichiers CRT et KEY pour Apache, et un fichier PFX pour IIS. Développez un certificat pour copier ses chemins ou ouvrir le dossier contenant les fichiers."
+        }
+      ]
+    }
+  ]
+}
