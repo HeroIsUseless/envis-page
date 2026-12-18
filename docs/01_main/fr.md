@@ -58,7 +58,7 @@ Voir [Comment fonctionne Envis](/blog/modules/) pour les détails d'implémentat
 
 ## D'où viennent les téléchargements
 
-Envis maintient sa propre source logicielle. Les paquets d'installation de chaque service sont construits par GitHub Actions et publiés sur des GitHub Releases dédiées (par exemple `nodejs-archive` et `python-archive`). Ainsi, des anciennes versions qui ne sont plus proposées par l'éditeur peuvent encore être installées tant que l'archive les conserve.
+Envis maintient sa propre source logicielle. Les paquets d'installation de nombreux services sont construits par GitHub Actions et publiés sur des GitHub Releases dédiées (par exemple `mysql-archive` et `python-archive`). Ainsi, des anciennes versions qui ne sont plus proposées par l'éditeur peuvent encore être installées tant que l'archive les conserve.
 
 Les téléchargements essaient plusieurs URL candidates et passent à la suivante en cas d'échec. Certains services disposent aussi de miroirs régionaux, comme les miroirs Aliyun et TUNA pour Node.js. Le téléchargement, la vérification et l'extraction sont pris en charge par le gestionnaire de téléchargements du core ; le frontend n'affiche que la progression.
 

@@ -72,7 +72,7 @@ CLI는 네 번째 진입점입니다: `envis-cli`는 GUI가 시작되기 전에 
 
 ## 다운로드와 소프트웨어 소스
 
-소프트웨어 소스는 별도의 GitHub 저장소(예: `nodejs-archive`, `python-archive`)에서 관리됩니다. GitHub Actions가 버전별 아카이브를 빌드하여 GitHub Releases에 업로드합니다.
+소프트웨어 소스는 별도의 GitHub 저장소(예: `mysql-archive`, `python-archive`)에서 관리됩니다. GitHub Actions가 버전별 아카이브를 빌드하여 GitHub Releases에 업로드합니다.
 
 다운로드 관리자가 처리하는 작업:
 

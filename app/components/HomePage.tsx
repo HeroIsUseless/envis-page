@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ProductStory } from './ProductStory'
 import { ThemeToggle } from './ThemeToggle'
@@ -212,6 +213,16 @@ export function HomePage({ locale, t }: HomePageProps) {
                 >
                   {t.nav.blog}
                 </a>
+                {locale === 'en' && (
+                  <>
+                    <span>•</span>
+                    <Link href="/guides/" className="hover:text-gray-900 dark:hover:text-white transition-colors">Guides</Link>
+                    <span>•</span>
+                    <Link href="/versions/" className="hover:text-gray-900 dark:hover:text-white transition-colors">Versions</Link>
+                    <span>•</span>
+                    <Link href="/about/" className="hover:text-gray-900 dark:hover:text-white transition-colors">About</Link>
+                  </>
+                )}
               </div>
             </div>
           </footer>

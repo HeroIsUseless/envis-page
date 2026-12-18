@@ -58,7 +58,7 @@ Envis 不会常驻修改全局 PATH，而是维护终端配置文件里的一个
 
 ## 软件从哪里下载
 
-Envis 使用自己维护的软件源。每个服务的安装包由 GitHub Actions 自动构建，并发布到对应的 GitHub Release（例如 `nodejs-archive`、`python-archive`）。因此即使某个旧版本官网已经不再提供，只要软件源里还保留着，就可以在 Envis 里安装。
+Envis 使用自己维护的软件源。许多服务的安装包由 GitHub Actions 自动构建，并发布到对应的 GitHub Release（例如 `mysql-archive`、`python-archive`）。因此即使某个旧版本官网已经不再提供，只要软件源里还保留着，就可以在 Envis 里安装。
 
 下载时会尝试多个候选地址，失败后自动换下一个。部分服务还提供国内镜像（如 Node.js 的阿里云、清华镜像）。下载、校验和解压由 core 的下载管理器统一处理，前端只展示进度。
 

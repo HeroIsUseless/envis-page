@@ -1,6 +1,20 @@
 import type { NodejsArticleContent } from '../../lib/nodejs-types'
 
 export const nodejs: NodejsArticleContent = {
+  releaseTable: {
+    heading: 'สายรีลีส Node.js ปัจจุบัน',
+    intro: 'ใช้ตารางนี้เพื่อเลือกเวอร์ชัน Active LTS คือสายที่แนะนำสำหรับงานโปรดักชันใหม่ Maintenance LTS จะได้รับการแก้ไขที่สำคัญ และรีลีสที่สิ้นสุดอายุการใช้งาน (End of life) จะไม่ได้รับการอัปเดตอีกต่อไป',
+    versionColumn: 'เวอร์ชัน',
+    statusColumn: 'สถานะ',
+    releasedColumn: 'วันที่ออกรีลีส',
+    ltsColumn: 'วันเริ่ม LTS',
+    eolColumn: 'สิ้นสุดอายุการใช้งาน',
+    activeLts: 'Active LTS',
+    maintenanceLts: 'Maintenance LTS',
+    current: 'Current',
+    endOfLife: 'สิ้นสุดอายุการใช้งาน',
+    note: 'สถานะข้อมูล ณ เดือนธันวาคม 2026 Node.js 27 มีแผนจะออกรีลีสในเดือนเมษายน 2027 วันที่ทั้งหมดมาจากกำหนดการออกรีลีสอย่างเป็นทางการของ Node.js',
+  },
   intro: {
     heading: 'Node.js และสายรีลีส',
     body: 'Node.js คือรันไทม์ JavaScript ที่สร้างบนเอนจิน V8 ของ Chrome ถูกใช้อย่างแพร่หลายสำหรับเครื่องมือบนเว็บ แอปพลิเคชันเซิร์ฟเวอร์ และระบบอัตโนมัติ เว็บไซต์อย่างเป็นทางการมักมีทั้งสายรีลีส LTS และ Current ให้เลือก',

@@ -4,6 +4,7 @@ import type { Locale } from '../lib/i18n'
 import { getLocaleConfig, getTranslations } from '../lib/i18n'
 import { formatReadTime, getPost } from '../lib/blog-posts'
 import { getNodejsArticle } from '../lib/nodejs-content'
+import { NODEJS_RELEASE_LINES } from '../lib/nodejs-release-lines'
 import { BlogChrome } from './BlogChrome'
 
 const NODE_VERSIONS = ['v14.0.0', 'v16.0.0', 'v18.0.0', 'v20.0.0', 'v22.0.0', 'v24.0.0', 'v26.0.0']
@@ -46,6 +47,35 @@ export function NodejsArticle({ locale }: { locale: Locale }) {
         </header>
 
         <div className="prose-area mt-12 space-y-12 text-base leading-8 text-gray-700 dark:text-gray-300">
+          <section id="current-release-lines">
+            <h2>{content.releaseTable.heading}</h2>
+            <p><RichText text={content.releaseTable.intro} /></p>
+            <div className="mt-6 overflow-x-auto">
+              <table className="min-w-[640px]">
+                <thead>
+                  <tr>
+                    <th>{content.releaseTable.versionColumn}</th>
+                    <th>{content.releaseTable.statusColumn}</th>
+                    <th>{content.releaseTable.releasedColumn}</th>
+                    <th>{content.releaseTable.ltsColumn}</th>
+                    <th>{content.releaseTable.eolColumn}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {NODEJS_RELEASE_LINES.map((line) => (
+                    <tr key={line.version}>
+                      <td><Code>{line.version}</Code></td>
+                      <td>{{ activeLts: content.releaseTable.activeLts, maintenanceLts: content.releaseTable.maintenanceLts, current: content.releaseTable.current, endOfLife: content.releaseTable.endOfLife }[line.status]}</td>
+                      <td>{line.released}</td>
+                      <td>{line.lts}</td>
+                      <td>{line.eol}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-sm leading-6 text-gray-500 dark:text-gray-400">{content.releaseTable.note} <a href="https://github.com/nodejs/Release">github.com/nodejs/Release</a></p>
+          </section>
           <section>
             <h2>{content.intro.heading}</h2>
             <p>{content.intro.body}</p>
@@ -98,6 +128,18 @@ export function NodejsArticle({ locale }: { locale: Locale }) {
             <h2>{content.corepack.heading}</h2>
             <p><RichText text={content.corepack.body} /></p>
           </section>
+
+          {locale === 'en' && (
+            <section>
+              <h2>Related guides</h2>
+              <ul>
+                <li><Link href="/guides/corepack/">Corepack: manage pnpm and Yarn with Node.js</Link></li>
+                <li><Link href="/guides/npm-registry/">npm registry and global prefix</Link></li>
+                <li><Link href="/versions/nodejs-14-apple-silicon/">Node.js 14 on Apple Silicon</Link></li>
+                <li><Link href="/versions/">All legacy version downloads</Link></li>
+              </ul>
+            </section>
+          )}
         </div>
       </article>
     </BlogChrome>

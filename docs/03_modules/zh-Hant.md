@@ -72,7 +72,7 @@ Envis 的隔離體現在兩個地方：
 
 ## 下載與軟體來源
 
-Envis 的軟體來源由一組獨立的 GitHub 儲存庫維護（例如 `nodejs-archive`、`python-archive`）。GitHub Actions 負責建置各版本的壓縮檔並上傳到 GitHub Release。
+Envis 的軟體來源由一組獨立的 GitHub 儲存庫維護（例如 `mysql-archive`、`python-archive`）。GitHub Actions 負責建置各版本的壓縮檔並上傳到 GitHub Release。
 
 下載管理員統一處理這些任務：
 

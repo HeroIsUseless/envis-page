@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: '/zh/',
+    canonical: '/en/',
   },
 }
 
@@ -19,14 +19,14 @@ export default function RootEntryPage() {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "const l=['zh','zh-Hant','en','ja','ko','ru','fr','pt','th','bo','ug'];const p=new URLSearchParams(window.location.search);const q=p.get('lang');window.location.replace('/'+(l.includes(q)?q:'zh')+'/');",
+            "const l=['zh','zh-Hant','en','ja','ko','ru','fr','pt','th','bo','ug'];const p=new URLSearchParams(window.location.search);const q=p.get('lang');window.location.replace('/'+(l.includes(q)?q:'en')+'/');",
         }}
       />
       <div>
         <h1 className="text-2xl font-semibold mb-4">Envis</h1>
         <p className="text-sm text-gray-600 mb-5">Redirecting to localized homepage...</p>
-        <Link className="text-blue-600 hover:text-blue-700" href="/zh/">
-          Go to Chinese homepage
+        <Link className="text-blue-600 hover:text-blue-700" href="/en/">
+          Go to the English homepage
         </Link>
       </div>
     </main>

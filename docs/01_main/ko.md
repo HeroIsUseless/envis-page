@@ -58,7 +58,7 @@ Envis는 전역 PATH를 영구적으로 편집하지 않습니다. 대신 macOS/
 
 ## 다운로드는 어디에서 오는가
 
-Envis는 자체 소프트웨어 소스를 운영합니다. 각 서비스의 설치 패키지는 GitHub Actions가 빌드하여 전용 GitHub Releases(예: `nodejs-archive`, `python-archive`)에 게시합니다. 따라서 벤더가 더 이상 제공하지 않는 이전 버전도 아카이브에 남아 있는 한 설치할 수 있습니다.
+Envis는 자체 소프트웨어 소스를 운영합니다. 많은 서비스의 설치 패키지는 GitHub Actions가 빌드하여 전용 GitHub Releases(예: `mysql-archive`, `python-archive`)에 게시합니다. 따라서 벤더가 더 이상 제공하지 않는 이전 버전도 아카이브에 남아 있는 한 설치할 수 있습니다.
 
 다운로드는 여러 후보 URL을 시도하고 실패하면 다음 URL로 넘어갑니다. 일부 서비스에는 Node.js의 Aliyun, TUNA 미러 같은 지역 미러도 있습니다. 다운로드, 검증, 압축 해제는 코어의 다운로드 관리자가 처리하며 프런트엔드는 진행률만 표시합니다.
 

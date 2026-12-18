@@ -1,6 +1,20 @@
 import type { NodejsArticleContent } from '../../lib/nodejs-types'
 
 export const nodejs: NodejsArticleContent = {
+  releaseTable: {
+    heading: '目前的 Node.js 發佈線',
+    intro: '可以用這張表來選擇版本：Active LTS 是新建正式專案時建議採用的版本線，Maintenance LTS 只接收關鍵修正，End of life 版本則不再取得更新。',
+    versionColumn: '版本',
+    statusColumn: '狀態',
+    releasedColumn: '發佈時間',
+    ltsColumn: 'LTS 開始',
+    eolColumn: '停止維護',
+    activeLts: 'Active LTS',
+    maintenanceLts: 'Maintenance LTS',
+    current: 'Current',
+    endOfLife: '已停止維護',
+    note: '狀態截至 2026 年 12 月。Node.js 27 計畫於 2027 年 4 月發佈。日期來自 Node.js 官方發佈計畫。',
+  },
   intro: {
     heading: 'Node.js 與版本發佈通道',
     body: 'Node.js 是基於 Chrome V8 引擎的 JavaScript 執行環境，廣泛用於 Web 工具鏈、伺服器端應用程式與自動化任務。官網通常同時提供 LTS 與 Current 兩條發佈線。',

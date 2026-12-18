@@ -58,7 +58,7 @@ See [How Envis Works](/blog/modules/) for the implementation details.
 
 ## Where downloads come from
 
-Envis maintains its own software source. Install packages for each service are built by GitHub Actions and published to dedicated GitHub Releases (for example `nodejs-archive` and `python-archive`). That means old versions that are no longer offered by the vendor can still be installed as long as the archive keeps them.
+Envis maintains its own software source. Install packages for many services are built by GitHub Actions and published to dedicated GitHub Releases (for example `mysql-archive` and `python-archive`). That means old versions that are no longer offered by the vendor can still be installed as long as the archive keeps them.
 
 Downloads try several candidate URLs and fall back to the next one on failure. Some services also have regional mirrors, such as Aliyun and TUNA mirrors for Node.js. Downloading, verification, and extraction are handled by the core download manager; the frontend only displays progress.
 

@@ -72,7 +72,7 @@ Chaque module de service est chargé de :
 
 ## Téléchargements et source logicielle
 
-La source logicielle est maintenue dans des dépôts GitHub distincts (par exemple `nodejs-archive` et `python-archive`). GitHub Actions construit des archives pour chaque version et les téléverse sur GitHub Releases.
+La source logicielle est maintenue dans des dépôts GitHub distincts (par exemple `mysql-archive` et `python-archive`). GitHub Actions construit des archives pour chaque version et les téléverse sur GitHub Releases.
 
 Le gestionnaire de téléchargements gère ces tâches :
 

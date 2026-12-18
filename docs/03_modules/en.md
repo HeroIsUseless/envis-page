@@ -72,7 +72,7 @@ Each service module is responsible for:
 
 ## Downloads and the software source
 
-The software source is maintained in separate GitHub repositories (for example `nodejs-archive` and `python-archive`). GitHub Actions builds archives for each version and uploads them to GitHub Releases.
+The software source is maintained in separate GitHub repositories (for example `mysql-archive` and `python-archive`). GitHub Actions builds archives for each version and uploads them to GitHub Releases.
 
 The download manager handles these tasks:
 

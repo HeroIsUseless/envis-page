@@ -58,7 +58,7 @@ Consulte [Como o Envis funciona](/blog/modules/) para os detalhes de implementa�
 
 ## De onde vêm os downloads
 
-O Envis mantém sua própria fonte de software. Os pacotes de instalação de cada serviço são criados pelo GitHub Actions e publicados em GitHub Releases dedicados (por exemplo, `nodejs-archive` e `python-archive`). Isso significa que versões antigas que o fornecedor não oferece mais ainda podem ser instaladas, desde que o arquivo as mantenha.
+O Envis mantém sua própria fonte de software. Os pacotes de instalação de muitos serviços são criados pelo GitHub Actions e publicados em GitHub Releases dedicados (por exemplo, `mysql-archive` e `python-archive`). Isso significa que versões antigas que o fornecedor não oferece mais ainda podem ser instaladas, desde que o arquivo as mantenha.
 
 Os downloads tentam várias URLs candidatas e passam para a próxima em caso de falha. Alguns serviços também têm espelhos regionais, como os espelhos Aliyun e TUNA para Node.js. O download, a verificação e a extração são tratados pelo gerenciador de downloads do núcleo; a interface apenas exibe o progresso.
 

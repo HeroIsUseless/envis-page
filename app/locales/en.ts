@@ -2,11 +2,11 @@ import { Translations } from './zh'
 
 export const en: Translations = {
   seo: {
-    title: "Envis - Smarter Environment Management Tool",
-    description: "A cross-platform environment manager that makes switching development environments as natural as breathing. One-click install, isolation, and config export.",
-    ogTitle: "Envis - Smarter Environment Management Tool",
-    ogDescription: "A cross-platform environment manager: one-click installation, environment isolation, and config export for 10+ services.",
-    keywords: ["environment management", "development tools", "macOS", "Windows", "Linux", "cross-platform", "version management", "Node.js", "Python", "Go", "Docker", "dev environment", "environment isolation", "config management"]
+    title: "Envis - Cross-Platform Development Environment Manager",
+    description: "A cross-platform development environment manager for macOS, Windows, and Linux. Install, isolate, and switch project environments in one click.",
+    ogTitle: "Envis - Development Environment Manager",
+    ogDescription: "A cross-platform development environment manager for macOS, Windows, and Linux. One-click installation, isolation, and config export.",
+    keywords: ["development environment manager", "dev environment manager", "environment management", "Node.js version manager", "version management", "macOS", "Windows", "Linux", "cross-platform", "Node.js", "Python", "Java", "MySQL", "Redis", "environment isolation", "config management"]
   },
   nav: {
     github: "GitHub",
@@ -16,8 +16,8 @@ export const en: Translations = {
   },
   hero: {
     badge: "Star Envis on GitHub if you like it",
-    title: "Smarter Environment Management",
-    subtitle: "A cross-platform environment management tool that makes switching development environments as natural as breathing",
+    title: "Smarter Development Environment Management",
+    subtitle: "A cross-platform development environment manager that makes switching project environments as natural as breathing",
     downloadBtn: "Download Now",
     sourceBtn: "View Source"
   },

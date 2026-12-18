@@ -5,7 +5,7 @@ import { LATEST_VERSION } from './lib/site'
 
 export const dynamic = 'force-static'
 
-export const alt = 'Envis - 更智能的环境管理'
+export const alt = 'Envis - Development Environment Manager'
 export const size = {
   width: 1200,
   height: 630,
@@ -69,7 +69,7 @@ export default async function OgImage() {
                 maxWidth: 800,
               }}
             >
-              更智能的环境管理
+              Development environment manager
             </div>
           </div>
 

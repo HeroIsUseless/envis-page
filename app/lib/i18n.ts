@@ -31,7 +31,7 @@ export const supportedLocales = [
 
 export type Locale = (typeof supportedLocales)[number]
 
-export const defaultLocale: Locale = 'zh'
+export const defaultLocale: Locale = 'en'
 
 export function isLocale(value: string): value is Locale {
   return (supportedLocales as readonly string[]).includes(value)

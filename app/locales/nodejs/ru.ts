@@ -1,6 +1,20 @@
 import type { NodejsArticleContent } from '../../lib/nodejs-types'
 
 export const nodejs: NodejsArticleContent = {
+  releaseTable: {
+    heading: 'Текущие релизные ветки Node.js',
+    intro: 'Используйте эту таблицу, чтобы выбрать версию. Active LTS — рекомендуемая ветка для новых проектов в продакшене, Maintenance LTS получает критически важные исправления, а релизы с завершённой поддержкой больше не получают обновлений.',
+    versionColumn: 'Версия',
+    statusColumn: 'Статус',
+    releasedColumn: 'Дата выпуска',
+    ltsColumn: 'Начало LTS',
+    eolColumn: 'Окончание поддержки',
+    activeLts: 'Active LTS',
+    maintenanceLts: 'Maintenance LTS',
+    current: 'Current',
+    endOfLife: 'Поддержка завершена',
+    note: 'Статус на декабрь 2026 года. Node.js 27 планируется выпустить в апреле 2027 года. Даты взяты из официального графика релизов Node.js.',
+  },
   intro: {
     heading: 'Node.js и его релизные ветки',
     body: 'Node.js — это рантайм JavaScript, построенный на движке V8 от Chrome. Он широко используется для веб-инструментов, серверных приложений и автоматизации. Официальный сайт обычно предлагает две ветки релизов: LTS и Current.',

@@ -72,7 +72,7 @@ CLI は 4 つ目のエントリーポイントです。`envis-cli` は GUI が�
 
 ## ダウンロードとソフトウェアソース
 
-ソフトウェアソースは別々の GitHub リポジトリ（例：`nodejs-archive`、`python-archive`）で維持されています。GitHub Actions が各バージョンのアーカイブをビルドし、GitHub Releases にアップロードします。
+ソフトウェアソースは別々の GitHub リポジトリ（例：`mysql-archive`、`python-archive`）で維持されています。GitHub Actions が各バージョンのアーカイブをビルドし、GitHub Releases にアップロードします。
 
 ダウンロードマネージャーは次のタスクを処理します：
 

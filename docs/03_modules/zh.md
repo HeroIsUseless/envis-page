@@ -72,7 +72,7 @@ Envis 的隔离体现在两个地方：
 
 ## 下载与软件源
 
-Envis 的软件源由一组独立的 GitHub 仓库维护（例如 `nodejs-archive`、`python-archive`）。GitHub Actions 负责构建各版本的压缩包并上传到 GitHub Release。
+Envis 的软件源由一组独立的 GitHub 仓库维护（例如 `mysql-archive`、`python-archive`）。GitHub Actions 负责构建各版本的压缩包并上传到 GitHub Release。
 
 下载管理器统一处理这些任务：
 

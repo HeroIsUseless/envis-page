@@ -72,7 +72,7 @@ Cada módulo de serviço é responsável por:
 
 ## Downloads e a fonte de software
 
-A fonte de software é mantida em repositórios GitHub separados (por exemplo, `nodejs-archive` e `python-archive`). O GitHub Actions cria arquivos para cada versão e os envia para GitHub Releases.
+A fonte de software é mantida em repositórios GitHub separados (por exemplo, `mysql-archive` e `python-archive`). O GitHub Actions cria arquivos para cada versão e os envia para GitHub Releases.
 
 O gerenciador de downloads cuida destas tarefas:
 

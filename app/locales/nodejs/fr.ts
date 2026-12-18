@@ -1,6 +1,20 @@
 import type { NodejsArticleContent } from '../../lib/nodejs-types'
 
 export const nodejs: NodejsArticleContent = {
+  releaseTable: {
+    heading: "Lignes de version Node.js actuelles",
+    intro: "Utilisez ce tableau pour choisir une version. Active LTS est la ligne recommandée pour les nouveaux projets de production, Maintenance LTS reçoit les correctifs critiques, et les versions en fin de vie ne reçoivent plus de mises à jour.",
+    versionColumn: "Version",
+    statusColumn: "Statut",
+    releasedColumn: "Date de sortie",
+    ltsColumn: "Début LTS",
+    eolColumn: "Fin de vie",
+    activeLts: "Active LTS",
+    maintenanceLts: "Maintenance LTS",
+    current: "Current",
+    endOfLife: "Fin de vie",
+    note: "Statut en décembre 2026. Node.js 27 est prévu pour avril 2027. Les dates proviennent du calendrier officiel des versions de Node.js.",
+  },
   intro: {
     heading: "Node.js et ses lignes de version",
     body: "Node.js est un runtime JavaScript construit sur le moteur V8 de Chrome. Il est largement utilisé pour les outils web, les applications serveur et l'automatisation. Le site officiel propose généralement à la fois des lignes de version LTS et Current.",

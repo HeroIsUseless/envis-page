@@ -1,32 +1,32 @@
 import { MetadataRoute } from 'next'
 import { POST_META } from './lib/blog-posts'
 import { indexedLocales, localePath } from './lib/i18n'
+import { GUIDES } from './lib/guides'
+import { VERSION_PAGES } from './lib/version-pages'
 
 export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://envis.app'
-  // Bump this when the site content changes. A per-build “now” timestamp makes
-  // every URL look freshly updated on each deployment.
-  const lastModified = '2026-12-18T00:00:00.000Z'
+  const contentDate = '2026-12-18T00:00:00.000Z'
   const posts = Object.values(POST_META)
 
-  return indexedLocales.flatMap((locale) => {
+  const localized = indexedLocales.flatMap((locale) => {
     const home = {
       url: `${baseUrl}${localePath(locale, '/')}`,
-      lastModified,
+      lastModified: contentDate,
       changeFrequency: 'weekly' as const,
       priority: 1.0,
     }
     const blog = {
       url: `${baseUrl}${localePath(locale, '/blog/')}`,
-      lastModified,
+      lastModified: contentDate,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     }
     const docs = {
       url: `${baseUrl}${localePath(locale, '/docs/')}`,
-      lastModified,
+      lastModified: contentDate,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     }
@@ -38,4 +38,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
     return [home, blog, docs, ...postEntries]
   })
+
+  const resources = [
+    {
+      url: `${baseUrl}/about/`,
+      lastModified: contentDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/versions/`,
+      lastModified: contentDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    },
+    ...VERSION_PAGES.map((page) => ({
+      url: `${baseUrl}/versions/${page.slug}/`,
+      lastModified: `${page.dateModified}T00:00:00.000Z`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    {
+      url: `${baseUrl}/guides/`,
+      lastModified: contentDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    },
+    ...GUIDES.map((guide) => ({
+      url: `${baseUrl}/guides/${guide.slug}/`,
+      lastModified: `${guide.date}T00:00:00.000Z`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+  ]
+
+  return [...localized, ...resources]
 }

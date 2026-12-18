@@ -144,7 +144,7 @@
     },
     {
       "source": "/",
-      "destination": "/zh/",
+      "destination": "/en/",
       "permanent": true
     },
     {

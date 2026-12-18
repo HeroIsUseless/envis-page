@@ -1,4 +1,20 @@
+export interface NodejsReleaseTableContent {
+  heading: string
+  intro: string
+  versionColumn: string
+  statusColumn: string
+  releasedColumn: string
+  ltsColumn: string
+  eolColumn: string
+  activeLts: string
+  maintenanceLts: string
+  current: string
+  endOfLife: string
+  note: string
+}
+
 export interface NodejsArticleContent {
+  releaseTable: NodejsReleaseTableContent
   intro: {
     heading: string
     body: string

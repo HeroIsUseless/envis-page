@@ -1,6 +1,20 @@
 import type { NodejsArticleContent } from '../../lib/nodejs-types'
 
 export const nodejs: NodejsArticleContent = {
+  releaseTable: {
+    heading: '현재 Node.js 릴리스 라인',
+    intro: '이 표로 버전을 선택하세요. Active LTS는 새 프로덕션 작업에 권장되는 라인이고, Maintenance LTS는 중요한 수정 사항만 받으며, 수명 종료 릴리스는 더 이상 업데이트를 받지 않습니다.',
+    versionColumn: '버전',
+    statusColumn: '상태',
+    releasedColumn: '출시일',
+    ltsColumn: 'LTS 시작',
+    eolColumn: '수명 종료',
+    activeLts: 'Active LTS',
+    maintenanceLts: 'Maintenance LTS',
+    current: 'Current',
+    endOfLife: '수명 종료',
+    note: '상태는 2026년 12월 기준입니다. Node.js 27은 2027년 4월에 출시될 예정입니다. 날짜는 Node.js 공식 릴리스 일정을 기준으로 합니다.',
+  },
   intro: {
     heading: 'Node.js와 릴리스 라인',
     body: 'Node.js는 Chrome의 V8 엔진을 기반으로 한 JavaScript 런타임입니다. 웹 도구, 서버 애플리케이션, 자동화에 널리 사용됩니다. 공식 사이트는 보통 LTS와 Current 두 가지 릴리스 라인을 함께 제공합니다.',
