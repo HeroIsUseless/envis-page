@@ -1,7 +1,8 @@
+import { promises as fs } from 'node:fs'
+import path from 'node:path'
 import { ImageResponse } from 'next/og'
 import { LATEST_VERSION } from './lib/site'
 
-export const runtime = 'edge'
 export const dynamic = 'force-static'
 
 export const alt = 'Envis - 更智能的环境管理'
@@ -13,6 +14,9 @@ export const size = {
 export const contentType = 'image/png'
 
 export default async function OgImage() {
+  const icon = await fs.readFile(path.join(process.cwd(), 'public', 'app-icon.png'))
+  const iconSrc = `data:image/png;base64,${icon.toString('base64')}`
+
   return new ImageResponse(
     (
       <div
@@ -35,23 +39,8 @@ export default async function OgImage() {
             gap: 40,
           }}
         >
-          {/* Logo */}
-          <div
-            style={{
-              width: 120,
-              height: 120,
-              borderRadius: 24,
-              background: 'linear-gradient(135deg, #3B82F6 0%, #9333EA 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 64,
-              fontWeight: 'bold',
-              color: 'white',
-            }}
-          >
-            E
-          </div>
+          {/* New Envis app icon */}
+          <img src={iconSrc} width={120} height={120} alt="Envis" />
           
           {/* Title */}
           <div

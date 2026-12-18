@@ -73,8 +73,8 @@ export function generateStructuredData({ locale }: StructuredDataConfig) {
         "logo": {
           "@type": "ImageObject",
           "url": `${baseUrl}/app-icon.png`,
-          "width": 32,
-          "height": 32
+          "width": 512,
+          "height": 512
         },
         "sameAs": [
           "https://github.com/xopenbeta/envis-app"
