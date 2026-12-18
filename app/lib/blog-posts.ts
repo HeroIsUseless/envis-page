@@ -137,3 +137,32 @@ export function buildPostStructuredData(slug: PostSlug, locale: Locale) {
     image: 'https://envis.app/opengraph-image',
   }
 }
+
+export function buildPostBreadcrumbData(slug: PostSlug, locale: Locale) {
+  const post = getPost(slug, locale)
+  const t = getTranslations(locale)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: t.ui.home,
+        item: `https://envis.app${localePath(locale, '/')}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: t.nav.blog,
+        item: `https://envis.app${localePath(locale, '/blog/')}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: post.title,
+        item: getPostUrl(slug, locale, true),
+      },
+    ],
+  }
+}

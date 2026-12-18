@@ -7,6 +7,7 @@ import { TutorialArticle } from '../../../components/TutorialArticle'
 import {
   BLOG_POSTS,
   POST_META,
+  buildPostBreadcrumbData,
   buildPostMetadata,
   buildPostStructuredData,
   type PostMeta,
@@ -56,6 +57,7 @@ export default async function LocalePostPage({ params }: Props) {
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildPostBreadcrumbData(slug, locale)) }} />
         <NodejsArticle locale={locale} />
       </>
     )
@@ -66,6 +68,7 @@ export default async function LocalePostPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildPostBreadcrumbData(slug, locale)) }} />
       <TutorialArticle
         locale={locale}
         slug={slug}
